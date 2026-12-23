@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A web, 4 m round, spun from the middle outwards; a smaller one hangs over it on taut threads. 12 s, then it goes from the edge inwards.
+  "vfx": {
+    "ground-web": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 2.496, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.02, 0.11, 0, 0.75, 0.06, 0, -1]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 4.576, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.13, 0.114, 0, 0.65, 0.06, 0, -2]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 6.656, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.25, 0.118, 0, 0.55, 0.06, 0, -3]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 8.32, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.36, 0.122, 0, 0.45, 0.06, 0, -4]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 1.398, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.22, 0.6, 0, 0.75, 0.06, 0, -1]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 2.563, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.32, 0.604, 0, 0.65, 0.06, 0, -2]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 12.6, "speed": 0, "size": 3.727, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/web.png", "flipbook": {"columns": 2, "rows": 2, "fps": 0.01}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0.42, 0.608, 0, 0.55, 0.06, 0, -3]}},
+        {"burst": 26, "maxCount": 58, "lifetime": 12.5, "speed": 0, "size": 0.045, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [9, 1.75, 0.6, 3.75, 0.4, 0.5, 0, 0]}},
+        {"burst": 14, "maxCount": 32, "lifetime": 12.5, "speed": 0, "size": 0.04, "color": "#eef3f6", "intensity": 1.6, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [9, 0.35, 1.5, 2.7, 0.48, 0.6, 0, 0]}},
+        {"burst": 8, "rate": 14, "duration": 11, "maxCount": 52, "lifetime": [0.4, 0.9], "speed": 0, "size": [0.02, 0.11, 0.02], "alpha": [0, 0.9, 0], "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.5, 3.5, 900, 0.3, 0.2, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 0.7, "fog": 0.1, "lifetime": 12, "fadeIn": 0.6, "fadeOut": 1, "offset": [0, 1.2, 0]}
+    }
+  }
+}

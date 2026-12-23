@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A body of water, torn and foaming.
+  "vfx": {
+    "bolt-water": {
+      "cullDistance": [110, 150],
+      "particles": [
+        {"rate": 12, "maxCount": 18, "lifetime": 0.5, "speed": 0, "size": [0.4, 0.75, 0.95], "roll": [-40, 40], "alpha": [0.25, 0.38, 0.26, 0.1, 0], "intensity": 1.15, "lit": true, "blend": "alpha", "texture": "vfx/spray.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "gravity": -5, "drag": 0.8, "shader": {"file": "shaders/build/motion.spv", "constants": [2.5, 34, 0.08, 0, 0, 0.6, 1.4, 0.35]}},
+        {"rate": 14, "maxCount": 16, "lifetime": 0.36, "speed": 0, "size": [0.35, 0.55, 0.65], "roll": [-40, 40], "alpha": [0.25, 0.4, 0.28, 0.1, 0], "intensity": 1.15, "lit": true, "blend": "alpha", "texture": "vfx/spray.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "gravity": -5, "drag": 0.8, "shader": {"file": "shaders/build/motion.spv", "constants": [2.5, 34, 0.14, 0, 0, 0.6, 1.4, 0.1]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.66, "intensity": 1.2, "emissive": 0.65, "blend": "alpha", "texture": "vfx/wave.png", "flipbook": {"columns": 8, "rows": 8, "fps": 47}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [2.375, 0, 1, 0.08, -1.6, 0.22, 0, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.95, "intensity": 1.25, "emissive": 0.65, "blend": "alpha", "texture": "vfx/wave.png", "flipbook": {"columns": 8, "rows": 8, "fps": 36}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [2.375, 0, 1, 0.08, 0.6, 0, 0, 0]}},
+        {"rate": 40, "maxCount": 56, "lifetime": [0.3, 0.6], "speed": 0, "size": [0.075, 0.075], "intensity": 1.4, "emissive": 0.5, "blend": "alpha", "texture": "vfx/wave.png", "flipbook": {"columns": 8, "rows": 8, "fps": 42}, "sampler": "clamp", "gravity": -8, "drag": 0.4, "shader": {"file": "shaders/build/motion.spv", "constants": [2.375, 34, 0.16, 0, 0, 0.8, 1.0, 0.1]}},
+        {"rate": 60, "maxCount": 68, "lifetime": [0.25, 0.5], "speed": 0, "size": [0.035, 0.015], "alpha": [1, 0.8, 0], "intensity": 3.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png", "gravity": -6, "shader": {"file": "shaders/build/motion.spv", "constants": [2.5, 34, 0.16, 0, 0, 1.4, 1.0, 0]}},
+        {"rate": 16, "maxCount": 34, "lifetime": [0.5, 0.9], "speed": 0, "size": [0.35, 0.8, 1.0], "roll": [-180, 180], "alpha": [0, 0.18, 0.08, 0], "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [2.5, 34, 0.06, 0, 0, 0.3, 0, 0.3]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 5, "brightness": 2.2, "fog": 0.4, "fadeOut": 0.2}
+    }
+  }
+}

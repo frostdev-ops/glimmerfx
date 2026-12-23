@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A hammer blow on hot iron: a white point, a shower of sparks that falls and bounces.
+  "vfx": {
+    "hit-iron": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 6, "maxCount": 14, "lifetime": [0.8, 1.5], "speed": 0, "size": [0.6, 1.5, 2.2], "roll": [-180, 180], "alpha": [0, 0.55, 0.3, 0], "color": "#2b2624", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [1.25, 1.6, 0, -1.0, 2.2, 0.2, 1, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.2, "speed": 0, "size": [1.6, 3.4, 1.4], "alpha": [1, 0.7, 0], "intensity": 7, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 70, "maxCount": 154, "lifetime": [0.45, 1.25], "speed": 0, "size": [0.1, 0.075, 0.02], "alpha": [1, 1, 0.9, 0.6, 0], "intensity": 14, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.045, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [1, 9.5, -0.15, 10, 1.0, 0.2, 1, 0.95]}},
+        {"burst": 26, "maxCount": 58, "lifetime": [0.12, 0.24], "speed": 0, "size": [0.09, 0.04], "alpha": [1, 0.8, 0], "intensity": 9, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.07, "texture": "vfx/stroke.png", "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [1, 15, -0.5, 0, 5, 0.15, 1, 0]}},
+        {"alpha": 1, "intensity": 5, "emissive": 1, "flipbook": {"columns": 8, "rows": 8, "fps": 8}, "burst": 5, "maxCount": 12, "lifetime": [0.8, 1.2], "speed": 0, "size": 0.55, "texture": "vfx/seam.png", "blend": "alpha", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [1, 0.36, -0.85, 1.6, 0, 2.0, 0, 0]}, "sampler": "clamp"}
+      ],
+      "light": {"color": "#ffffff", "radius": 11, "brightness": 12, "fog": 0.4, "lifetime": 0.5, "fadeOut": 0.42, "flicker": 0.3}
+    }
+  }
+}

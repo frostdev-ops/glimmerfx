@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Arcs stand in the air for a blink and rain sparks.
+  "vfx": {
+    "hit-spark": {
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 0.14, "speed": 0, "size": [1.4, 2.6, 1.0], "alpha": [1, 0.6, 0], "intensity": 7, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 8, "rate": 52, "duration": 0.24, "maxCount": 44, "lifetime": [0.06, 0.16], "speed": 0, "size": 0.75, "alpha": [1, 0.9, 0.4], "intensity": 8, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 1, "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [18.5, 1.7, -0.9, 0.01, 0.08, 1, 0, 0]}},
+        {"burst": 26, "maxCount": 58, "lifetime": [0.07, 0.16], "speed": 0, "size": [0.03, 0.015], "alpha": [1, 0.8, 0], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.06, "texture": "vfx/stroke.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.5, 13, -0.9, 0, 6, 0.1, 1, 0]}},
+        {"burst": 34, "maxCount": 76, "lifetime": [0.35, 0.9], "speed": 0, "size": [0.04, 0.03, 0.01], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 9, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.026, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 8, -0.4, 11, 1.4, 0.1, 1, 1.0]}},
+        {"burst": 4, "delay": 0.1, "maxCount": 10, "lifetime": [0.6, 1.0], "speed": 0, "size": [0.3, 0.7, 0.9], "roll": [-180, 180], "alpha": [0, 0.3, 0.16, 0], "color": "#8a8a92", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.25, 1.1, 0, -0.6, 2.4, 0.1, 1, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 10, "brightness": 10, "fog": 0.4, "lifetime": 0.35, "fadeOut": 0.3, "flicker": 0.6}
+    }
+  }
+}

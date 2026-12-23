@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Branching root lines glimmer briefly on the ground and shed a few rising motes.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["nature", "blood"],
+  "metres": 2.6,
+  "seconds": 1.1,
+  "fade": 1.1,
+  "fire": false,
+  "sprites": 13,
+  "pictures": 1.42,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

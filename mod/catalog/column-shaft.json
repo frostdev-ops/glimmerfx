@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A soft shaft of light that stays: veils slide past each other, dust hangs in it.",
+  "class": "strong",
+  "where": "column",
+  "tags": ["light", "holy"],
+  "metres": 5,
+  "seconds": 0,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 64,
+  "pictures": 1.43,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

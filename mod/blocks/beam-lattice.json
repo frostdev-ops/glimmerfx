@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Ice freezes along the line, stays there, lets go and falls.
+  "vfx": {
+    "beam-lattice": {
+      "cullDistance": [120, 160],
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 0.24, "speed": 0, "size": [1.2, 0.5], "alpha": [1, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/beam.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.0, 0.0, 0, 0.04, 0.3, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.24, "speed": 0, "size": [1.2, 0.5], "alpha": [1, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/beam.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.0, 0.3333, 0, 0.04, 0.3, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.24, "speed": 0, "size": [1.2, 0.5], "alpha": [1, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/beam.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.0, 0.6667, 0, 0.04, 0.3, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.8, "speed": 0, "size": 1.5, "alpha": 0.9, "intensity": 1.9, "emissive": 1, "blend": "additive", "texture": "vfx/bolt.png", "flipbook": {"columns": 8, "rows": 1, "fps": 1}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.125, 0.0, 1, 0.08, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.8, "speed": 0, "size": 1.5, "alpha": 0.9, "intensity": 1.9, "emissive": 1, "blend": "additive", "texture": "vfx/bolt.png", "flipbook": {"columns": 8, "rows": 1, "fps": 1}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.125, 0.3333, 1, 0.08, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.8, "speed": 0, "size": 1.5, "alpha": 0.9, "intensity": 1.9, "emissive": 1, "blend": "additive", "texture": "vfx/bolt.png", "flipbook": {"columns": 8, "rows": 1, "fps": 1}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [5.125, 0.6667, 1, 0.08, 0, 0, 0, 0]}},
+        {"burst": 90, "maxCount": 200, "lifetime": [0.9, 1.4], "speed": 0, "size": 0.15, "roll": [-180, 180], "intensity": 2.3, "emissive": 1, "blend": "alpha", "texture": "vfx/crystal.png", "flipbook": {"columns": 8, "rows": 8, "fps": 24}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [4.125, 0, 0, 1, 0, 0.13, 0, 0.5]}},
+        {"burst": 70, "maxCount": 156, "lifetime": [0.5, 1.6], "speed": 0, "size": [0.07, 0.05, 0.02], "roll": [-180, 180], "alpha": [0, 1, 0.7, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [4, 0, 0, 1, 0, 0.22, 0, 0.8]}},
+        {"burst": 36, "maxCount": 80, "lifetime": [0.6, 1.1], "speed": 0, "size": [0.18, 0.45, 0.6], "roll": [-180, 180], "alpha": [0, 0.34, 0.2, 0], "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [4.5, 0, 0, 1, 0, 0.1, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 3, "fog": 0.4, "lifetime": 0.5, "fadeOut": 0.4}
+    }
+  }
+}

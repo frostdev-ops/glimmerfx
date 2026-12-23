@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Rime runs out from the middle and stands in small needles; breath lies on it.
+  "vfx": {
+    "ground-frost": {
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 8, "speed": 0, "size": 4.0, "alpha": [0.8, 0.75, 0.7, 0.7, 0.7, 0.65, 0.45, 0], "intensity": 1.1, "lit": true, "blend": "alpha", "texture": "vfx/rime.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.11, 0, 0.55, 0, 0, 0, 0]}},
+        {"burst": 90, "maxCount": 210, "lifetime": [6, 8], "speed": 0, "size": 0.065, "alpha": [1, 1, 1, 0.9, 0], "intensity": 1.6, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.5, 1.7, 5, 0.22, 0.35, 0, 0, 0]}},
+        {"burst": 5, "rate": 3, "duration": 4, "maxCount": 42, "lifetime": [2.2, 3.6], "speed": 0, "size": [0.5, 1.0, 1.3], "roll": [-180, 180], "alpha": [0, 0.3, 0.18, 0], "intensity": 0.9, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.25,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.5, 1.5, 5, 0.3, 0.3, 0, 0, 0]}},
+        {"rate": 26, "duration": 6, "maxCount": 36, "lifetime": [0.25, 0.5], "speed": 0, "size": [0.02, 0.09, 0.02], "alpha": [0, 1, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 1.7, 900, 0.22, 0, 0, 0, 0]}}
+      ]
+    }
+  }
+}

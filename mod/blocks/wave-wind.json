@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A front that rolls out to 5 m at size 1 and curls over higher than a person: earth, torn grass and clods in it and thrown ahead of it, a pale crest of pressed air. The middle stays clear.
+  "vfx": {
+    "wave-wind": {
+      "cullDistance": [150, 200],
+      "particles": [
+        {"speed": 0, "texture": "vfx/dust-1.png", "sampler": "clamp", "burst": 1, "lifetime": 0.5, "size": [2.5, 7, 10, 11.6, 12.4], "alpha": [0, 0.9, 0.75, 0.3, 0], "color": "#a88c69", "lit": true, "intensity": 1.2, "blend": "alpha", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17.25, 0.11, 0, 0, 0, 0, 0, 0]}, "maxCount": 3},
+        {"speed": 0, "texture": "vfx/dust-3.png", "sampler": "clamp", "burst": 1, "delay": 0.28, "lifetime": 1.5, "size": [10, 12.4, 13.4, 13.8], "alpha": [0, 0.6, 0.4, 0.15, 0], "color": "#a88c69", "lit": true, "intensity": 1.2, "blend": "alpha", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17.25, 0.14, 0, 0, 0, 0, 0, 0]}, "maxCount": 3},
+        {"speed": 0, "texture": "vfx/wisp.png", "sampler": "clamp", "burst": 72, "lifetime": [0.4, 0.7], "size": [0.5, 1.0, 1.4, 1.6], "alpha": [0.85, 0.62, 0.28, 0], "color": ["#a88c69", "#c4ab88"], "depthFade": 0.4, "lit": true, "blend": "alpha", "intensity": 1.3, "roll": [-180, 180], "flipbook": {"columns": 8, "rows": 8}, "shader": {"file": "shaders/build/motion.spv", "constants": [7.25, 15, 5.0, 2.7, 0.8, 0.1, 7, 0]}, "maxCount": 159},
+        {"speed": 0, "texture": "vfx/cloud.png", "sampler": "clamp", "burst": 18, "lifetime": [0.3, 0.5], "size": [0.5, 1.1, 1.4], "alpha": [0.4, 0.3, 0], "lit": true, "intensity": 1.2, "blend": "alpha", "depthFade": 0.5, "roll": [-180, 180], "shader": {"file": "shaders/build/motion.spv", "constants": [7.5, 15, 5.1, 3.1, 0.8, 0.05, 7, 0]}, "maxCount": 40},
+        {"speed": 0, "emissive": 1, "texture": "vfx/gust.png", "sampler": "clamp", "burst": 30, "lifetime": [0.18, 0.32], "size": [0.7, 1.5, 1.8], "alpha": [0, 0.5, 0.3, 0], "intensity": 1.1, "blend": "alpha", "depthFade": 0.8, "align": "velocity", "stretch": 0.03, "flipbook": {"columns": 8, "rows": 4}, "shader": {"file": "shaders/build/motion.spv", "constants": [1.5, 32, 0.05, 0, 5.2, 0.9, 0.4, 0.3]}, "maxCount": 66},
+        {"speed": 0, "texture": "vfx/dust-right.png", "sampler": "clamp", "burst": 16, "lifetime": [0.9, 1.6], "size": 1, "alpha": [0, 0.9, 0.8, 0.4, 0], "color": "#a88c69", "align": "velocity", "stretch": 0, "depthFade": 0.3, "lit": true, "blend": "alpha", "intensity": 1.3, "flipbook": {"columns": 8, "rows": 8}, "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 17, 5.2, 1.5, 0.8, 0.2, 0.4, 0.4]}, "maxCount": 36},
+        {"speed": 0, "texture": "vfx/dust-left.png", "sampler": "clamp", "burst": 16, "lifetime": [0.9, 1.6], "size": 1, "alpha": [0, 0.9, 0.8, 0.4, 0], "color": "#a88c69", "align": "velocity", "stretch": 0, "depthFade": 0.3, "lit": true, "blend": "alpha", "intensity": 1.3, "flipbook": {"columns": 8, "rows": 8}, "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 17, 5.2, -1.5, 0.8, 0.2, 0.4, 0.4]}, "maxCount": 36},
+        {"speed": 0, "texture": "vfx/leaf.png", "sampler": "clamp", "burst": 110, "lifetime": [0.7, 1.5], "size": 0.2, "color": "#7f8f45", "lit": true, "intensity": 1.3, "blend": "alpha", "spin": [-700, 700], "roll": [-180, 180], "flipbook": {"columns": 4, "rows": 4, "fps": 38}, "shader": {"file": "shaders/build/motion.spv", "constants": [1.375, 21, 0.1, 7, 1.6, 1.2, 1.1, 0.1]}, "maxCount": 242},
+        {"speed": 0, "texture": "vfx/clod.png", "sampler": "clamp", "burst": 60, "lifetime": [0.6, 1.2], "size": 0.09, "color": "#7c6448", "lit": true, "intensity": 1.2, "blend": "alpha", "roll": [-180, 180], "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "shader": {"file": "shaders/build/motion.spv", "constants": [1.375, 18, 0.12, 12, 0.9, 1.2, 1, 0.1]}, "maxCount": 132}
+      ],
+      "light": {"color": "#ffffff", "radius": 14, "brightness": 8, "fog": 0.4, "offset": [0, 1.4, 0], "lifetime": 0.4, "fadeOut": 0.36}
+    }
+  }
+}

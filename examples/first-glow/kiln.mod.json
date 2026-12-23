@@ -1,0 +1,9 @@
+{
+  "id": "first-glow",
+  "name": "First Glow",
+  "version": "0.1.0",
+  "apiVersion": "0.2",
+  "side": "both",
+  "clients": "mod",
+  "dependencies": { "kiln": ">=0.2.0-dev.33.27", "glimmerfx": "^0.1" }
+}

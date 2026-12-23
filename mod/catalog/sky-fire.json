@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "The sky opens and glows: a storm of ash with a hot middle, cinders falling from it.",
+  "class": "event",
+  "where": "sky",
+  "tags": ["fire", "smoke"],
+  "metres": 30,
+  "seconds": 6.7,
+  "fade": 6.2,
+  "fire": false,
+  "sprites": 304,
+  "pictures": 5.96,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 1.25],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

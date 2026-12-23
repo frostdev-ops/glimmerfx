@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A small comet with one clean thread behind it that ends in a point.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["light", "arcane"],
+  "metres": 0.7,
+  "seconds": 0,
+  "fade": 0.9,
+  "fire": false,
+  "sprites": 116,
+  "pictures": 0.03,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.3],
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

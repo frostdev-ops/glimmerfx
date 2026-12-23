@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A lump of ground 0.9 m wide that lifts as one body and breaks, dust round the edge; then earth trickles from the edge that stays.
+  "vfx": {
+    "ground-bite": {
+      "cullDistance": [90, 120],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.6, "fog": 0.3, "offset": [0, 0.6, 0], "lifetime": 0.9, "fadeOut": 0.4},
+      "particles": [
+        {"speed": 0, "texture": "vfx/clod.png", "sampler": "clamp", "blend": "alpha", "burst": 20, "lifetime": 0.62, "size": 0.78, "color": "#5d4b3a", "intensity": 1.05, "flipbook": {"columns": 8, "rows": 8, "fps": 9}, "roll": [-180, 180], "lit": true, "shader": {"file": "shaders/build/motion.spv", "constants": [11.375, 0.42, 1.15, 0.03, 0.2, 0.1, 0, 0]}, "maxCount": 48},
+        {"speed": 0, "texture": "vfx/clod.png", "sampler": "clamp", "blend": "alpha", "burst": 30, "lifetime": 0.6, "size": 0.34, "color": "#74614b", "intensity": 1.1, "flipbook": {"columns": 8, "rows": 8, "fps": 9}, "roll": [-180, 180], "lit": true, "shader": {"file": "shaders/build/motion.spv", "constants": [11.375, 0.66, 1.0, 0.05, 0.2, 0.05, 0, 0]}, "maxCount": 72},
+        {"speed": 0, "texture": "vfx/clod.png", "sampler": "clamp", "blend": "alpha", "burst": 26, "lifetime": [0.35, 0.8], "size": 0.07, "color": "#8c7355", "intensity": 1.2, "delay": 0.12, "flipbook": {"columns": 8, "rows": 8, "fps": 50}, "roll": [-180, 180], "lit": true, "shader": {"file": "shaders/build/motion.spv", "constants": [1.375, 1.1, 0.2, 9, 0.6, 0.35, 1, 0.1]}, "maxCount": 64},
+        {"speed": 0, "texture": "vfx/dust-right.png", "sampler": "clamp", "blend": "alpha", "burst": 6, "lifetime": [0.7, 1.2], "size": 1, "color": "#b3a084", "intensity": 1.25, "alpha": [0, 0.8, 0.6, 0.3, 0.1, 0], "flipbook": {"columns": 8, "rows": 8}, "lit": true, "align": "velocity", "stretch": 0, "depthFade": 0.3, "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 2.4, 1.1, 0.8, 0.6, 0.6, 0.35, 0.2]}, "maxCount": 16},
+        {"speed": 0, "texture": "vfx/dust-left.png", "sampler": "clamp", "blend": "alpha", "burst": 6, "lifetime": [0.7, 1.2], "size": 1, "color": "#b3a084", "intensity": 1.25, "alpha": [0, 0.8, 0.6, 0.3, 0.1, 0], "flipbook": {"columns": 8, "rows": 8}, "lit": true, "align": "velocity", "stretch": 0, "depthFade": 0.3, "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 2.4, 1.1, -0.8, 0.6, 0.6, 0.35, 0.2]}, "maxCount": 16},
+        {"speed": 0, "texture": "vfx/clod.png", "sampler": "clamp", "blend": "alpha", "rate": 42, "duration": 1.5, "lifetime": [0.4, 0.75], "size": 0.055, "color": "#8c7355", "intensity": 1.2, "delay": 0.35, "flipbook": {"columns": 8, "rows": 8, "fps": 50}, "roll": [-180, 180], "lit": true, "shader": {"file": "shaders/build/motion.spv", "constants": [11.375, 0.78, -0.45, 0.02, 0.12, 0.1, 1, 1]}, "maxCount": 80}
+      ]
+    }
+  }
+}

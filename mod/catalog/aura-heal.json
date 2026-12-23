@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Ribbons of light spiral round the body while petals and motes rise from the feet.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["life", "holy", "light"],
+  "metres": 1.6,
+  "seconds": 2.0,
+  "fade": 1.6,
+  "fire": false,
+  "sprites": 257,
+  "pictures": 0.46,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 2],
+    "speed": [0.5, 1.5],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

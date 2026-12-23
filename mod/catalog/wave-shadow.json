@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A black wave runs over the ground: tongues of black fire and rolling smoke.",
+  "class": "strong",
+  "where": "wave",
+  "tags": ["shadow"],
+  "metres": 20,
+  "seconds": 2.2,
+  "fade": 2.2,
+  "fire": false,
+  "sprites": 581,
+  "pictures": 7.36,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2.5],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

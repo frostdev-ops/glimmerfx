@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A small steady light in a soft halo with a few motes about it.",
+  "class": "small",
+  "where": "orb",
+  "tags": ["light"],
+  "metres": 0.8,
+  "seconds": 0,
+  "fade": 5,
+  "up": 2.15,
+  "fire": false,
+  "sprites": 18,
+  "pictures": 0.02,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 2]
+  }
+}

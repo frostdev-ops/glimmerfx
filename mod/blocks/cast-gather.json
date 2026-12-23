@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A drop of what was drawn out arrives in the hand. Goes with beam-siphon.
+  "vfx": {
+    "cast-gather": {
+      "light": {"color": "#ffffff", "radius": 2.0, "brightness": 0.7, "fadeIn": 0.05, "fadeOut": 0.35, "fog": 0.1},
+      "particles": [
+        {"burst": 1, "maxCount": 4, "lifetime": 0.5, "speed": 0, "size": [0.12, 0.42, 0.2, 0.05], "roll": [-180, 180], "alpha": [0, 0.9, 0.5, 0], "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 14, "maxCount": 32, "lifetime": [0.22, 0.42], "speed": 0, "size": [0.03, 0.06, 0.02], "alpha": [0, 1, 1, 0], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [0, 0.45, 0.4, 0.1, 0, 0, 0, 0]}}
+      ]
+    }
+  }
+}

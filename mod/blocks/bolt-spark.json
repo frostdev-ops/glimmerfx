@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A knot of arcs that never holds still.
+  "vfx": {
+    "bolt-spark": {
+      "particles": [
+        {"rate": 62, "maxCount": 16, "lifetime": [0.04, 0.09], "speed": 0, "size": 0.3, "alpha": [1, 0.8, 0.4], "intensity": 7, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 1, "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [18.5, 0.55, -1, 0.01, 0.04, 1, 0, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.42, "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 1, 0, 0, 0, 0, 0]}},
+        {"rate": 62, "maxCount": 22, "lifetime": 0.13, "speed": 0, "size": [0.5, 0.34], "roll": [-180, 180], "alpha": [1, 0.8, 0.2], "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8.5, 1.5, 0.16, 0, 0, 1, 0.06, 0]}},
+        {"rate": 60, "maxCount": 26, "lifetime": 0.16, "speed": 0, "size": [0.26, 0.1], "alpha": [0.6, 0.4, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 1.6, 0.04, 0, 0, 1, 0.02, 0]}},
+        {"rate": 60, "maxCount": 56, "lifetime": [0.15, 0.4], "speed": 0, "size": [0.03, 0.01], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 7, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png", "gravity": -7, "drag": 1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [2, 28, 0.05, 0, 0, 2.6, 1, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 8, "brightness": 4.5, "fog": 0.4, "fadeOut": 0.15, "flicker": 0.8}
+    }
+  }
+}

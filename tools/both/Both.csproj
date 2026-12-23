@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Loads the two packed mods through the real loader of Kiln.TestKit: the one of the package feed, or with KilnRepo a source tree. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(KilnRepo)' == ''">
+    <PackageReference Include="Kiln.TestKit" Version="0.2.0-dev.33.27" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(KilnRepo)' != ''">
+    <ProjectReference Include="$(KilnRepo)/managed/Kiln.TestKit/Kiln.TestKit.csproj" />
+    <ProjectReference Include="$(KilnRepo)/managed/services/Kiln.Vfx/Kiln.Vfx.csproj" />
+  </ItemGroup>
+</Project>

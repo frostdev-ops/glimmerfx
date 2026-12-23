@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Sparks are drawn into the fist, then a flame stands up out of it.
+  "vfx": {
+    "cast-flame": {
+      "particles": [
+        {"burst": 10, "rate": 70, "duration": 0.35, "maxCount": 80, "lifetime": [0.28, 0.5], "speed": 0, "size": [0.03, 0.045, 0.02], "alpha": [0, 1, 1, 0.6], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [0, 0.6, 0.4, 0.2, 0, 0, 0, 0]}},
+        {"burst": 1, "delay": 0.14, "maxCount": 4, "lifetime": 0.62, "speed": 0, "size": 0.82, "intensity": 6, "emissive": 1, "blend": "alpha", "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17.1875, 0.27, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "delay": 0.14, "maxCount": 4, "lifetime": 0.62, "speed": 0, "size": 0.82, "intensity": 6, "emissive": 1, "blend": "alpha", "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17.15625, 0.27, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 3, "delay": 0.12, "maxCount": 8, "lifetime": [0.35, 0.5], "speed": 0, "size": 0.26, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1.1, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.1875, 0.05, 9, 0.42, 0.1, 0, 0, 0]}},
+        {"burst": 3, "delay": 0.12, "maxCount": 8, "lifetime": [0.35, 0.5], "speed": 0, "size": 0.26, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1.1, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.15625, 0.05, 9, 0.42, 0.1, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 4, "lifetime": 0.8, "speed": 0, "size": [0.12, 0.34, 0.6, 0.4, 0.1], "alpha": [0, 0.4, 0.5, 0.25, 0], "intensity": 2.0, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.06, 0, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 2.4, "fog": 0.4, "lifetime": 0.8, "fadeIn": 0.2, "fadeOut": 0.3, "flicker": 0.3}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Fire runs in low over the ground: after half a second an animal on four legs stands there, all in flames.",
+  "class": "strong",
+  "where": "aura",
+  "tags": ["fire"],
+  "metres": 9.2,
+  "seconds": 2.1,
+  "fade": 2.1,
+  "up": 0,
+  "fire": true,
+  "sprites": 396,
+  "pictures": 18.2,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.5],
+    "brightness": "ok",
+    "count": [0.8, 2]
+  }
+}

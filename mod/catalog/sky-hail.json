@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Lumps of ice driven aslant by the wind, that jump twice and melt where they lie.",
+  "class": "strong",
+  "where": "sky",
+  "tags": ["frost", "wind"],
+  "metres": 12,
+  "seconds": 6.0,
+  "fade": 2.0,
+  "fire": false,
+  "sprites": 543,
+  "pictures": 2.19,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

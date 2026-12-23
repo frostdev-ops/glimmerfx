@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Dust is pulled in, then cracks stand in the air and glass falls.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["force", "arcane"],
+  "metres": 6,
+  "seconds": 2.2,
+  "fade": 2.1,
+  "fire": false,
+  "sprites": 441,
+  "pictures": 17.15,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 1.4],
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

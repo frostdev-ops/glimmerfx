@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Several effects as one: mod/sequences/<name>.json",
+  "description": "The file's name is the sequence's name; it plays like an effect and may name any effect of mod/blocks, but no other sequence. With a beam- in it, it goes from one point to another.",
+  "type": "object",
+  "required": ["about", "class", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "about": {"type": "string", "minLength": 8, "description": "One line about what happens."},
+    "class": {"enum": ["small", "strong", "event"]},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One line for each effect: its name, then words. tint=#rrggbb, size, speed, brightness, count (factors), at and for (milliseconds), along (beside a beam-: 0 is the start, 1 the end), up, ahead and side (metres), yaw and pitch (degrees).",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*( (tint|size|speed|brightness|count|at|for|along|up|ahead|side|yaw|pitch)=\\S+)*$"}
+    }
+  }
+}

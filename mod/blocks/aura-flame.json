@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Small flames lick up the body and shed embers.
+  "vfx": {
+    "aura-flame": {
+      "particles": [
+        {"rate": 17, "maxCount": 28, "lifetime": [0.45, 0.7], "speed": 0, "size": 1.0, "roll": [-14, 14], "intensity": 6, "emissive": 1, "blend": "alpha", "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.12,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.1875, 0.28, 0.02, 0.3, 1.25, 0, 0, 0.8]}},
+        {"rate": 17, "maxCount": 28, "lifetime": [0.45, 0.7], "speed": 0, "size": 1.0, "roll": [-14, 14], "intensity": 6, "emissive": 1, "blend": "alpha", "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.12,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.15625, 0.28, 0.02, 0.3, 1.25, 0, 0, 0.8]}},
+        {"rate": 14, "maxCount": 36, "lifetime": [0.5, 1.1], "speed": 0, "size": [0.026, 0.022, 0.008], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11, 0.4, 1.5, 0.25, 0, -0.4, 0.3, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 2.2, "fog": 0.3, "fadeIn": 0.2, "fadeOut": 0.4, "flicker": 0.3}
+    }
+  }
+}

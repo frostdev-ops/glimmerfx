@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Arcs crawl over the fist and jump off it.
+  "vfx": {
+    "cast-spark": {
+      "particles": [
+        {"rate": 42, "duration": 0.6, "maxCount": 18, "lifetime": [0.05, 0.12], "speed": 0, "size": 0.26, "alpha": [1, 0.8, 0.3], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 1, "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [18.5, 0.5, -0.9, 0.01, 0.05, 1, 0, 0]}},
+        {"rate": 60, "duration": 0.55, "maxCount": 60, "lifetime": [0.2, 0.45], "speed": 0, "size": [0.03, 0.012], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 7, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 3.4, -0.5, 9, 1.2, 0.08, 1, 0]}},
+        {"rate": 60, "duration": 0.4, "maxCount": 36, "lifetime": [0.12, 0.25], "speed": 0, "size": [0.02, 0.035], "alpha": [0, 1, 1], "intensity": 5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.045, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [0, 0.55, 0.15, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 4, "lifetime": 0.7, "speed": 0, "size": [0.2, 0.55, 0.35, 0.6, 0.1], "alpha": [0.2, 0.7, 0.4, 0.8, 0], "intensity": 2.4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 5, "brightness": 2.6, "fog": 0.4, "lifetime": 0.7, "fadeIn": 0.05, "fadeOut": 0.2, "flicker": 0.7}
+    }
+  }
+}

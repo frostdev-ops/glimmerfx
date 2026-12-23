@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Small arcs crawl over the fist and jump off it.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["lightning"],
+  "metres": 0.7,
+  "seconds": 1.0,
+  "fade": 0.7,
+  "fire": false,
+  "sprites": 49,
+  "pictures": 1.42,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 2],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A body of blue water in flight, torn and foaming.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["water"],
+  "metres": 1.4,
+  "seconds": 0,
+  "fade": 0.9,
+  "fire": false,
+  "sprites": 83,
+  "pictures": 12.6,
+  "adjust": {
+    "tint": {"no": "the water stays blue; the spray and the light take the colour"},
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

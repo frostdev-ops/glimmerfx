@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A sign of light is laid on the ground: the ring, then the star, gusts round it.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["arcane", "holy"],
+  "metres": 6.5,
+  "seconds": 4.4,
+  "fade": 3.4,
+  "fire": false,
+  "sprites": 56,
+  "pictures": 4.22,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.3],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Torn silk stands off the ground in peaks for 13 seconds, spun from the middle outwards.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["nature"],
+  "metres": 8,
+  "seconds": 0,
+  "fade": 13.0,
+  "fire": false,
+  "sprites": 66,
+  "pictures": 0.72,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.2],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

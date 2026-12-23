@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A wave of light runs out along the ground in streaks and leaves motes standing.",
+  "class": "strong",
+  "where": "wave",
+  "tags": ["light", "holy", "life"],
+  "metres": 19,
+  "seconds": 1.9,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 272,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 3.3],
+    "speed": "ok",
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

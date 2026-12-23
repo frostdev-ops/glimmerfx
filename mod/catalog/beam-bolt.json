@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Forked lightning that strikes again twice; the last path glows on and smokes.",
+  "class": "strong",
+  "where": "beam",
+  "tags": ["lightning"],
+  "metres": 1.0,
+  "seconds": 1.9,
+  "fade": 1.5,
+  "line": true,
+  "fire": false,
+  "sprites": 121,
+  "pictures": 4.22,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": [0.5, 1],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

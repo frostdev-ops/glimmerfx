@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Ice stands out of the blow in long needles, then breaks and falls glittering.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["frost"],
+  "metres": 8,
+  "seconds": 1.9,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 183,
+  "pictures": 3.26,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

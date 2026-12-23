@@ -1,0 +1,14 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+  <!-- A mod that uses the library through its contract: no DLL of the library. -->
+  <PropertyGroup>
+    <KilnModId>glimmerfx-contract-user</KilnModId>
+    <Version>0.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <KilnServices>Vfx;World;Client;Chat</KilnServices>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <KilnLibraryReference Include="glimmerfx.contract.json" />
+  </ItemGroup>
+</Project>

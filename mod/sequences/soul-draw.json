@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Shadow bursts at the far end, and dark red tendrils draw it back until motes ring the caster.",
+  "class": "strong",
+  "steps": [
+    "hit-shadow along=1 tint=#c83250 size=0.9",
+    "beam-siphon at=120 for=2400 tint=#a01838 size=1.2",
+    "cast-gather along=0 at=950 tint=#ff6080",
+    "aura-motes along=0 at=950 for=1900 tint=#ff6080 size=0.85 count=1.5"
+  ]
+}

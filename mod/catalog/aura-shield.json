@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A round honeycomb shell encloses the body, with waves of light running through its cells.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["force", "arcane"],
+  "metres": 2.0,
+  "seconds": 0,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 15,
+  "pictures": 1.42,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.8, 2],
+    "speed": "ok",
+    "brightness": [0.4, 1.3],
+    "count": [0.7, 1.4]
+  }
+}

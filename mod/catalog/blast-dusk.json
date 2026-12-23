@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Night runs out over the ground as a dark cloud with a bright edge; stars light up in it and sink.",
+  "class": "event",
+  "where": "blast",
+  "tags": ["shadow", "light"],
+  "metres": 20,
+  "seconds": 3.1,
+  "fade": 3.1,
+  "fire": false,
+  "sprites": 536,
+  "pictures": 0.4,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.6, 2]
+  }
+}

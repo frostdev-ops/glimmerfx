@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One effect of the library: mod/catalog/<effect>.json",
+  "description": "What a modder has to know about an effect without playing it. tools/catalog.py --check holds every entry against this file and against the effect's own block.",
+  "type": "object",
+  "required": ["about", "class", "where", "tags", "metres", "seconds", "fade", "fire", "sprites", "pictures", "adjust"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "about": {"type": "string", "minLength": 8, "maxLength": 110, "description": "One line about what one sees, for a stranger. Not what it is for. No \"spell\", \"our\" or \"we\"."},
+    "class": {"enum": ["small", "strong", "event"], "description": "small: what a player does all the time. strong: a hit that matters. event: rare and big."},
+    "where": {"enum": ["cast", "bolt", "hit", "blast", "wave", "beam", "cone", "aura", "ground", "cloud", "hole", "column", "sky", "orb"], "description": "Where it plays. The first part of the name."},
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "What it looks like it is made of, so that a modder can ask for a hit of frost. The most fitting first.",
+      "items": {
+        "oneOf": [
+          {"const": "fire", "description": "Flames, embers, glowing heat."},
+          {"const": "frost", "description": "Ice, rime, cold breath, hail."},
+          {"const": "lightning", "description": "Arcs and forked bolts."},
+          {"const": "thunder", "description": "A clap or a shock of air."},
+          {"const": "water", "description": "Liquid: drops, splashes, rain."},
+          {"const": "wind", "description": "Moving air and what it carries."},
+          {"const": "earth", "description": "Dirt, dust, stone, a torn ground."},
+          {"const": "nature", "description": "Plants, leaves, thorns, webs, beasts."},
+          {"const": "poison", "description": "Venom, gas, a puddle one should not step into."},
+          {"const": "metal", "description": "Iron, chains, blades."},
+          {"const": "light", "description": "Plain light: rays, motes, a lamp."},
+          {"const": "holy", "description": "Blessing, dawn, a guardian."},
+          {"const": "life", "description": "Healing and growth."},
+          {"const": "shadow", "description": "Black fire, black smoke, what eats light."},
+          {"const": "blood", "description": "Life taken from somebody."},
+          {"const": "arcane", "description": "Signs, runes, plain magic."},
+          {"const": "force", "description": "A push, a shield, a cut of pure force."},
+          {"const": "smoke", "description": "Smoke, ash and mist."}
+        ]
+      }
+    },
+    "metres": {"type": "number", "exclusiveMinimum": 0, "description": "How wide it is at size 1. A line is 10 long and this thick."},
+    "seconds": {"type": "number", "minimum": 0, "description": "How long one play lasts at speed 1. 0: until it is stopped."},
+    "fade": {"type": "number", "minimum": 0, "description": "Seconds until the last of it is gone after a stop."},
+    "line": {"const": true, "description": "Goes from one point to another. Only the beam- effects."},
+    "pitch": {"type": "number", "minimum": -180, "maximum": 180, "description": "The library lays it down by this many degrees when the modder says nothing else."},
+    "up": {"type": "number", "minimum": -5, "maximum": 5, "description": "Metres above the feet of somebody it is played on, when its place by kind (the hand, the chest, the ground) looks wrong."},
+    "fire": {"type": "boolean", "description": "Has layers in the colours of real fire that only a warm tint (red over green over blue) wakes. Read from the block."},
+    "sprites": {"type": "integer", "minimum": 0, "description": "The most sprites alive at once, by the block's own numbers. Read from the block: tools/catalog.py --refresh."},
+    "pictures": {"type": "number", "minimum": 0, "description": "MB its pictures take in memory. Effects share pictures. Read from the block."},
+    "adjust": {
+      "type": "object",
+      "description": "What may be done with it. One of four forms for each: \"ok\" (any sensible value looks right), [lowest, highest] (a factor in this range), {\"only\": [1, 2, 3]} (these values and no others), {\"no\": \"a few words why\"}. A factor is 1 as the effect was made. Write only what was seen on a film.",
+      "required": ["tint", "size", "speed", "brightness", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "tint": {"$ref": "#/$defs/adjust", "description": "Another colour. The effect is made white or grey, so the tint gives the colour."},
+        "size": {"$ref": "#/$defs/adjust", "description": "Larger or smaller, the whole of it."},
+        "speed": {"$ref": "#/$defs/adjust", "description": "Faster or slower."},
+        "brightness": {"$ref": "#/$defs/adjust", "description": "Dimmer or brighter."},
+        "count": {"$ref": "#/$defs/adjust", "description": "Fewer or more sprites."}
+      }
+    },
+    "flash": {"type": ["object", "string"], "description": "How much it flashes (WCAG 2.3.1), as tools/measure.py reads it off the films: calm, one flash or flashes, with its numbers."},
+    "best": {"type": "number", "minimum": 0, "description": "The second of its best moment, for a still."},
+    "measured": {"type": "object", "description": "Anything else tools/measure.py reads off the films."}
+  },
+  "$defs": {
+    "adjust": {
+      "oneOf": [
+        {"const": "ok"},
+        {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 2, "maxItems": 2, "description": "lowest, highest"},
+        {"type": "object", "properties": {"only": {"type": "array", "items": {"type": "number"}, "minItems": 1}}, "required": ["only"], "additionalProperties": false},
+        {"type": "object", "properties": {"no": {"type": "string", "minLength": 1}}, "required": ["no"], "additionalProperties": false}
+      ]
+    }
+  }
+}

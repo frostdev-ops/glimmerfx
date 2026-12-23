@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A shield round the body. Light runs through its cells from where it was struck.
+  "vfx": {
+    "aura-shield": {
+      "particles": [
+        {"burst": 1, "rate": 0.85, "maxCount": 4, "lifetime": 1.9, "speed": 0, "size": 2.35, "alpha": [1, 1, 1, 1], "intensity": 2.2, "emissive": 1, "blend": "additive", "texture": "vfx/shell.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.15,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"rate": 9, "maxCount": 13, "lifetime": [0.7, 1.3], "speed": 0, "size": [0.02, 0.045, 0.02], "alpha": [0, 1, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 1.1, 0, 0.5, 1.9, 0, 0, 0.1]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.2, "fog": 0.2}
+    }
+  }
+}

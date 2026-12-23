@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Thorns push up through the soil, bent outwards.
+  "vfx": {
+    "ground-thorns": {
+      "particles": [
+        {"burst": 70, "maxCount": 154, "lifetime": [6.5, 8], "speed": 0, "size": 0.15, "alpha": [1, 1, 1, 1, 0.9, 0], "color": "#6d6a52", "intensity": 0.8, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 2.0, 7, 0.95, 0.75, 0, 0, 0.03]}},
+        {"burst": 60, "maxCount": 132, "lifetime": [6.5, 8], "speed": 0, "size": 0.08, "alpha": [1, 1, 1, 1, 0.9, 0], "color": "#8d8a62", "intensity": 0.8, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 1.9, 7, 0.5, 1.3, 0, 0, 0.03]}},
+        {"burst": 26, "maxCount": 58, "lifetime": [6.5, 8], "speed": 0, "size": 0.15, "roll": [-180, 180], "intensity": 0.7, "emissive": 1, "blend": "alpha", "texture": "vfx/leaf.png", "flipbook": {"columns": 4, "rows": 4, "fps": 2}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.125, 1.9, 7, 0.4, 0.7, 0, 0, 0]}},
+        {"burst": 12, "maxCount": 28, "lifetime": [0.6, 1.2], "speed": 0, "size": [0.3, 0.8, 1.0], "roll": [-180, 180], "alpha": [0.7, 0.45, 0], "color": "#8a7660", "lit": true, "blend": "alpha", "texture": "vfx/billow.png", "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.25, 1.9, 8, 0.4, 0.3, 0, 0, 0]}}
+      ]
+    }
+  }
+}

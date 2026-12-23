@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A bright line freezes into a crackling lattice of crystals, hangs, then breaks and falls.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["frost"],
+  "metres": 0.8,
+  "seconds": 1.6,
+  "fade": 1.6,
+  "line": true,
+  "fire": false,
+  "sprites": 202,
+  "pictures": 5.95,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

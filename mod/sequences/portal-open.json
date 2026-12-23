@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A violet sigil draws on the ground, pulses out and opens a dark portal above it.",
+  "class": "strong",
+  "steps": [
+    "ground-sigil tint=#6a3dff size=0.85",
+    "wave-light tint=#6a3dff size=0.3 at=250 brightness=0.8",
+    "hole-void tint=#6a3dff size=0.85 at=450",
+    "hit-star tint=#b090ff size=0.75 up=1.6 at=480 brightness=0.9"
+  ]
+}

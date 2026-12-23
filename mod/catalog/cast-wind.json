@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Torn bands of dust and fine bright threads whirl around the arm.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["wind"],
+  "metres": 1.0,
+  "seconds": 1.1,
+  "fade": 0.6,
+  "fire": false,
+  "sprites": 191,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

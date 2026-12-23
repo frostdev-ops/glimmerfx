@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Somebody comes apart: placed at the chest. A dark cloud of ash twice as tall as they were stands up out of them, embers in it, and leans away on the wind.
+  "vfx": {
+    "hit-ash": {
+      "cullDistance": [120, 160],
+      "particles": [
+        {"speed": 0, "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 1, "lifetime": 0.35, "shape": "point", "size": [1.2, 3.4, 2.0], "alpha": [1, 0.5, 0], "intensity": 3, "blend": "additive", "maxCount": 3},
+        {"speed": [0.4, 1.8], "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 60, "rate": 90, "duration": 0.5, "lifetime": [0.5, 1.3], "shape": {"box": [0.6, 1.9, 0.5]}, "spread": "sphere", "acceleration": [1.5, 1.7, 0.5], "drag": 0.7, "size": [0.13, 0.1, 0.03], "alpha": [1, 1, 0.8, 0], "intensity": 9, "blend": "additive", "maxCount": 234},
+        {"speed": [0.3, 1.2], "texture": "vfx/wisp.png", "sampler": "clamp", "burst": 16, "rate": 30, "duration": 0.55, "lifetime": [1.5, 2.6], "shape": {"box": [0.6, 1.9, 0.5]}, "spread": "sphere", "acceleration": [1.5, 1.5, 0.5], "drag": 0.6, "size": [0.8, 2.0, 3.0, 3.8], "alpha": [0, 0.95, 0.8, 0.4, 0], "color": ["#1d1a1a", "#4b4745"], "lit": true, "intensity": 1.2, "blend": "alpha", "spin": [-35, 35], "roll": [-180, 180], "flipbook": {"columns": 8, "rows": 8}, "maxCount": 74},
+        {"speed": [0.3, 1.0], "texture": "vfx/burst.png", "sampler": "clamp", "burst": 9, "lifetime": [0.7, 1.1], "shape": {"box": [0.5, 1.7, 0.4]}, "spread": "sphere", "acceleration": [1.0, 0.6, 0.3], "drag": 1, "size": [0.9, 1.3, 1.6], "alpha": [1, 0.9, 0.5, 0], "color": ["#6b6462", "#2a2625"], "lit": true, "intensity": 1.3, "blend": "alpha", "roll": [-180, 180], "flipbook": {"columns": 8, "rows": 8}, "maxCount": 22},
+        {"speed": [0.4, 1.8], "texture": "vfx/ash.png", "sampler": "clamp", "burst": 50, "rate": 130, "duration": 0.8, "lifetime": [1.5, 2.8], "shape": {"box": [0.7, 2.0, 0.6]}, "spread": "sphere", "acceleration": [2.0, 0.1, 0.6], "drag": 0.6, "size": [0.24, 0.22, 0.16, 0.08], "alpha": [1, 1, 0.9, 0], "color": ["#141212", "#3b3736"], "intensity": 1.3, "lit": true, "blend": "alpha", "spin": [-260, 260], "roll": [-180, 180], "maxCount": 342},
+        {"speed": 0, "texture": "vfx/ash.png", "sampler": "clamp", "burst": 1, "delay": 0.25, "lifetime": 6, "size": 2.6, "alpha": [0, 0.9, 0.9, 0.8, 0.5, 0], "color": "#4a4644", "lit": true, "blend": "alpha", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17.25, -0.93, 0, 0, 0, 0, 0, 0]}, "maxCount": 3}
+      ],
+      "light": {"color": "#ffffff", "radius": 7, "brightness": 5, "fog": 0.3, "lifetime": 0.8, "fadeOut": 0.6}
+    }
+  }
+}

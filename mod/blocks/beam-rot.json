@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Two thin threads that wind about each other and burn out where they stand; the air along them turns to soot, and ash and embers come down out of the whole line.
+  "vfx": {
+    "beam-rot": {
+      "cullDistance": [150, 200],
+      "particles": [
+        {"speed": 0, "emissive": 1, "texture": "vfx/beam.png", "sampler": "clamp", "burst": 1, "lifetime": 0.16, "size": [0.9, 0.6, 0.2], "alpha": [1, 0.7, 0], "intensity": 2.2, "blend": "additive", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [5, 0, 0, 0.04, 0.05, 0, 0, 0]}, "maxCount": 3},
+        {"speed": 0, "emissive": 1, "texture": "vfx/beam.png", "sampler": "clamp", "burst": 1, "lifetime": 0.16, "size": [0.9, 0.6, 0.2], "alpha": [1, 0.7, 0], "intensity": 2.2, "blend": "additive", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [5, 0.5, 0, 0.04, 0.05, 0, 0, 0]}, "maxCount": 3},
+        {"speed": 0, "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 180, "lifetime": [0.3, 0.6], "size": [0.2, 0.13, 0.04], "alpha": [1, 0.8, 0.5, 0], "intensity": 3.2, "blend": "additive", "align": "velocity", "stretch": 0.0145, "shader": {"file": "shaders/build/motion.spv", "constants": [4, 0.1, 3, 2, 0, 0.015, 0, 0]}, "maxCount": 400},
+        {"speed": 0, "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 44, "lifetime": 0.4, "size": [1.5, 1.0, 0.5], "alpha": [0.34, 0.2, 0], "intensity": 1.8, "blend": "additive", "shader": {"file": "shaders/build/motion.spv", "constants": [4, 0, 0, 1, 0, 0.05, 0, 0]}, "maxCount": 98},
+        {"speed": 0, "texture": "vfx/wisp.png", "sampler": "clamp", "burst": 64, "delay": 0.05, "lifetime": [0.7, 1.5], "size": [0.2, 0.6, 0.95], "alpha": [0, 0.8, 0.55, 0], "color": ["#1c1818", "#443c3a"], "lit": true, "blend": "alpha", "depthFade": 0.2, "roll": [-180, 180], "flipbook": {"columns": 8, "rows": 8}, "shader": {"file": "shaders/build/motion.spv", "constants": [4.25, 0.06, 2, 1, 0.02, 0.14, 0, 0]}, "maxCount": 142},
+        {"speed": 0, "texture": "vfx/ash.png", "sampler": "clamp", "burst": 90, "delay": 0.06, "lifetime": [0.8, 1.7], "size": [0.1, 0.09, 0.04], "alpha": [0, 1, 0.9, 0], "color": ["#171414", "#3b3533"], "lit": true, "blend": "alpha", "roll": [-180, 180], "shader": {"file": "shaders/build/motion.spv", "constants": [4, 0.05, 1, 1, 0.02, 0.16, 0, 0.14]}, "maxCount": 200},
+        {"speed": 0, "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 80, "lifetime": [0.5, 1.3], "size": [0.06, 0.045, 0.015], "alpha": [1, 1, 0.7, 0], "intensity": 6, "blend": "additive", "shader": {"file": "shaders/build/motion.spv", "constants": [4, 0.05, 1, 1, 0.02, 0.14, 0, 0.12]}, "maxCount": 178}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 4, "fog": 0.4, "lifetime": 0.4, "fadeOut": 0.3}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Dark thorns push up through the soil, bent outwards. A tint shows mostly in their small leaves.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["nature"],
+  "metres": 2,
+  "seconds": 8,
+  "fade": 8,
+  "fire": false,
+  "sprites": 168,
+  "pictures": 0.52,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

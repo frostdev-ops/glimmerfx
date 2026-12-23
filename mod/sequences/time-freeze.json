@@ -1,0 +1,12 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A clock turns ever slower, the air round it thickens and hangs still, then a flash locks the hands.",
+  "class": "strong",
+  "steps": [
+    "ground-rim tint=#7fb0ff size=4 for=2800",
+    "ground-dial tint=#cfe2ff size=0.92 at=100",
+    "cloud-heavy tint=#b8d0ff size=0.8 at=900",
+    "hit-star tint=#dfeaff up=0.3 size=1.6 at=2500",
+    "wave-light tint=#8fb8ff size=0.7 at=2520 brightness=0.9"
+  ]
+}

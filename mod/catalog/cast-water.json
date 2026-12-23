@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Wobbling drops drift into the hand and join into one larger drop.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["water"],
+  "metres": 0.7,
+  "seconds": 1.0,
+  "fade": 0.8,
+  "fire": false,
+  "sprites": 30,
+  "pictures": 0.37,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 2],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

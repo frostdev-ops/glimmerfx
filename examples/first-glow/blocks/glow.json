@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "items": {
+    "glow-berry": {
+      "name": "Glow Berry",
+      "description": "Eat it and green flames lick round you.",
+      "feeds": "glow",
+      "recipe": { "makes": 10, "needs": { "Material_T1_Twigs": 1 } }
+    }
+  },
+  "statuses": {
+    "glow": {
+      "name": "Glow",
+      "seconds": 20,
+      "kind": "buff",
+      // The effect. offset is sideways, up, ahead in metres: a block file starts at the feet.
+      "vfx": { "name": "glimmerfx:aura-flame", "tint": "#60ff80", "offset": [0, 1, 0] }
+    }
+  }
+}

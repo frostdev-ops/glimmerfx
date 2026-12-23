@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A bank of gas as high as two men that rolls forward.",
+  "class": "strong",
+  "where": "cloud",
+  "tags": ["poison", "smoke"],
+  "metres": 10,
+  "seconds": 0,
+  "fade": 3.8,
+  "fire": false,
+  "sprites": 246,
+  "pictures": 7.36,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

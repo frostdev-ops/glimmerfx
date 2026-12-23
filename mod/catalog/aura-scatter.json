@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A body turns to a charred husk, crumbles from the head down, and its embers run off over the ground.",
+  "class": "strong",
+  "where": "aura",
+  "tags": ["fire", "smoke"],
+  "metres": 4,
+  "seconds": 2.0,
+  "fade": 2.0,
+  "up": 0,
+  "fire": true,
+  "sprites": 369,
+  "pictures": 20.32,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.8, 2]
+  }
+}

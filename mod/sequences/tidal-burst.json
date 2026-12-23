@@ -1,0 +1,13 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A crown of water bursts up, a wave runs out, the drops splash down and a puddle stays under thin mist.",
+  "class": "strong",
+  "steps": [
+    "blast-water tint=#7cc8ff",
+    "wave-light tint=#66c8ff size=0.5 at=90 brightness=0.9",
+    "cloud-mist tint=#cdeaff size=0.9 at=620",
+    "hit-water tint=#a8dcff side=1.9 ahead=0.4 up=0.1 size=0.8 at=760",
+    "hit-water tint=#a8dcff side=-1.6 ahead=1.2 up=0.1 size=0.7 at=850",
+    "hit-water tint=#a8dcff side=-0.7 ahead=-1.8 up=0.1 size=0.75 at=940"
+  ]
+}

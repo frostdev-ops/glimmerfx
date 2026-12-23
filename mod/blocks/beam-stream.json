@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Motes leave one and are drawn, in curved ways, into the other.
+  "vfx": {
+    "beam-stream": {
+      "particles": [
+        {"burst": 200, "maxCount": 442, "lifetime": 1.5, "speed": 0, "size": 0.085, "intensity": 10, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.8, 5, 0.1, 0.55, 0, 0, 0]}},
+        {"burst": 150, "maxCount": 332, "lifetime": 1.5, "speed": 0, "size": 0.34, "alpha": 0.38, "intensity": 2.8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.8, 5, 0.03, 0.6, 0, 0, 0]}},
+        {"burst": 20, "maxCount": 46, "lifetime": 1.5, "speed": 0, "size": [0.16, 0.3, 0.2], "roll": [-180, 180], "alpha": [0.0, 0.3, 0.2, 0], "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.7, 5, 0.15, 0.5, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 5, "brightness": 2.4, "fog": 0.4, "lifetime": 1.5, "fadeIn": 0.2, "fadeOut": 0.5}
+    }
+  }
+}

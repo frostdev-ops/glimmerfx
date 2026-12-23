@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Down feathers sink round somebody and rock from side to side. Faint at night.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["wind", "holy"],
+  "metres": 1.6,
+  "seconds": 0,
+  "fade": 4.0,
+  "fire": false,
+  "sprites": 10,
+  "pictures": 0.35,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.8, 4],
+    "speed": "ok",
+    "brightness": [0.6, 2],
+    "count": [0.7, 2]
+  }
+}

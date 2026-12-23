@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A downpour over 18 m, five seconds: it falls from the first moment and swells in two gusts that cross the place, crowns and rings where it lands, spray that is driven low over the wet ground, and the last drops. Everything is thrown at once and shares one clock. Each kind of streak is there twice: lit ones, dark against a bright sky, are the rain by day; faint ones that are added are the rain at night and hardly count by day.
+  "vfx": {
+    "sky-rain": {
+      "cullDistance": [140, 180],
+      "particles": [
+        {"burst": 84, "maxCount": 185, "lifetime": 5.0, "speed": 0, "size": 0.064, "alpha": 0.88, "color": "#e4eaef", "intensity": 1.0, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.085, "texture": "vfx/stroke.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [10, 9, 12, 20, 0.09, 0.36, 0.17, 0]}},
+        {"burst": 90, "maxCount": 198, "lifetime": 5.0, "speed": 0, "size": 0.058, "alpha": 0.8, "color": "#c3d2e6", "intensity": 0.22, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.10, "texture": "vfx/glow.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [10, 9, 12, 20, 0.09, 0.36, 1, 0]}},
+        {"burst": 56, "maxCount": 124, "lifetime": 5.0, "speed": 0, "size": 0.48, "alpha": 0.66, "color": "#e4eaef", "intensity": 0.95, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.11, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [10, 9, 12, 19, 0.09, 0.36, 0.17, 0]}},
+        {"burst": 64, "maxCount": 141, "lifetime": 5.0, "speed": 0, "size": 0.5, "alpha": 0.8, "color": "#b9cbe4", "intensity": 0.16, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.12, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [10, 9, 12, 19, 0.09, 0.36, 1, 0]}},
+        {"burst": 40, "maxCount": 88, "lifetime": 5.0, "speed": 0, "size": 3.6, "alpha": 0.62, "color": "#dfe5ea", "intensity": 0.95, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 0.01}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [11, 8.6, 12, 15, 0.09, 0.36, 0.17, 26]}},
+        {"burst": 34, "maxCount": 75, "lifetime": 5.0, "speed": 0, "size": 3.8, "alpha": 0.8, "color": "#a9bfdf", "intensity": 0.09, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 0.01}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [11, 8.6, 12, 15, 0.09, 0.36, 1, 26]}},
+        {"burst": 26, "maxCount": 58, "lifetime": 5.0, "speed": 0, "size": 0.5, "alpha": 0.95, "intensity": 1.6, "lit": true, "blend": "alpha", "texture": "vfx/crown.png", "flipbook": {"columns": 8, "rows": 8, "fps": 160}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [12, 8.8, 0.4, 0.16, 0, 0, 0, 0]}},
+        {"burst": 30, "maxCount": 66, "lifetime": 5.0, "speed": 0, "size": 0.7, "alpha": 0.75, "color": "#d5e0ee", "intensity": 0.26, "emissive": 0.7, "blend": "alpha", "texture": "vfx/spray.png", "flipbook": {"columns": 8, "rows": 8, "fps": 142.2}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [12, 8.8, 0.45, 0.06, 0, 0, 0, 0]}},
+        {"burst": 34, "maxCount": 75, "lifetime": 5.0, "speed": 0, "size": 0.72, "alpha": 0.7, "color": "#e6ebf0", "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/ring.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [12, 8.8, 0.6, 0, 1, 0, 0, 0]}},
+        {"burst": 24, "maxCount": 53, "lifetime": 5.0, "speed": 0, "size": 2.6, "alpha": 0.24, "color": "#d3dae1", "intensity": 0.95, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8, "fps": 42.67}, "sampler": "clamp", "depthFade": 0.4,
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [13, 8.4, 1.5, 0.5, 4.5, 0, 0, 0]}},
+        {"burst": 20, "maxCount": 44, "lifetime": 5.0, "speed": 0, "size": 2.6, "alpha": 0.7, "color": "#a9bfdf", "intensity": 0.05, "emissive": 1, "blend": "additive", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8, "fps": 42.67}, "sampler": "clamp", "depthFade": 0.4,
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [13, 8.4, 1.5, 0.5, 4.5, 0, 0, 0]}},
+        {"burst": 4, "maxCount": 9, "lifetime": 5.0, "speed": 0, "size": 17, "alpha": 0.2, "color": "#15130f", "lit": true, "blend": "alpha", "texture": "vfx/smoke.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-fields.spv", "constants": [14, 1.6, 0, 0, 0, 0, 0, 0]}}
+      ]
+    }
+  }
+}

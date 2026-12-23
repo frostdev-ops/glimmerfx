@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Streaks race round, are braked and hang as motes, as if the air got thick.",
+  "class": "strong",
+  "where": "cloud",
+  "tags": ["wind", "arcane"],
+  "metres": 10,
+  "seconds": 3.7,
+  "fade": 3.7,
+  "fire": false,
+  "sprites": 152,
+  "pictures": 1.77,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.4, 1.3],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

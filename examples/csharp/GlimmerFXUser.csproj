@@ -1,0 +1,20 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+  <!-- A mod that uses the library. Outside this folder the reference is the DLL out of the library's package:
+         <Reference Include="lib/GlimmerFX.dll" Private="false" />     (Private: compile only, never ship it) -->
+  <PropertyGroup>
+    <KilnModId>glimmerfx-user</KilnModId>
+    <KilnModName>GlimmerFX user</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>Shows how a mod uses the effect library.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <KilnSide>both</KilnSide>
+    <KilnClients>mod</KilnClients>
+    <KilnServices>Vfx;World;Client;Chat</KilnServices>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../mod/GlimmerFX.csproj" Private="false" />
+    <KilnDependency Include="glimmerfx" Version="^0.1" />
+  </ItemGroup>
+</Project>

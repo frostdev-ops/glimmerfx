@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Bright streaks pull inward from around the hand into a brief flash.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["light", "arcane"],
+  "metres": 0.6,
+  "seconds": 0.5,
+  "fade": 0.5,
+  "fire": false,
+  "sprites": 15,
+  "pictures": 0.02,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

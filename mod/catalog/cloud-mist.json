@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Thin mist that wells out of the ground, knee to hip high, and is gone again.",
+  "class": "small",
+  "where": "cloud",
+  "tags": ["smoke", "water"],
+  "metres": 8,
+  "seconds": 2.4,
+  "fade": 2.4,
+  "fire": false,
+  "sprites": 26,
+  "pictures": 6.99,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

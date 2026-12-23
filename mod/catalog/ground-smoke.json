@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Grey smoke rises from a patch of hot ground. Dark tints colour it, pale ones hardly do. Faint at night.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["smoke"],
+  "metres": 2,
+  "seconds": 5.2,
+  "fade": 2.6,
+  "fire": false,
+  "sprites": 61,
+  "pictures": 1.4,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 2],
+    "count": [0.7, 2]
+  }
+}

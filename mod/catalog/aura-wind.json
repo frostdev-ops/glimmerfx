@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Swirling bands of dust, bright threads and leaves race round the body and sweep the feet.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["wind", "nature"],
+  "metres": 1.8,
+  "seconds": 0,
+  "fade": 1.1,
+  "fire": false,
+  "sprites": 372,
+  "pictures": 3.17,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.8, 1.3],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

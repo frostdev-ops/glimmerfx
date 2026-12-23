@@ -1,0 +1,24 @@
+{
+  // Bubble Berry. Eat it: a bubble closes round you. After 12 seconds it pops with a star and a ring of light.
+  "format": 1,
+  "items": {
+    "bubble-berry": {
+      "name": "Bubble Berry",
+      "description": "Eat it and wait for the pop.",
+      "feeds": "bubble",
+      "recipe": { "makes": 10, "needs": { "Material_T1_Twigs": 1 } }
+    }
+  },
+  "statuses": {
+    "bubble": {
+      "name": "Bubble", "description": "It will not last.", "seconds": 12, "kind": "buff",
+      // A block file puts an effect at the feet unless you say otherwise: offset is sideways, up, ahead, in metres.
+      "vfx": { "name": "glimmerfx:aura-shield", "tint": "#8fd9ff", "offset": [0, 1, 0] },
+      "onExpire": [ "blue_star", "blue_ring" ]
+    }
+  },
+  "effects": {
+    "blue_star": { "vfx": { "name": "glimmerfx:hit-star", "tint": "#40a0ff", "offset": [0, 1, 0] } },
+    "blue_ring": { "vfx": { "name": "glimmerfx:wave-light", "tint": "#40a0ff", "size": 0.25 } }
+  }
+}

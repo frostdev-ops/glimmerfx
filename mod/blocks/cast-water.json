@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Drops hang in the air, find one another and join.
+  "vfx": {
+    "cast-water": {
+      "particles": [
+        {"burst": 8, "rate": 16, "duration": 0.2, "maxCount": 32, "lifetime": [0.45, 0.7], "speed": 0, "size": 0.15, "intensity": 1.5, "emissive": 1, "blend": "alpha", "texture": "vfx/drop.png", "flipbook": {"columns": 8, "rows": 8, "fps": 40}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [0.125, 0.62, 0.3, 0.15, 0, 0, 0, 0]}},
+        {"burst": 1, "delay": 0.32, "maxCount": 4, "lifetime": 0.55, "speed": 0, "size": 0.4, "intensity": 1.5, "emissive": 1, "blend": "alpha", "texture": "vfx/drop.png", "flipbook": {"columns": 8, "rows": 8, "fps": 50}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17.125, 0, 0, 0, 0, 0, 0, 0]}},
+        {"rate": 40, "duration": 0.4, "maxCount": 40, "lifetime": [0.3, 0.6], "speed": 0, "size": [0.012, 0.03, 0.015], "alpha": [0, 1, 0.8], "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [0, 0.5, 0.5, 0.1, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 4, "lifetime": 0.85, "speed": 0, "size": [0.2, 0.7, 1.0, 0.4], "alpha": [0, 0.5, 0.7, 0], "intensity": 1.6, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.8, "fog": 0.4, "lifetime": 0.85, "fadeIn": 0.3, "fadeOut": 0.3}
+    }
+  }
+}

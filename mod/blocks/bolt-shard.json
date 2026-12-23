@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A long splinter that flies point first and turns slowly, light on its edges; behind it a thin bright line and a little grit.
+  "vfx": {
+    "bolt-shard": {
+      "particles": [
+        {"rate": 62, "maxCount": 58, "lifetime": 0.4, "speed": 0, "size": [0.05, 0.09, 0.06, 0.04, 0.01], "alpha": [0, 0.9, 0.7, 0.4, 0], "intensity": 3.2, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.22, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 3.4, 0.02, 0, 0, 0, 0.01, 0]}},
+        {"burst": 60, "maxCount": 60, "lifetime": 30, "speed": 0, "size": 0.2, "color": "#4d7296", "lit": true, "blend": "alpha", "texture": "vfx/void.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 1.05, 0, 0, 0, 2, 0, 0]}},
+        {"burst": 50, "maxCount": 50, "lifetime": 30, "speed": 0, "size": 0.085, "alpha": 0.9, "color": "#253a55", "lit": true, "blend": "alpha", "texture": "vfx/void.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 0.98, 0.06, 0, 0.5, 2, 0, 0.6]}},
+        {"burst": 56, "maxCount": 56, "lifetime": 30, "speed": 0, "size": 0.095, "color": "#a6c6e2", "intensity": 1.2, "lit": true, "blend": "alpha", "texture": "vfx/void.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 0.98, 0.05, 0, 0, 2, 1.5, 0.6]}},
+        {"burst": 60, "maxCount": 60, "lifetime": 30, "speed": 0, "size": 0.035, "alpha": 0.9, "intensity": 3.5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8.5, 1.0, 0.085, 0, 0.14, 2, 3, 0.6]}},
+        {"rate": 30, "maxCount": 56, "lifetime": [0.3, 0.8], "speed": 0, "size": [0.05, 0.03, 0.01], "roll": [-180, 180], "alpha": [1, 0.8, 0.4, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png", "gravity": -1.2, "drag": 1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [2, 26, 0.1, 0, 0, 0.9, 0.4, 1.2]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 2.4, "fog": 0.4, "fadeOut": 0.15}
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A venom drop bursts into a bubbling puddle and swells into a thick rolling cloud.",
+  "class": "strong",
+  "steps": [
+    "hit-venom up=0.7 tint=#9ccf4a size=1.3",
+    "ground-pool at=150 tint=#7a9a48 size=1.15",
+    "cloud-gas at=350 tint=#9aae5c size=0.85 brightness=0.85"
+  ]
+}

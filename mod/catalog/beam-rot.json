@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Two thin threads wind about each other and burn out; soot and embers rain from the line.",
+  "class": "strong",
+  "where": "beam",
+  "tags": ["shadow", "smoke"],
+  "metres": 0.9,
+  "seconds": 1.8,
+  "fade": 1.7,
+  "line": true,
+  "fire": false,
+  "sprites": 460,
+  "pictures": 2.12,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

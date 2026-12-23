@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A body becomes a dark husk with fire in its cracks, crumbles from the head down, and its embers run off over the ground. Placed at the feet. No light: who leaves a camp at night must not flash.
+  "vfx": {
+    "aura-scatter": {
+      "particles": [
+        {"burst": 60, "maxCount": 128, "lifetime": [1.2, 1.5], "speed": 0, "size": 0.42, "roll": [-180, 180], "spin": [-25, 25], "alpha": 0.85, "color": "#6a5a50", "lit": true, "blend": "alpha", "texture": "vfx/ash.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [1.25, 2.7, 1.9, -0.13, 0.1, 0.42, 0.2, 5]}},
+        {"burst": 44, "maxCount": 94, "lifetime": [1.0, 1.5], "speed": 0, "size": [0.085, 0.085, 0.07, 0.04, 0], "roll": [-180, 180], "spin": [-260, 260], "color": "#4a3d36", "lit": true, "blend": "alpha", "texture": "vfx/clod.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [1.25, 1.08, 1.9, 0.02, 0.06, 0.4, 0.06, 0]}},
+        {"burst": 42, "maxCount": 90, "lifetime": [1.1, 1.4], "speed": 0, "size": [0.38, 0.36, 0.27, 0], "roll": [-180, 180], "alpha": [1, 1, 0.8, 0.4, 0], "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/embers.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [1, 2.7, 1.9, -0.13, 0.1, 0.42, 0.2, 5]}},
+        {"burst": 120, "maxCount": 254, "lifetime": [1.4, 2.0], "speed": 0, "size": [0.044, 0.044, 0.04, 0.034, 0], "alpha": [1, 1, 1, 0.9, 0], "intensity": 8, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.025, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [1, 2.7, 1.9, 0.13, 0.1, 0.42, 0.25, 5]}},
+        {"burst": 48, "maxCount": 102, "lifetime": [1.1, 1.6], "speed": 0, "size": [0.05, 0.05, 0.045, 0.034, 0], "alpha": [1, 1, 1, 0.8, 0], "intensity": 3, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0.03, "texture": "vfx/smoke.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [1, 2.7, 1.9, 0.13, 0.1, 0.42, 0.25, 5]}},
+        {"burst": 36, "maxCount": 77, "lifetime": [0.36, 0.6], "speed": 0, "size": 0.47840000000000005, "roll": [-20, 20], "intensity": 7, "emissive": 1, "blend": "alpha", "texture": "vfx/flame.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [2.125, 0.47840000000000005, 0, 0.06, 0.4, 0.15, 0, 0.3]}},
+        {"burst": 13, "maxCount": 29, "lifetime": [0.75, 1.25], "speed": 0, "size": 0.32, "roll": [-12, 12], "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.1875, 1.0, 1.9, 0.38, 0.1, 0, 0.12, 0.04]}},
+        {"burst": 13, "maxCount": 29, "lifetime": [0.75, 1.25], "speed": 0, "size": 0.32, "roll": [-12, 12], "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.15625, 1.0, 1.9, 0.38, 0.1, 0, 0.12, 0.04]}},
+        {"burst": 6, "maxCount": 14, "lifetime": [1.3, 1.9], "speed": 0, "size": [0.35, 0.85, 1.15], "roll": [-180, 180], "alpha": [0, 0.26, 0.15, 0], "color": "#3a3532", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [2.25, 0, 0.12, 0.2, 0.7, 0.2, 0, 0]}}
+      ]
+    }
+  }
+}

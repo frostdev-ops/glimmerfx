@@ -1,0 +1,531 @@
+{
+  "id": "glimmerfx",
+  "name": "GlimmerFX",
+  "version": "0.1.0",
+  "description": "Visual effects for other mods: play them, tint them, change their size and speed.",
+  "authors": ["Frostdev"],
+  "url": "https://www.nexusmods.com/enshrouded/mods/559",
+  "apiVersion": "0.2.63",
+  "side": "both",
+  "clients": "mod",
+  "gate": 1,
+  "entryAssembly": "GlimmerFX.dll",
+  "exports": ["GlimmerFX.dll"],
+  "dependencies": {"kiln": ">=0.2.0-dev.33.27"},
+  "libraries": {
+    "format": 1,
+    "binding": 1,
+    "provides": [
+      {
+        "name": "client.between",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "effect", "type": "text", "maxBytes": 4096}, {"name": "who", "type": "u32"}, {"name": "whom", "type": "u32"}]},
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "client.change",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "change", "type": "text", "maxBytes": 1024}]},
+        "output": "bool",
+        "units": "stillPlaying"
+      },
+      {
+        "name": "client.ends",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {
+          "fields": [
+            {"name": "known", "type": "bool"},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "units": "metres"
+      },
+      {
+        "name": "client.find",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "where", "type": "text", "maxBytes": 64}, {"name": "tag", "type": "text", "maxBytes": 64}]},
+        "output": {"type": "text", "maxBytes": 16384},
+        "units": "effectNames"
+      },
+      {
+        "name": "client.info",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"type": "text", "maxBytes": 256},
+        "output": {"type": "text", "maxBytes": 16384},
+        "units": "json"
+      },
+      {
+        "name": "client.line",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "client.lineFrom",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "who", "type": "u32"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "client.look",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {"type": "text", "maxBytes": 1024},
+        "units": "effectWords"
+      },
+      {
+        "name": "client.move",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "x", "type": "f64"}, {"name": "y", "type": "f64"}, {"name": "z", "type": "f64"}]},
+        "output": "bool",
+        "units": "moved"
+      },
+      {
+        "name": "client.moveLine",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "play", "type": "i32"},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "bool",
+        "units": "moved"
+      },
+      {
+        "name": "client.pick",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "where", "type": "text", "maxBytes": 64}, {"name": "tag", "type": "text", "maxBytes": 64}]},
+        "output": {"type": "text", "maxBytes": 1024},
+        "units": "effectText"
+      },
+      {
+        "name": "client.play",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "client.playOn",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "effect", "type": "text", "maxBytes": 4096}, {"name": "who", "type": "u32"}]},
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "client.playing",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": "bool",
+        "units": "stillPlaying"
+      },
+      {
+        "name": "client.position",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {"fields": [{"name": "known", "type": "bool"}, {"name": "x", "type": "f64"}, {"name": "y", "type": "f64"}, {"name": "z", "type": "f64"}]},
+        "units": "metres"
+      },
+      {
+        "name": "client.stop",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "fade", "type": "i32"}]},
+        "output": "bool",
+        "units": "stopped"
+      },
+      {
+        "name": "client.timeLeft",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": "i32",
+        "units": "milliseconds"
+      },
+      {
+        "name": "server.between",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "effect", "type": "text", "maxBytes": 4096}, {"name": "who", "type": "u32"}, {"name": "whom", "type": "u32"}]},
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "server.change",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "change", "type": "text", "maxBytes": 1024}]},
+        "output": "bool",
+        "units": "stillPlaying"
+      },
+      {
+        "name": "server.ends",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {
+          "fields": [
+            {"name": "known", "type": "bool"},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "units": "metres"
+      },
+      {
+        "name": "server.find",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "where", "type": "text", "maxBytes": 64}, {"name": "tag", "type": "text", "maxBytes": 64}]},
+        "output": {"type": "text", "maxBytes": 16384},
+        "units": "effectNames"
+      },
+      {
+        "name": "server.info",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"type": "text", "maxBytes": 256},
+        "output": {"type": "text", "maxBytes": 16384},
+        "units": "json"
+      },
+      {
+        "name": "server.line",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "server.lineFrom",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "who", "type": "u32"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "server.look",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {"type": "text", "maxBytes": 1024},
+        "units": "effectWords"
+      },
+      {
+        "name": "server.move",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "x", "type": "f64"}, {"name": "y", "type": "f64"}, {"name": "z", "type": "f64"}]},
+        "output": "bool",
+        "units": "moved"
+      },
+      {
+        "name": "server.moveLine",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "play", "type": "i32"},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"},
+            {"name": "toX", "type": "f64"},
+            {"name": "toY", "type": "f64"},
+            {"name": "toZ", "type": "f64"}
+          ]
+        },
+        "output": "bool",
+        "units": "moved"
+      },
+      {
+        "name": "server.pick",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "where", "type": "text", "maxBytes": 64}, {"name": "tag", "type": "text", "maxBytes": 64}]},
+        "output": {"type": "text", "maxBytes": 1024},
+        "units": "effectText"
+      },
+      {
+        "name": "server.play",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {
+          "fields": [
+            {"name": "effect", "type": "text", "maxBytes": 4096},
+            {"name": "x", "type": "f64"},
+            {"name": "y", "type": "f64"},
+            {"name": "z", "type": "f64"}
+          ]
+        },
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "server.playOn",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "effect", "type": "text", "maxBytes": 4096}, {"name": "who", "type": "u32"}]},
+        "output": "i32",
+        "units": "playNumber"
+      },
+      {
+        "name": "server.playing",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": "bool",
+        "units": "stillPlaying"
+      },
+      {
+        "name": "server.position",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": {"fields": [{"name": "known", "type": "bool"}, {"name": "x", "type": "f64"}, {"name": "y", "type": "f64"}, {"name": "z", "type": "f64"}]},
+        "units": "metres"
+      },
+      {
+        "name": "server.see",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "who", "type": "u32"}, {"name": "sees", "type": "bool"}]},
+        "output": "bool",
+        "units": "stillPlaying"
+      },
+      {
+        "name": "server.stop",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"fields": [{"name": "play", "type": "i32"}, {"name": "fade", "type": "i32"}]},
+        "output": "bool",
+        "units": "stopped"
+      },
+      {
+        "name": "server.timeLeft",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": "i32",
+        "output": "i32",
+        "units": "milliseconds"
+      }
+    ]
+  }
+}

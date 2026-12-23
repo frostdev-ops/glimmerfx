@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Fire bursts out of the ground, rolls up into itself and leaves a drift of smoke.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["fire", "smoke"],
+  "metres": 8,
+  "seconds": 3.4,
+  "fade": 3.0,
+  "fire": true,
+  "sprites": 116,
+  "pictures": 33.58,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

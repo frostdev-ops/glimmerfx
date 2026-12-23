@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A turning lump of ice that smokes with cold; a thin bright line and fine grit stay behind it.
+  "vfx": {
+    "bolt-frost": {
+      "particles": [
+        {"rate": 62, "maxCount": 52, "lifetime": 0.36, "speed": 0, "size": [0.05, 0.1, 0.07, 0.04, 0.01], "alpha": [0, 0.8, 0.6, 0.3, 0], "intensity": 2.6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.2, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 3.0, 0.02, 0, 0, 0, 0.01, 0]}},
+        {"rate": 60, "maxCount": 58, "lifetime": 0.42, "speed": 0, "size": [0.1, 0.26, 0.42, 0.5], "roll": [-180, 180], "alpha": [0, 0.5, 0.3, 0], "intensity": 0.9, "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8.5, 1.7, 0.1, 0, 0, 1, 0.03, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.4, "color": "#8fbce0", "intensity": 1.9, "emissive": 1, "blend": "alpha", "texture": "vfx/crystal.png", "flipbook": {"columns": 8, "rows": 8, "fps": 46}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17.125, 0, 1, 0, 0, 0, 0, 0]}},
+        {"rate": 76, "maxCount": 150, "lifetime": [0.3, 0.9], "speed": 0, "size": [0.058, 0.036, 0.01], "roll": [-180, 180], "alpha": [1, 0.8, 0.4, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png", "gravity": -1.2, "drag": 1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [2, 26, 0.1, 0, 0, 0.7, 0.4, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.55, "alpha": 0.35, "intensity": 1.4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 1, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 2.8, "fog": 0.4, "fadeOut": 0.15}
+    }
+  }
+}

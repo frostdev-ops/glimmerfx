@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Two rings of swords fly round somebody, point first, against each other: six at 2.05 m and chest height, four closer in at head height. Conjured blades: edge and fuller give light, each point draws an arc. Behind the one who wears it they are faint. The swords come and go one after the other, in half a second. Plays until it is stopped, then they are gone within about a second.
+  "vfx": {
+    "aura-swords": {
+      "cullDistance": [70, 90],
+      "particles": [
+        {"burst": 30, "duration": 0.7333, "loop": true, "maxCount": 180, "lifetime": 1.217, "speed": 0, "size": 1.47, "alpha": 0.8, "intensity": 1.7, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0.001, "texture": "vfx/sword.png", "flipbook": {"columns": 2, "rows": 1, "fps": 0.01}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 6, 2.05, 2.2, 1.15, 0.7333, 0, -1]}},
+        {"burst": 18, "duration": 0.7333, "loop": true, "maxCount": 108, "lifetime": 1.217, "speed": 0, "size": 0.24, "alpha": 0.2, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 6, 2.05, 2.2, 1.15, 0.7333, 0.05, 0]}},
+        {"burst": 18, "duration": 0.7333, "loop": true, "maxCount": 108, "lifetime": 1.217, "speed": 0, "size": 0.2, "alpha": 0.15, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 6, 2.05, 2.2, 1.15, 0.7333, 1.05, 0]}},
+        {"burst": 18, "duration": 0.7333, "loop": true, "maxCount": 108, "lifetime": 1.217, "speed": 0, "size": 0.15, "alpha": 0.1, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 6, 2.05, 2.2, 1.15, 0.7333, 2.05, 0]}},
+        {"burst": 18, "duration": 0.7333, "loop": true, "maxCount": 108, "lifetime": 1.217, "speed": 0, "size": 0.1, "alpha": 0.05, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 6, 2.05, 2.2, 1.15, 0.7333, 3.05, 0]}},
+        {"burst": 20, "duration": 0.8, "loop": true, "maxCount": 120, "lifetime": 1.328, "speed": 0, "size": 1.47, "alpha": 0.8, "intensity": 1.7, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0.001, "texture": "vfx/sword.png", "flipbook": {"columns": 2, "rows": 1, "fps": 0.01}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 4, 1.45, -1.6, 1.8, 0.8, 0, -2]}},
+        {"burst": 12, "duration": 0.8, "loop": true, "maxCount": 72, "lifetime": 1.328, "speed": 0, "size": 0.24, "alpha": 0.2, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 4, 1.45, -1.6, 1.8, 0.8, 0.07, 0]}},
+        {"burst": 12, "duration": 0.8, "loop": true, "maxCount": 72, "lifetime": 1.328, "speed": 0, "size": 0.2, "alpha": 0.15, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 4, 1.45, -1.6, 1.8, 0.8, 1.07, 0]}},
+        {"burst": 12, "duration": 0.8, "loop": true, "maxCount": 72, "lifetime": 1.328, "speed": 0, "size": 0.15, "alpha": 0.1, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 4, 1.45, -1.6, 1.8, 0.8, 2.07, 0]}},
+        {"burst": 12, "duration": 0.8, "loop": true, "maxCount": 72, "lifetime": 1.328, "speed": 0, "size": 0.1, "alpha": 0.05, "intensity": 1.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.001, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [19, 4, 1.45, -1.6, 1.8, 0.8, 3.07, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 9, "brightness": 7, "fog": 0.12, "fadeIn": 0.5, "fadeOut": 1, "offset": [0, 2.4, 0]}
+    }
+  }
+}

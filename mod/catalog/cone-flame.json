@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Fire pours forward in torn tongues, opens into a rolling cloud and fades in the air.",
+  "class": "strong",
+  "where": "cone",
+  "tags": ["fire"],
+  "metres": 8,
+  "seconds": 2.8,
+  "fade": 1.9,
+  "fire": true,
+  "sprites": 145,
+  "pictures": 23.79,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 3],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 2]
+  }
+}

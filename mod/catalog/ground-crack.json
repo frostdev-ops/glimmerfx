@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "The ground tears open from the middle, throwing dust and clods, with a glow deep in the cracks.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["earth", "fire"],
+  "metres": 5,
+  "seconds": 7.5,
+  "fade": 7.5,
+  "fire": false,
+  "sprites": 48,
+  "pictures": 10.14,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 4],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

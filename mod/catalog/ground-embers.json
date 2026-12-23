@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Small fires burn here and there on beds of ash and coals, embers rise in their warmth.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["fire"],
+  "metres": 2,
+  "seconds": 0,
+  "fade": 3.2,
+  "fire": true,
+  "sprites": 173,
+  "pictures": 19.94,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Dirt bursts up and tall stone spears shoot out of the ground, with dust and smoke between them.",
+  "class": "strong",
+  "steps": [
+    "hit-earth tint=#b89c78 size=1.3",
+    "ground-spikes tint=#a89478 size=1.5 at=60",
+    "ground-smoke tint=#a89880 size=1.4 at=180 brightness=0.8"
+  ]
+}

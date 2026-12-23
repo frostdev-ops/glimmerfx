@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A living vine is thrown along a line: it coils out of the hand, two thin ones wind round it, leaves open behind its tip, it is pulled taut, dries, breaks in four and falls.
+  "vfx": {
+    "beam-vine": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 64, "maxCount": 134, "lifetime": 1.5, "speed": 0, "size": 0.54, "alpha": 1, "color": "#69853c", "intensity": 1.35, "blend": "alpha", "lit": true, "align": "velocity", "stretch": 0, "texture": "vfx/vine.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [3.125, 0, 53, 2, 0, 16, 0, 0]}},
+        {"burst": 64, "maxCount": 134, "lifetime": 1.5, "speed": 0, "size": 0.2, "alpha": 1, "color": "#8fab4c", "intensity": 1.35, "blend": "alpha", "lit": true, "align": "velocity", "stretch": 0, "texture": "vfx/vine.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [3.125, 1, 61, 2, 0, 16, 2, 0]}},
+        {"burst": 64, "maxCount": 134, "lifetime": 1.5, "speed": 0, "size": 0.2, "alpha": 1, "color": "#7d9a43", "intensity": 1.35, "blend": "alpha", "lit": true, "align": "velocity", "stretch": 0, "texture": "vfx/vine.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [3.125, 2, 61, 2, 0, 16, 2, 0]}},
+        {"burst": 64, "maxCount": 134, "lifetime": 1.5, "speed": 0, "size": 0.29, "alpha": 1, "color": "#93c247", "intensity": 1.35, "blend": "alpha", "lit": true, "align": "velocity", "stretch": 0, "texture": "vfx/leaf.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [4.125, 0.04, 0.14, 0, 0, 0, 0, 0]}},
+        {"burst": 53, "maxCount": 112, "lifetime": 1.5, "speed": 0, "size": 0.17, "alpha": 0.45, "color": "#c4f08a", "intensity": 1.0, "blend": "additive", "emissive": 1, "align": "velocity", "stretch": 0, "texture": "vfx/thread.png", "flipbook": {"columns": 1, "rows": 8, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [3.125, 0, 53, 1.05, 1, 8, 0, 0]}}
+      ],
+      "light": {"color": "#e9ffd2", "offset": [0, 0, 5], "radius": 10, "brightness": 2.0, "fog": 0.15, "lifetime": 1.4, "fadeIn": 0.08, "fadeOut": 0.45}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "One breath of mist from a mouth: it comes strong, slows, rises a little and is gone.",
+  "class": "small",
+  "where": "cone",
+  "tags": ["smoke", "frost"],
+  "metres": 0.9,
+  "seconds": 1.7,
+  "fade": 1.7,
+  "up": 1.6,
+  "fire": false,
+  "sprites": 34,
+  "pictures": 1.75,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 4],
+    "speed": "ok",
+    "brightness": [0.7, 1.3],
+    "count": [0.7, 2]
+  }
+}

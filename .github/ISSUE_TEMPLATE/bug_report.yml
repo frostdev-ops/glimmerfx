@@ -1,0 +1,42 @@
+name: Problem
+description: An effect or GlimmerFX does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. A picture or a short clip helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: effect
+    attributes:
+      label: Effect and words
+      description: The name of the effect and what you changed. `/fx info <name>` says what can be changed.
+      placeholder: hit-star tint=frost size=2
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: GlimmerFX and Kiln (both are in kiln/logs/kiln.log).
+      placeholder: GlimmerFX 0.1.0, Kiln 0.2.0-dev.33.28
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      options:
+        - Single player
+        - Co-op, as the host
+        - Co-op, as a guest
+        - Dedicated server
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: kiln.log
+      description: Attach `kiln/logs/kiln.log` (drag the file here), or paste the lines around the problem. Check it for anything you would rather not share.
+      render: text

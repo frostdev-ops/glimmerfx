@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Somebody comes down hard: the ground cracks, a ring of dust runs out low, stones skip and a cloud hangs.",
+  "class": "strong",
+  "steps": [
+    "ground-land size=1.5",
+    "blast-stomp",
+    "ground-crack tint=#2c2a28 size=0.8"
+  ]
+}

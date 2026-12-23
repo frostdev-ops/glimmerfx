@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A spider's web holds the legs: webs and threads from shin to ground sag, tear and stick again, with dew.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["nature"],
+  "metres": 1.8,
+  "seconds": 0,
+  "fade": 3.5,
+  "up": 0,
+  "fire": false,
+  "sprites": 73,
+  "pictures": 2.45,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 2],
+    "count": "ok"
+  }
+}

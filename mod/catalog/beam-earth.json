@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Torn earth and dust stream from the far end back to the start, clods fall out. A tint stains the dust.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["earth"],
+  "metres": 1.1,
+  "seconds": 1.1,
+  "fade": 1.1,
+  "line": true,
+  "fire": false,
+  "sprites": 324,
+  "pictures": 3.23,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 3],
+    "speed": "ok",
+    "brightness": [0.4, 1.6],
+    "count": "ok"
+  }
+}

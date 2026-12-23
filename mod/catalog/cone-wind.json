@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A gust seen by what it carries: sandy dust, leaves and streaks of air. A tint colours only the streaks.",
+  "class": "strong",
+  "where": "cone",
+  "tags": ["wind", "nature"],
+  "metres": 8,
+  "seconds": 2.3,
+  "fade": 1.7,
+  "fire": false,
+  "sprites": 148,
+  "pictures": 3.5,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 2],
+    "count": [0.7, 2]
+  }
+}

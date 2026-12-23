@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A clock on the ground, 5 m round, whose hands tick later and later until they stand still. Played with pitch=-90: only so can its hands turn.
+  "vfx": {
+    "ground-dial": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 1, "maxCount": 1, "lifetime": 3.9, "speed": 0, "size": 10.36, "alpha": 0.62, "intensity": 2.3, "emissive": 1, "blend": "additive", "texture": "vfx/dial.png", "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [8, 0, 0, 0, 0.6, 0, 0.015, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 3.8, "speed": 0, "size": 1, "intensity": 6.5, "emissive": 1, "blend": "additive", "texture": "vfx/hands.png", "flipbook": {"columns": 4, "rows": 1, "fps": 0.01}, "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [11, 4.35, 30, 0.06, 0, 0, 0, -1]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 3.8, "speed": 0, "size": 1, "intensity": 5.5, "emissive": 1, "blend": "additive", "texture": "vfx/hands.png", "flipbook": {"columns": 4, "rows": 1, "fps": 0.01}, "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [11, 2.7, 6, 0.09, 60, 0, 0, -2]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 3.8, "speed": 0, "size": 1, "alpha": 0.8, "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/hands.png", "flipbook": {"columns": 4, "rows": 1, "fps": 0.01}, "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [11, 4.35, 30, 0.03, 15, 1, 0, -3]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 1.6, "fog": 0.3, "lifetime": 3.6, "fadeIn": 0.2, "fadeOut": 0.8}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A clock on the ground whose hands tick later and later until they stand still.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["arcane", "light"],
+  "metres": 10,
+  "seconds": 3.9,
+  "fade": 3.9,
+  "pitch": -90,
+  "fire": false,
+  "sprites": 4,
+  "pictures": 2.1,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.3],
+    "brightness": "ok",
+    "count": {"no": "made of single pictures"}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Ice shoots out in needles, breaks, and rings on the ground.
+  "vfx": {
+    "hit-frost": {
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 0.16, "speed": 0, "size": [0.8, 2.0, 1.2], "alpha": [1, 0.5, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 17, "maxCount": 38, "lifetime": [0.3, 0.5], "speed": 0, "size": 0.13, "alpha": [1, 1, 0.8, 0], "intensity": 2.6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [18.5, 1.0, -0.75, 0.07, 0.06, 1, 0.22, 0]}},
+        {"burst": 18, "maxCount": 40, "lifetime": [0.6, 1.0], "speed": 0, "size": 0.14, "roll": [-180, 180], "color": "#a3c8e2", "intensity": 1.7, "emissive": 1, "blend": "alpha", "texture": "vfx/crystal.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.125, 5.6, -0.3, 10, 1.4, 0.15, 1, 1.0]}},
+        {"burst": 30, "maxCount": 66, "lifetime": [0.4, 1.1], "speed": 0, "size": [0.09, 0.05, 0.02], "roll": [-180, 180], "alpha": [1, 0.9, 0.6, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 3.2, -1, 1.2, 2.4, 0.1, 1, 1.0]}},
+        {"burst": 9, "maxCount": 22, "lifetime": [0.6, 1.0], "speed": 0, "size": [0.35, 0.85, 1.15], "roll": [-180, 180], "alpha": [0, 0.5, 0.3, 0], "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.5, 2.2, -0.6, 0.5, 3, 0.15, 0.8, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 7, "brightness": 5, "fog": 0.4, "lifetime": 0.4, "fadeOut": 0.34}
+    }
+  }
+}

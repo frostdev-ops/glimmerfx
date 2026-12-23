@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Metal on a body heats up: seams of heat creep along the edges of plates, sparks spit, the air above shimmers. Loops until it is stopped.
+  "vfx": {
+    "aura-heat": {
+      "cullDistance": [70, 95],
+      "particles": [
+        {"rate": 5, "maxCount": 24, "alpha": [0, 0.3, 0.18, 0], "color": "#2b2624", "roll": [-180, 180], "lit": true, "flipbook": {"columns": 8, "rows": 8}, "lifetime": [1.2, 2.0], "speed": 0, "size": [0.5, 1.0, 1.6], "texture": "vfx/wisp.png", "blend": "alpha", "shader": {"file": "shaders/build/motion.spv", "constants": [11.25, 0.4, 2.8, 0.08, 0, 0.3, 0, 0]}, "sampler": "clamp"},
+        {"rate": 11, "maxCount": 31, "alpha": [0, 0.17, 0.1, 0], "color": "#e6dccf", "roll": [-180, 180], "lit": true, "flipbook": {"columns": 8, "rows": 8}, "lifetime": [0.7, 1.2], "speed": 0, "size": [0.35, 0.7, 1.0], "texture": "vfx/wisp.png", "blend": "alpha", "shader": {"file": "shaders/build/motion.spv", "constants": [11.25, 0.32, 3.0, 0.12, 0, 0.3, 0, 0]}, "sampler": "clamp"},
+        {"rate": 3, "maxCount": 8, "lifetime": 1.0, "speed": 0, "size": 2.8, "alpha": [0, 0.38, 0], "intensity": 3.0, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"alpha": 1, "intensity": 7, "emissive": 1, "flipbook": {"columns": 8, "rows": 8, "fps": 8}, "rate": 9, "maxCount": 41, "lifetime": [1.6, 1.95], "speed": 0, "size": 0.74, "texture": "vfx/seam.png", "blend": "alpha", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [1.25, 0.37, -0.8, 1.5, 0, 2.0, 0, 0]}, "sampler": "clamp", "align": "velocity", "stretch": 0.01},
+        {"rate": 5, "maxCount": 26, "alpha": 0.22, "intensity": 3.5, "emissive": 1, "blend": "additive", "lifetime": [1.3, 2.2], "speed": 0, "size": 0.8, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [1.125, 0.32, -0.75, 1.4, 0.4, 0, 0, 0]}},
+        {"rate": 52, "maxCount": 118, "lifetime": [0.45, 1.0], "speed": 0, "size": [0.1, 0.08, 0.02], "alpha": [1, 1, 0.9, 0.5, 0], "intensity": 14, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [1, 5.6, 0.0, 9, 1.0, 0.38, 1, 0.95]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 8, "brightness": 8, "fog": 0.35, "flicker": 0.25, "fadeIn": 0.25, "fadeOut": 1.1}
+    }
+  }
+}

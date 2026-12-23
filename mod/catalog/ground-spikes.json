@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Spears of ice or stone shoot up and stay.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["frost", "earth"],
+  "metres": 4,
+  "seconds": 7.5,
+  "fade": 7.5,
+  "fire": false,
+  "sprites": 78,
+  "pictures": 2.89,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.5],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

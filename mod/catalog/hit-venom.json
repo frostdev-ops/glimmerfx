@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A thick drop bursts: a low crown, strings, drops and a hiss of vapour.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["poison", "water"],
+  "metres": 1.4,
+  "seconds": 1.6,
+  "fade": 1.5,
+  "fire": false,
+  "sprites": 58,
+  "pictures": 9.81,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

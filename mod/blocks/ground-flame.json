@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A standing wall of fire, 6 m long.
+  "vfx": {
+    "ground-flame": {
+      "particles": [
+        {"burst": 12, "maxCount": 30, "lifetime": [3.6, 4.6], "speed": 0, "size": 0.5, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.35,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.1875, 2.6, 9, 3.6, 0.05, 0.5, 0.95, 0.05]}},
+        {"burst": 12, "maxCount": 30, "lifetime": [3.6, 4.6], "speed": 0, "size": 0.5, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.35,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.15625, 2.6, 9, 3.6, 0.05, 0.5, 0.95, 0.05]}},
+        {"burst": 12, "maxCount": 30, "lifetime": [3.6, 4.6], "speed": 0, "size": 0.4, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 64}, "sampler": "clamp", "depthFade": 0.25,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.1875, 2.9, 9, 1.9, 0.1, 0.9, 1.05, 0.05]}},
+        {"burst": 12, "maxCount": 30, "lifetime": [3.6, 4.6], "speed": 0, "size": 0.4, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 64}, "sampler": "clamp", "depthFade": 0.25,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.15625, 2.9, 9, 1.9, 0.1, 0.9, 1.05, 0.05]}},
+        {"rate": 30, "duration": 3.6, "maxCount": 110, "lifetime": [0.7, 1.5], "speed": 0, "size": [0.035, 0.03, 0.01], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11, 2.8, 3.4, 0.1, 0, 0.3, 0, 0]}},
+        {"rate": 6, "duration": 3.2, "maxCount": 42, "lifetime": [1.6, 2.6], "speed": 0, "size": [0.8, 1.8, 2.4], "roll": [-180, 180], "alpha": [0, 0.3, 0.18, 0], "color": "#3a3532", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11.25, 2.2, 3.4, 0.06, -0.3, 2.2, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 12, "brightness": 8, "fog": 0.4, "offset": [0, 1.4, 0], "lifetime": 4.6, "fadeIn": 0.3, "fadeOut": 1.2, "flicker": 0.12}
+    }
+  }
+}

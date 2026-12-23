@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A slow, thick cloud that swells and rolls in place.",
+  "class": "strong",
+  "where": "cloud",
+  "tags": ["poison", "smoke"],
+  "metres": 6,
+  "seconds": 5.0,
+  "fade": 5.0,
+  "fire": false,
+  "sprites": 72,
+  "pictures": 7.34,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.4, 1.3],
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

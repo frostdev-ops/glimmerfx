@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "One thin bowed thread of light flies across behind a sparkling head and draws in behind it.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["light", "life"],
+  "metres": 0.4,
+  "seconds": 0.8,
+  "fade": 0.8,
+  "line": true,
+  "fire": false,
+  "sprites": 188,
+  "pictures": 0.03,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 4],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

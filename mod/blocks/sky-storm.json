@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A thunderhead gathers 16 m up and turns, 30 m wide, lit from inside.
+  "vfx": {
+    "sky-storm": {
+      "cullDistance": [250, 320],
+      "particles": [
+        {"burst": 130, "maxCount": 270, "lifetime": [4.6, 6.2], "speed": 0, "size": [4, 8, 9.5, 10], "roll": [-180, 180], "alpha": [0, 0.8, 0.85, 0.75, 0], "color": "#7f8798", "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [14.25, 2.0, 15, 16, 0.34, 3.6, 5, 1.7]}},
+        {"burst": 44, "maxCount": 92, "lifetime": [4.4, 5.8], "speed": 0, "size": [3, 6, 7, 7.5], "roll": [-180, 180], "alpha": [0, 0.55, 0.6, 0.5, 0], "color": "#5a6070", "lit": true, "blend": "alpha", "texture": "vfx/smoke-plume.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [14.25, 1.5, 12, 17, 0.34, 2.0, 5, 1.7]}},
+        {"burst": 50, "maxCount": 104, "lifetime": [4.2, 5.6], "speed": 0, "size": [3, 5.5, 6.5, 6.5], "roll": [-180, 180], "alpha": [0, 0.2, 0.24, 0.18, 0], "color": "#9aa4b8", "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [14, 1.0, 13, 14.8, 0.45, 1.2, 5, 1.7]}},
+        {"rate": 5, "duration": 4.8, "maxCount": 12, "lifetime": [0.1, 0.26], "speed": 0, "size": [6, 12, 8], "alpha": [0, 0.8, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [14, 1.0, 11, 15.4, 0.3, 1.6, 5, 1.7]}},
+        {"rate": 4, "duration": 4.6, "delay": 0.7, "maxCount": 10, "lifetime": [0.12, 0.24], "speed": 0, "size": [5, 7], "roll": [-180, 180], "alpha": [1, 0.8, 0.2], "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [14.5, 1.5, 11, 14.4, 0.3, 1.0, 5, 1.7]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 30, "brightness": 5, "fog": 0.4, "offset": [0, 11, 0], "lifetime": 5.4, "fadeIn": 1.4, "fadeOut": 1.2, "flicker": 0.7}
+    }
+  }
+}

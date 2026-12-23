@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Threads pulled out of the far end of the line to its start, for as long as it is held: a dark heart, a bright edge, thick drops that run along them.
+  "vfx": {
+    "beam-draw": {
+      "cullDistance": [120, 160],
+      "particles": [
+        {"rate": 560, "maxCount": 238, "lifetime": 0.42, "speed": 0, "size": 0.3, "alpha": 0.8, "color": "#5a4246", "intensity": 1, "emissive": 1, "blend": "alpha", "texture": "vfx/run.png", "flipbook": {"columns": 8, "rows": 1}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [16, 4, 0.3, 0.16, 0.42, 0.06, 0.06, 0]}},
+        {"rate": 300, "maxCount": 128, "lifetime": 0.42, "speed": 0, "size": 0.14, "alpha": 0.85, "intensity": 2.8, "emissive": 1, "blend": "additive", "texture": "vfx/run.png", "flipbook": {"columns": 8, "rows": 1}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [16, 4, 0.3, 0.16, 0.42, 0.06, 0.07, 0]}},
+        {"rate": 9, "maxCount": 27, "lifetime": 1.25, "speed": 0, "size": 0.36, "alpha": [0, 0.9, 0.9, 0.6], "intensity": 3.5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [16, 4, 0.3, 0.16, 1.25, 0.06, 0, 0]}},
+        {"rate": 30, "maxCount": 69, "lifetime": 1.0, "speed": 0, "size": 0.08, "alpha": [0, 1, 1, 0.6], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [16, 4, 0.3, 0.2, 1, 0.1, 0, 0]}},
+        {"rate": 14, "maxCount": 25, "lifetime": 0.75, "speed": 0, "size": [0.5, 0.5, 0.3], "roll": [-180, 180], "alpha": [0, 0.6, 0.4, 0], "color": "#2a2024", "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [16, 4, 0.3, 0.4, 2.6, 0.2, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.2, "fog": 0.3, "fadeIn": 0.2, "fadeOut": 0.35}
+    }
+  }
+}

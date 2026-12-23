@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A standing wall of fire six metres long, shedding rising embers and dark smoke.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["fire", "smoke"],
+  "metres": 6,
+  "seconds": 5.8,
+  "fade": 4.6,
+  "fire": true,
+  "sprites": 85,
+  "pictures": 12.6,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 1.3],
+    "brightness": [0.4, 1.4],
+    "count": [0.7, 2]
+  }
+}

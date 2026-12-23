@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A front rolls out and curls over higher than a person, earth and grass thrown ahead.",
+  "class": "strong",
+  "where": "wave",
+  "tags": ["wind", "earth"],
+  "metres": 10,
+  "seconds": 1.8,
+  "fade": 1.6,
+  "fire": false,
+  "sprites": 324,
+  "pictures": 12.23,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 1.5],
+    "count": "ok"
+  }
+}

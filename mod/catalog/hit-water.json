@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Water bursts on what it hits: threads fly, break into drops and fall.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["water"],
+  "metres": 1.6,
+  "seconds": 0.9,
+  "fade": 0.9,
+  "fire": false,
+  "sprites": 41,
+  "pictures": 7.01,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

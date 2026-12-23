@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A circular crust of rime spreads over the ground with small upright needles, mist and sparkles.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["frost"],
+  "metres": 4,
+  "seconds": 8,
+  "fade": 8,
+  "fire": false,
+  "sprites": 120,
+  "pictures": 2.89,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 4],
+    "speed": [0.75, 1.3],
+    "brightness": [0.4, 1.4],
+    "count": [0.4, 1.4]
+  }
+}

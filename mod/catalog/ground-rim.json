@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A thin, broken seam of light creeping round a circle, with soft wisps and motes rising off it.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["arcane", "force", "light"],
+  "metres": 2,
+  "seconds": 0,
+  "fade": 2.0,
+  "pitch": -90,
+  "fire": false,
+  "sprites": 292,
+  "pictures": 1.51,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 4],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 2]
+  }
+}

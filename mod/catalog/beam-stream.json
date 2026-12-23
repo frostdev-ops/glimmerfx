@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Bright motes and faint wisps arch in curved streams from the start into the far end.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["arcane", "light", "life"],
+  "metres": 0.5,
+  "seconds": 1.5,
+  "fade": 1.5,
+  "line": true,
+  "fire": false,
+  "sprites": 370,
+  "pictures": 1.42,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": [0.5, 1],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

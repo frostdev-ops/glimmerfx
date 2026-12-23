@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A lance of darkness tears open: black and bright flames shoot out.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["shadow", "arcane"],
+  "metres": 2.6,
+  "seconds": 1.7,
+  "fade": 1.6,
+  "fire": false,
+  "sprites": 130,
+  "pictures": 8.41,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.5, 2]
+  }
+}

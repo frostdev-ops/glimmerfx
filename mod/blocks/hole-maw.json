@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A hole that eats the light round it, 1.8 m over the ground; draws in from 4.5 m. Loops until stopped
+  "vfx": {
+    "hole-maw": {
+      "cullDistance": [150, 200],
+      "light": {"color": "#ffffff", "radius": 8, "brightness": 0.9, "offset": [0, 1.9, 0], "fadeIn": 0.4, "fadeOut": 0.4, "fog": 0.14},
+      "particles": [
+        {"burst": 1, "rate": 1.6, "maxCount": 5, "lifetime": 1.6, "speed": 0, "size": [9.8, 10.4, 10.6], "alpha": [0, 0.85, 0.85, 0], "color": "#08060e", "emissive": 1, "blend": "alpha", "texture": "vfx/billow.png", "sampler": "clamp", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.1, 0, 0.5, 0, 0, 0, 0]}},
+        {"burst": 5, "rate": 3.4, "maxCount": 14, "lifetime": [1.4, 2.2], "speed": 0, "size": [4.5, 6.0, 5.0], "roll": [-180, 180], "alpha": [0, 0.3, 0.3, 0], "color": "#0c0a14", "emissive": 1, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "depthFade": 1.5, "shader": {"file": "shaders/build/motion.spv", "constants": [13, 1.6, 2.4, 0.5, 0, 0.3, 0, 0.6]}},
+        {"rate": 1, "maxCount": 4, "lifetime": 2.0, "speed": 0, "size": 10.4, "alpha": [0, 0.6, 0], "intensity": 1.4, "emissive": 1, "blend": "additive", "texture": "vfx/swirl.png", "flipbook": {"columns": 4, "rows": 4, "fps": 8}, "sampler": "clamp", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.13, 0, 0.6, 0, 0, 0, 0]}},
+        {"burst": 1, "rate": 3, "maxCount": 6, "lifetime": 1.1, "speed": 0, "size": [8.0, 8.8, 8.4], "roll": [-180, 180], "alpha": [0, 0.55, 0.55, 0], "intensity": 3.2, "emissive": 1, "blend": "additive", "texture": "vfx/corona.png", "sampler": "clamp", "depthFade": 2.6, "shader": {"file": "shaders/build/motion.spv", "constants": [17, 1.75, 0, 0.5, 0, 0, 0, 0]}},
+        {"burst": 1, "rate": 5, "maxCount": 7, "lifetime": 0.9, "speed": 0, "size": 3.05, "alpha": [0, 1, 1, 1, 0], "color": "#030205", "emissive": 1, "blend": "alpha", "texture": "vfx/void.png", "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 1.83, 0, 0.5, 0, 0, 0, 0]}},
+        {"rate": 95, "maxCount": 163, "lifetime": [0.9, 1.7], "speed": 0, "size": [0.07, 0.105, 0.05], "alpha": [0, 1, 0.8, 0], "intensity": 6.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.1, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [3, 2.35, 1.72, 3.2, 0.14, 0, 0, 0]}},
+        {"rate": 46, "maxCount": 89, "lifetime": [1.0, 1.9], "speed": 0, "size": [0.06, 0.11, 0.05], "alpha": [0, 0.8, 0.6, 0], "intensity": 3.5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.13, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [3, 3.2, 1.6, 2.2, 0.32, 0, 0, 0]}},
+        {"burst": 12, "rate": 13, "maxCount": 47, "lifetime": [1.6, 2.6], "speed": 0, "size": [1.2, 2.3, 2.0], "roll": [-180, 180], "alpha": [0, 0.8, 0.65, 0], "color": ["#3a3344", "#121017"], "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [14, 1.9, 5.0, 0.5, 1.2, 0.9, 3, 2.2]}},
+        {"burst": 12, "rate": 19, "maxCount": 57, "lifetime": [1.5, 2.3], "speed": 0, "size": [1.0, 2.5, 2.1], "roll": [-180, 180], "alpha": [0, 0.85, 0.9, 0], "color": ["#4a4254", "#100e14"], "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [1, 5.0, 1.75, 0.42, 0.9, 1.7, 1.0, 0.4]}},
+        {"burst": 8, "rate": 16, "maxCount": 38, "lifetime": [1.1, 1.8], "speed": 0, "size": 0.13, "roll": [-180, 180], "alpha": [0, 1, 1, 0.9], "color": "#6e573d", "intensity": 1.1, "lit": true, "blend": "alpha", "texture": "vfx/clod.png", "flipbook": {"columns": 8, "rows": 8, "fps": 30}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [1.25, 5.0, 1.75, 0.35, 0.2, 2.4, 0.9, 0.3]}},
+        {"burst": 24, "rate": 66, "maxCount": 138, "lifetime": [0.9, 1.7], "speed": 0, "size": [0.08, 0.13, 0.09], "alpha": [0, 1, 0.9, 0], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.11, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [1, 5.4, 1.75, 0.45, 0.8, 1.9, 1.1, 0.35]}}
+      ]
+    }
+  }
+}

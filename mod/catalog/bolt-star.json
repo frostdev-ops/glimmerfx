@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A bright point with two threads of light wound round its way.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["light", "force", "arcane"],
+  "metres": 0.8,
+  "seconds": 0,
+  "fade": 0.6,
+  "fire": false,
+  "sprites": 97,
+  "pictures": 0.03,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.3],
+    "brightness": "ok",
+    "count": [0.75, 2]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Light comes down in soft veils that turn past each other, motes hanging in it.",
+  "class": "strong",
+  "where": "column",
+  "tags": ["light", "holy"],
+  "metres": 2.5,
+  "seconds": 2.4,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 79,
+  "pictures": 1.43,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

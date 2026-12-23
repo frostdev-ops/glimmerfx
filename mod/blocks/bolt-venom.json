@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A heavy, glossy drop that wobbles and stretches; strings tear off it and drip, a thin vapour stays behind.
+  "vfx": {
+    "bolt-venom": {
+      "cullDistance": [90, 125],
+      "particles": [
+        {"rate": 14, "maxCount": 30, "lifetime": [0.5, 0.85], "speed": 0, "size": 0.95, "alpha": 0.24, "color": "#b4d184", "intensity": 1.2, "blend": "alpha", "lit": true, "depthFade": 0.2, "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [6.125, 0.1, 2.5, -0.4, 0.3, 0.25, 0, -64]}},
+        {"rate": 11, "maxCount": 24, "lifetime": [0.45, 0.7], "speed": 0, "size": 0.25, "alpha": 1, "color": "#9fd62a", "intensity": 2.2, "blend": "alpha", "emissive": 0.35, "align": "velocity", "stretch": 0, "texture": "vfx/tendril.png", "flipbook": {"columns": 8, "rows": 1, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [6.125, 0.66, 1.8, 3, 0.75, 1.5, 0.62, 8]}},
+        {"rate": 20, "maxCount": 44, "lifetime": [0.5, 0.85], "speed": 0, "size": 0.2, "alpha": 1, "color": "#9fd62a", "intensity": 2.2, "blend": "alpha", "emissive": 0.35, "align": "velocity", "stretch": 0, "texture": "vfx/venom.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [6.125, 0.25, 1.2, 9, 0.6, 0.9, 0.28, 8]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.36, "alpha": 1, "color": "#9fd62a", "intensity": 2.2, "blend": "alpha", "emissive": 0.35, "align": "velocity", "stretch": 0, "texture": "vfx/tendril.png", "flipbook": {"columns": 8, "rows": 1, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [5.125, 1.42, 0, 9, 8, 1.55, 0, 0.09]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 1.32, "alpha": 1, "color": "#9fd62a", "intensity": 2.2, "blend": "alpha", "emissive": 0.35, "align": "velocity", "stretch": 0, "texture": "vfx/venom.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [5.125, 0.53, 0, 10, 8, 1.32, 1, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 1.32, "alpha": 1, "color": "#9fd62a", "intensity": 2.2, "blend": "alpha", "emissive": 0.35, "align": "velocity", "stretch": 0, "texture": "vfx/venom.png", "flipbook": {"columns": 4, "rows": 4, "fps": 100}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-lines.spv", "constants": [5.125, 0.53, 8, 10, 8, 1.32, -1, 0]}}
+      ],
+      "light": {"color": "#eaffc4", "radius": 4, "brightness": 1.5, "fog": 0.2, "fadeOut": 0.15}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A heavy gas that creeps over the ground, hip to chest high, frayed at its edge.",
+  "class": "strong",
+  "where": "cloud",
+  "tags": ["poison", "smoke"],
+  "metres": 10,
+  "seconds": 0,
+  "fade": 4.6,
+  "fire": false,
+  "sprites": 372,
+  "pictures": 7.36,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

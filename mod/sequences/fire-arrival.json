@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Fire runs in over the ground and climbs into a figure, bursts off it, and leaves the ground scorched.",
+  "class": "strong",
+  "steps": [
+    "aura-gather tint=#ff7a2e",
+    "ground-scorch tint=#ff6820 size=0.75 at=300 brightness=0.9",
+    "aura-burst tint=#ff7a2e at=480"
+  ]
+}

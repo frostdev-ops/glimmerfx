@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Points of light climb slowly round the body.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["light", "holy", "life"],
+  "metres": 1.6,
+  "seconds": 0,
+  "fade": 2.6,
+  "fire": false,
+  "sprites": 66,
+  "pictures": 0.03,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 4],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

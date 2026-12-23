@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Cold is drawn in and then sinks down the body.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["frost", "shadow"],
+  "metres": 1.2,
+  "seconds": 2.3,
+  "fade": 1.8,
+  "fire": false,
+  "sprites": 91,
+  "pictures": 1.77,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

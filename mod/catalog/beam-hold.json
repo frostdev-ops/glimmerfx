@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A held beam with winding strands, sinking mist and bright spray thrown back from the far end.",
+  "class": "strong",
+  "where": "beam",
+  "tags": ["arcane", "force"],
+  "metres": 1.1,
+  "seconds": 0,
+  "fade": 1.1,
+  "line": true,
+  "fire": false,
+  "sprites": 155,
+  "pictures": 4.65,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A ringed star sign opens before the hand, turns, then bursts into sparks.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["arcane"],
+  "metres": 0.8,
+  "seconds": 0.9,
+  "fade": 0.8,
+  "fire": false,
+  "sprites": 27,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": [0.75, 1.25],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

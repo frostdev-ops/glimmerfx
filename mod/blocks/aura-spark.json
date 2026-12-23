@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Arcs jump from place to place on the body.
+  "vfx": {
+    "aura-spark": {
+      "particles": [
+        {"rate": 15, "maxCount": 7, "lifetime": [0.07, 0.16], "speed": 0, "size": [0.6, 0.9], "roll": [-180, 180], "alpha": [1, 0.8, 0.3], "intensity": 7, "emissive": 1, "blend": "additive", "texture": "vfx/fork.png", "flipbook": {"columns": 4, "rows": 4}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.5, 0.34, 0, 0, 1.4, 0, 0, 0]}},
+        {"rate": 22, "maxCount": 26, "lifetime": [0.2, 0.5], "speed": 0, "size": [0.03, 0.01], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 8, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 2.6, -1, 8, 1.2, 0.3, 1.8, 1.0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.8, "fog": 0.3, "fadeIn": 0.1, "fadeOut": 0.3, "flicker": 0.9}
+    }
+  }
+}

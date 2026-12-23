@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A long splinter that flies point first and turns slowly, light on its edges.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["frost", "earth"],
+  "metres": 0.9,
+  "seconds": 0,
+  "fade": 0.8,
+  "fire": false,
+  "sprites": 275,
+  "pictures": 0.11,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.5],
+    "brightness": "ok",
+    "count": [0.6, 2]
+  }
+}

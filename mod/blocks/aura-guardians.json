@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Three hooded guardians of light go round somebody at 4.5 m, a round in 9 s, each with a veil behind it. Plays until it is stopped; stop it 2 s before the end.
+  "vfx": {
+    "aura-guardians": {
+      "cullDistance": [70, 90],
+      "particles": [
+        {"burst": 1, "duration": 3, "loop": true, "maxCount": 6, "lifetime": 3.5, "speed": 0, "size": 2.7, "alpha": 0.55, "intensity": 2.4, "emissive": 1, "blend": "alpha", "texture": "vfx/guardian.png", "flipbook": {"columns": 4, "rows": 2, "fps": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.32, 9, 0, 0, 3, 0]}},
+        {"burst": 1, "duration": 3, "loop": true, "maxCount": 6, "lifetime": 3.5, "speed": 0, "size": 2.7, "alpha": 0.55, "intensity": 2.4, "emissive": 1, "blend": "alpha", "texture": "vfx/guardian.png", "flipbook": {"columns": 4, "rows": 2, "fps": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.32, 9, 0.33333, 0, 3, 0]}},
+        {"burst": 1, "duration": 3, "loop": true, "maxCount": 6, "lifetime": 3.5, "speed": 0, "size": 2.7, "alpha": 0.55, "intensity": 2.4, "emissive": 1, "blend": "alpha", "texture": "vfx/guardian.png", "flipbook": {"columns": 4, "rows": 2, "fps": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.32, 9, 0.66667, 0, 3, 0]}},
+        {"burst": 60, "duration": 3, "loop": true, "maxCount": 360, "lifetime": 3.5, "speed": 0, "size": 1.1, "alpha": 0.13, "intensity": 1.0, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.25, 9, -0.012, 0.1, 3, 0]}},
+        {"burst": 60, "duration": 3, "loop": true, "maxCount": 360, "lifetime": 3.5, "speed": 0, "size": 1.35, "roll": [-180, 180], "alpha": 0.055, "intensity": 1.2, "emissive": 1, "blend": "additive", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.15, 9, -0.012, 0.075, 3, 0]}},
+        {"burst": 24, "duration": 3, "loop": true, "maxCount": 144, "lifetime": 3.5, "speed": 0, "size": 0.05, "alpha": 0.9, "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [15, 4.5, 1.2, 9, -0.01, 0.07, 3, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 15, "brightness": 12, "fog": 0.12, "fadeIn": 0.6, "fadeOut": 1.4, "offset": [0, 3, 0]}
+    }
+  }
+}

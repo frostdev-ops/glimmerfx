@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // The ground tears open from the middle. Something glows down there.
+  "vfx": {
+    "ground-crack": {
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 7.5, "speed": 0, "size": 5.6, "alpha": [1, 1, 1, 1, 1, 1, 0.8, 0], "color": "#0d0b0a", "emissive": 0, "blend": "alpha", "texture": "vfx/cracks.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.11, 0, 0.3, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 5.4, "speed": 0, "size": 5.6, "alpha": [1, 0.7, 0.46, 0.52, 0.32, 0.2, 0.08, 0], "intensity": 1.5, "emissive": 1, "blend": "additive", "texture": "vfx/heat.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.13, 0, 0.3, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.55, "speed": 0, "size": 5.6, "alpha": [0.9, 0.3, 0.08, 0], "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/cracks.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.14, 0, 0.3, 0, 0, 0, 0]}},
+        {"burst": 16, "maxCount": 40, "lifetime": [0.7, 1.2], "speed": 0, "size": 0.16, "roll": [-180, 180], "color": "#8c7355", "intensity": 1.3, "lit": true, "blend": "alpha", "texture": "vfx/clod.png", "flipbook": {"columns": 8, "rows": 8, "fps": 50}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.375, 5, 0.4, 13, 0.5, 0.8, 1, 0.05]}},
+        {"burst": 10, "maxCount": 24, "lifetime": [1.2, 2.2], "speed": 0, "size": 1, "alpha": [0, 0.9, 0.75, 0.4, 0.15, 0], "color": "#b89c78", "intensity": 1.3, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/dust-right.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 7, 2.6, 1.3, 0.4, 0.7, 0.35, 0.15]}},
+        {"burst": 10, "maxCount": 24, "lifetime": [1.2, 2.2], "speed": 0, "size": 1, "alpha": [0, 0.9, 0.75, 0.4, 0.15, 0], "color": "#b89c78", "intensity": 1.3, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/dust-left.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [19.25, 7, 2.6, -1.3, 0.4, 0.7, 0.35, 0.15]}},
+        {"burst": 9, "maxCount": 22, "lifetime": [1.2, 2.2], "speed": 0, "size": [0.5, 1.3, 1.8], "roll": [-180, 180], "alpha": [0.5, 0.45, 0.2, 0], "color": "#a88c68", "intensity": 1.3, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.4,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.25, 2.1, 13, 0.7, 0.2, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 5, "brightness": 2.4, "fog": 0.4, "offset": [0, 0.3, 0], "lifetime": 3, "fadeOut": 2.2}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A breath of light spreads over the ground; stalks, leaves and glowing tips rise from it.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["nature", "life", "light"],
+  "metres": 6,
+  "seconds": 8.1,
+  "fade": 8,
+  "fire": false,
+  "sprites": 270,
+  "pictures": 0.46,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.75, 1.3],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

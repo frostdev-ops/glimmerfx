@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A ragged lance of darkness with a bright rim and arcs that tear at its edges.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["shadow", "arcane"],
+  "metres": 3.5,
+  "seconds": 0,
+  "fade": 0.6,
+  "fire": false,
+  "sprites": 136,
+  "pictures": 11.21,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 1.3]
+  }
+}

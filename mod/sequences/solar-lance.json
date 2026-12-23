@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Rays open in the hand, a fiery lance and shaft of light shoot across, and a star flares at the end.",
+  "class": "strong",
+  "steps": [
+    "cast-star tint=#ffd070 size=0.8",
+    "beam-ray at=120 tint=#ffb84d size=1.15",
+    "beam-shaft at=140 tint=#ffe08a size=0.75 brightness=0.8",
+    "hit-star along=1 at=180 tint=#ffe08a size=0.7"
+  ]
+}

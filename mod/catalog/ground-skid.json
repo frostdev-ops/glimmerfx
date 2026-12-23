@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A foot slides ahead for a metre: the ground smokes behind it and stones roll on.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["earth"],
+  "metres": 2,
+  "seconds": 1.9,
+  "fade": 1.9,
+  "fire": false,
+  "sprites": 57,
+  "pictures": 7.69,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

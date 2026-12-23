@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A thorny vine shoots out in coils, opens its leaves, is pulled taut, dries, breaks and falls.",
+  "class": "strong",
+  "where": "beam",
+  "tags": ["nature"],
+  "metres": 0.7,
+  "seconds": 1.45,
+  "fade": 1.45,
+  "line": true,
+  "fire": false,
+  "sprites": 309,
+  "pictures": 0.72,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.4, 1.6],
+    "count": [0.7, 2]
+  }
+}

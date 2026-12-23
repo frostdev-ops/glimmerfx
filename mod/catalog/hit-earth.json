@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Earth is thrown up: stones, crumbs, and dust that runs out low and hangs.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["earth"],
+  "metres": 2.2,
+  "seconds": 1.7,
+  "fade": 1.7,
+  "up": 0.05,
+  "fire": false,
+  "sprites": 62,
+  "pictures": 11.53,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

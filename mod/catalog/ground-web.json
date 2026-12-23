@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A web spun from the middle outwards, a smaller one hung over it on taut threads.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["nature"],
+  "metres": 8,
+  "seconds": 12.6,
+  "fade": 12.6,
+  "fire": false,
+  "sprites": 68,
+  "pictures": 1.49,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.2],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

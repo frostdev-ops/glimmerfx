@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A widening shaft of soft, streaked light with glittering motes that fades from the start.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["light", "holy"],
+  "metres": 1.6,
+  "seconds": 0.9,
+  "fade": 0.9,
+  "line": true,
+  "fire": false,
+  "sprites": 65,
+  "pictures": 1.43,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": [0.5, 1],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

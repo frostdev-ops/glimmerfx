@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Glowing orange seams creep over the body, spitting sparks under rising smoke and haze.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["fire", "metal"],
+  "metres": 1.4,
+  "seconds": 0,
+  "fade": 2.2,
+  "fire": false,
+  "sprites": 108,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": {"no": "the glowing seams stay orange; sparks, smoke and light take the colour"},
+    "size": [0.7, 1.3],
+    "speed": "ok",
+    "brightness": [0.4, 1.3],
+    "count": "ok"
+  }
+}

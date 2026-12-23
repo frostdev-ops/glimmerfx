@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Wind winds up round the arm: torn bands of dust, fine threads in them.
+  "vfx": {
+    "cast-wind": {
+      "particles": [
+        {"rate": 150, "duration": 0.45, "maxCount": 153, "lifetime": [0.32, 0.5], "speed": 0, "size": 0.3, "alpha": 0.46, "intensity": 1.9, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.11, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 46}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.625, 0.38, 0.02, -8.5, 0.66, 3, 0.05, 0]}},
+        {"rate": 80, "duration": 0.45, "maxCount": 82, "lifetime": [0.34, 0.54], "speed": 0, "size": 0.38, "alpha": 0.34, "color": "#e6dccb", "intensity": 1.5, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.1, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 40}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.625, 0.56, -0.1, -6.6, 0.44, 2, 0.06, 0]}},
+        {"rate": 130, "duration": 0.45, "maxCount": 133, "lifetime": [0.26, 0.48], "speed": 0, "size": [0.008, 0.018, 0.008], "alpha": [0, 0.9, 0.6, 0], "intensity": 2.2, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.07, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.5, 0.44, 0, -8.8, 0.7, 0, 0.05, 0.3]}},
+        {"rate": 26, "duration": 0.45, "maxCount": 28, "lifetime": [0.35, 0.6], "speed": 0, "size": [0.14, 0.34, 0.42], "roll": [-180, 180], "alpha": [0, 0.34, 0.22, 0], "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.5, 0.3, -0.05, 9, 0.5, 0, 0, 0.7]}},
+        {"rate": 40, "duration": 0.4, "maxCount": 37, "lifetime": [0.25, 0.45], "speed": 0, "size": [0.012, 0.02], "alpha": [0, 0.8, 0.8], "intensity": 2.4, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [0, 0.8, 0.5, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 3, "brightness": 0.9, "fog": 0.4, "lifetime": 0.7, "fadeIn": 0.2, "fadeOut": 0.3}
+    }
+  }
+}

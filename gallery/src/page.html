@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="{{count}} visual effects for Enshrouded mods. Find one, change its colour, size and speed, and copy the text for your mod.">
+<title>{{name}}: visual effects for Enshrouded mods</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315130f'/%3E%3Cpath d='M16 3l2 11 11 2-11 2-2 11-2-11-11-2 11-2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>{{css}}</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>{{icons}}</defs></svg>
+
+<main id="find">
+  <header class="head">
+    <h1>{{name}}</h1>
+    <button type="button" id="start">Start here</button>
+    <p><b>{{count}} visual effects for Enshrouded mods.</b> They are made in white light, so the colour is yours. Pick one, change it, copy it.</p>
+  </header>
+
+  <div class="frieze" id="places" role="group" aria-label="Where it plays"></div>
+
+  <form class="bar" id="bar" role="search" onsubmit="return false">
+    <label class="search"><span class="sr">Search by word</span><input id="q" type="search" placeholder="Search: ice, explosion, wolves" autocomplete="off" spellcheck="false"></label>
+    <label class="pick"><span class="sr">Element</span><select id="tag"></select></label>
+    <label class="pick"><span class="sr">Size</span><select id="size"><option value="">any size</option><option value="s">up to 2 m</option><option value="m">2 to 6 m</option><option value="l">over 6 m</option></select></label>
+    <label class="pick"><span class="sr">Length</span><select id="runs"><option value="">any length</option><option value="once">plays once</option><option value="on">until stopped</option></select></label>
+    <button type="button" class="quiet" id="calm" aria-pressed="false">Pause films</button>
+  </form>
+
+  <p class="found" id="found" role="status"></p>
+  <div id="grid"></div>
+  <noscript><p class="none">This page needs JavaScript to show the effects.</p></noscript>
+</main>
+
+<section id="bench" aria-labelledby="name">
+  <div class="stage">
+    <canvas id="stage" role="img" aria-label="The effect"></canvas>
+    <button type="button" id="close" class="on-stage" aria-label="Back to all effects"><svg><use href="#i-back"/></svg></button>
+    <div class="on-stage" id="sky" role="group" aria-label="Background">
+      <button type="button" data-sky="day">Meadow</button><button type="button" data-sky="night">Night</button><button type="button" data-sky="plain">Plain</button>
+      <button type="button" id="man" aria-pressed="true" title="A person, 1.8 m tall, for scale">Person</button>
+    </div>
+    <button type="button" id="flash" hidden><b>This effect flashes</b><span>Play it anyway</span></button>
+  </div>
+
+  <div class="run" id="run">
+    <div><button type="button" id="play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><span id="clock"></span></div>
+    <input type="range" id="time" min="0" max="1000" value="0" aria-label="Moment">
+    <button type="button" class="quiet" id="add">Add a second effect</button>
+  </div>
+  <p class="whole" id="whole" hidden></p>
+  <ol class="lanes" id="lanes" hidden></ol>
+
+  <div class="sheet">
+    <div class="what">
+      <h2 id="name"></h2>
+      <div class="walk"><button type="button" id="prev" aria-label="Previous effect"><svg><use href="#i-back"/></svg></button><button type="button" id="next" aria-label="Next effect"><svg><use href="#i-next"/></svg></button></div>
+      <p id="about"></p>
+      <p class="facts" id="facts"></p>
+    </div>
+
+    <fieldset class="tint"><legend>Tint <span id="tint-name"></span><button type="button" id="reset"></button></legend><div id="tints"></div></fieldset>
+    <div class="dials" id="dials"></div>
+    <p class="hint" id="hint" hidden></p>
+
+    <div class="copy">
+      <div class="tabs-row"><div class="tabs" id="tabs" role="tablist" aria-label="What to copy"></div><button type="button" id="copy">Copy</button></div>
+      <div class="code"><pre id="code" tabindex="0"></pre></div>
+      <p class="hint" id="copy-where"></p>
+    </div>
+
+  </div>
+</section>
+
+<dialog id="steps" aria-labelledby="steps-title">
+  <form method="dialog"><button aria-label="Close" class="x"><svg><use href="#i-close"/></svg></button></form>
+  <h2 id="steps-title">Start here</h2>
+  <ol>
+    <li><h3>Add the library</h3><p>{{name}} is a mod like any other. Install it on the server and on every player's PC. It needs Kiln {{kiln}} or newer.</p></li>
+    <li><h3>Name it as a dependency</h3><p>In the <code>kiln.mod.json</code> of your own mod:</p><div class="code"><pre>"dependencies": {
+  "kiln": "&gt;={{kiln}}",
+  "{{id}}": "^{{range}}"
+}</pre><button type="button" data-copy>Copy</button></div><p>For C#, also reference <code>{{space}}.dll</code> with <code>Private="false"</code>, so that your mod does not ship it, and write <code>using {{space}};</code>.</p></li>
+    <li><h3>Play your first effect</h3><p>See it in the game first. In the chat, as an admin:</p><div class="code"><pre>/fx hit-star tint=blue</pre><button type="button" data-copy>Copy</button></div><p>Then give it to something. This is a whole block file, <code>blocks/first.json</code>. It needs no code:</p><div class="code"><pre>{
+  "format": 1,
+  "effects": {
+    "blue_star": {
+      "vfx": { "name": "{{id}}:hit-star", "tint": "#40a0ff" }
+    }
+  }
+}</pre><button type="button" data-copy>Copy</button></div></li>
+  </ol>
+  <p>On this page: pick an effect, change it until you like it, and copy the text under it.</p>
+</dialog>
+
+<script type="application/json" id="data">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>

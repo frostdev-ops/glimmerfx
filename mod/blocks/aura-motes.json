@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Points of light climb slowly round the body.
+  "vfx": {
+    "aura-motes": {
+      "particles": [
+        {"rate": 20, "maxCount": 118, "lifetime": [1.6, 2.6], "speed": 0, "size": [0.06, 0.11, 0.06], "alpha": [0, 1, 0.6, 1, 0.7, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 0.62, 0, 0.8, 1.9, 0, 0.05, 0.35]}},
+        {"rate": 5, "maxCount": 26, "lifetime": [1.4, 2.2], "speed": 0, "size": [0.12, 0.3, 0.18], "alpha": [0, 0.22, 0.16, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 0.6, 0, 0.55, 1.8, 0, 0.05, 0.25]}},
+        {"rate": 5, "maxCount": 8, "lifetime": [0.35, 0.6], "speed": 0, "size": [0.02, 0.13, 0.02], "alpha": [0, 1, 0], "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 0.6, 0, 0.8, 1.8, 0, 0.05, 0.3]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 3, "brightness": 0.9, "fog": 0.2, "fadeIn": 0.4, "fadeOut": 0.5}
+    }
+  }
+}

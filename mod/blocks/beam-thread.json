@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // One thin thread of light flies from here to there, a little bowed, and is drawn in behind its head.
+  "vfx": {
+    "beam-thread": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 170, "maxCount": 376, "lifetime": 0.6, "speed": 0, "size": [0.034, 0.026, 0.014], "alpha": [1, 0.85, 0.35], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.011, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.32, 1, 0, 0.42, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.348, "speed": 0, "size": 0.09, "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.32, 1, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 0.348, "speed": 0, "size": 0.22, "roll": [-180, 180], "alpha": 0.8, "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.32, 1, 0, 0, 0, 0, 0]}},
+        {"burst": 16, "maxCount": 36, "lifetime": 0.85, "speed": 0, "size": [0.035, 0.02], "roll": [-180, 180], "alpha": [1, 0.6, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [15, 0.33, 1, 0.1, 0.55, 0, 0, 0]}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A heavy stomp: a low ring of dust runs out, stones skip ahead, earth jumps up and a cloud hangs.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["earth", "force"],
+  "metres": 6.3,
+  "seconds": 2.6,
+  "fade": 2.6,
+  "fire": false,
+  "sprites": 179,
+  "pictures": 13.28,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

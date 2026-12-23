@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Dust and clods thrown back from a running foot. A thin veil hangs where it was.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["earth"],
+  "metres": 2.5,
+  "seconds": 1.6,
+  "fade": 1.6,
+  "fire": false,
+  "sprites": 59,
+  "pictures": 13.28,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

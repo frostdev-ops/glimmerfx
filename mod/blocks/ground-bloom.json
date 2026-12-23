@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A breath of light goes over the ground; stalks come up in it and open points of light, 3 m.
+  "vfx": {
+    "ground-bloom": {
+      "particles": [
+        {"burst": 120, "maxCount": 280, "lifetime": [6.5, 8], "speed": 0, "size": 0.05, "alpha": [1, 1, 1, 0.9, 0], "color": "#a8c8a0", "intensity": 1.2, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 3.0, 4.5, 0.5, 0.3, 0, 0, 0.05]}},
+        {"burst": 64, "maxCount": 150, "lifetime": [6.5, 8], "speed": 0, "size": 0.27, "roll": [-180, 180], "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/leaf.png", "flipbook": {"columns": 4, "rows": 4, "fps": 3}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.125, 2.9, 4.5, 0.3, 0.5, 0, 0, 0]}},
+        {"burst": 48, "maxCount": 112, "lifetime": [6, 7.5], "speed": 0, "size": [0.03, 0.2, 0.15, 0.18, 0.12], "alpha": [0, 1, 0.8, 1, 0.7, 0], "intensity": 7, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 3.0, 4.5, 0.98, 0.3, 0, 0, 0.05]}},
+        {"rate": 14, "duration": 5.5, "maxCount": 90, "lifetime": [1.4, 2.6], "speed": 0, "size": [0.02, 0.05, 0.02], "alpha": [0, 1, 0.7, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11, 2.9, 1.7, 0.1, 0, 0.1, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 1.5, "speed": 0, "size": [1.6, 5.2, 6.6, 7.0], "alpha": [0, 0.42, 0.22, 0], "intensity": 1.1, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.12, 0, 0, 0, 0, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 2.2, "fog": 0.4, "offset": [0, 0.8, 0], "lifetime": 7, "fadeIn": 0.6, "fadeOut": 2.5}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Small flames lick up the body and shed embers.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["fire"],
+  "metres": 1.2,
+  "seconds": 0,
+  "fade": 1.1,
+  "fire": true,
+  "sprites": 28,
+  "pictures": 11.21,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.8, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

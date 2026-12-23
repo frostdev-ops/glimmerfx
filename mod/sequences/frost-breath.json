@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Cold breath sweeps forward, frost shatters in the air, and rime and ice spikes stay on the ground.",
+  "class": "strong",
+  "steps": [
+    "cone-frost up=1.2 tint=#a8dcff",
+    "ground-frost ahead=4.5 size=1.3 at=260 tint=#a8dcff",
+    "hit-frost ahead=5.0 up=0.9 size=1.0 at=340 tint=#a8dcff brightness=0.8",
+    "ground-spikes ahead=4.8 size=1.1 at=440 tint=#9cd2ff"
+  ]
+}

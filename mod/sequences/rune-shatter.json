@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A sign of light is drawn on the ground, glass bursts out of it with a clap and motes stay behind.",
+  "class": "strong",
+  "steps": [
+    "ground-sigil tint=#8c6bff size=0.8 speed=2",
+    "blast-glass tint=#8c6bff at=850",
+    "blast-clap tint=#8c6bff at=990 size=1.1 brightness=0.9",
+    "aura-motes tint=#b090ff at=1150 size=2.2 for=2000"
+  ]
+}

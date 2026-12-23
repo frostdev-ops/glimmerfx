@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Ice stands out of the blow in long needles, then breaks and falls glittering.
+  "vfx": {
+    "blast-frost": {
+      "cullDistance": [150, 200],
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 0.2, "speed": 0, "size": [3, 7, 4], "alpha": [1, 0.5, 0], "intensity": 4.5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 1, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 26, "maxCount": 58, "lifetime": [0.5, 0.85], "speed": 0, "size": 0.34, "alpha": [1, 1, 0.85, 0], "intensity": 2.4, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/spike.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [18.5, 3.6, -0.05, 0.09, 0.2, 1, 0.35, 0]}},
+        {"burst": 34, "maxCount": 75, "lifetime": [0.9, 1.6], "speed": 0, "size": 0.24, "roll": [-180, 180], "color": "#a3c8e2", "intensity": 1.7, "emissive": 1, "blend": "alpha", "texture": "vfx/crystal.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.125, 12, 0.1, 12, 1.0, 0.5, 1, 0.1]}},
+        {"burst": 30, "maxCount": 66, "lifetime": [0.8, 1.5], "speed": 0, "size": [1.2, 2.6, 3.4], "roll": [-180, 180], "alpha": [0.5, 0.4, 0.2, 0], "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "depthFade": 0.6,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [7.5, 15, 6, 1.0, 0.8, 0.6, 2, 0]}},
+        {"burst": 80, "maxCount": 176, "lifetime": [0.7, 1.9], "speed": 0, "size": [0.14, 0.08, 0.03], "roll": [-180, 180], "alpha": [1, 0.9, 0.7, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 8, 0, 2.4, 1.5, 0.4, 1, 0.1]}},
+        {"burst": 12, "maxCount": 27, "lifetime": [0.8, 1.4], "speed": 0, "size": [1.0, 2.2, 2.8], "roll": [-180, 180], "alpha": [0, 0.5, 0.3, 0], "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.5,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1.5, 5, 0.1, 0.3, 2.6, 0.4, 0.8, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 18, "brightness": 14, "fog": 0.4, "offset": [0, 1.4, 0], "lifetime": 0.7, "fadeOut": 0.6}
+    }
+  }
+}

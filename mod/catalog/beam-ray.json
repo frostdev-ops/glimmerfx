@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A white-hot thread that throws licks and sparks, then breaks into glowing pieces.",
+  "class": "small",
+  "where": "beam",
+  "tags": ["fire", "light"],
+  "metres": 0.8,
+  "seconds": 1.6,
+  "fade": 1.4,
+  "line": true,
+  "fire": false,
+  "sprites": 120,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

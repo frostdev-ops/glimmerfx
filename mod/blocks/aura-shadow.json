@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Shadow hangs about the body and trails up.
+  "vfx": {
+    "aura-shadow": {
+      "particles": [
+        {"rate": 20, "maxCount": 78, "lifetime": [1.0, 1.7], "speed": 0, "size": [0.4, 0.9, 1.05], "roll": [-180, 180], "spin": [-30, 30], "alpha": [0, 0.75, 0.55, 0], "color": ["#4a4254", "#1c1822"], "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11, 0.42, 1.7, 0.22, 0.2, -0.9, 0.5, 0]}},
+        {"rate": 13, "maxCount": 26, "lifetime": [0.55, 0.85], "speed": 0, "size": 0.95, "roll": [-14, 14], "alpha": 0.9, "color": "#17131d", "emissive": 1, "blend": "alpha", "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 48}, "sampler": "clamp", "depthFade": 0.12,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.125, 0.3, -0.1, 0.3, 1.35, 0, 0, 0.7]}},
+        {"rate": 11, "maxCount": 39, "lifetime": [0.8, 1.5], "speed": 0, "size": [0.03, 0.04, 0.02], "alpha": [0, 1, 0.8, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 0.55, 0, 1.2, 1.7, 0, 0.05, 0.4]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 3, "brightness": 0.9, "fog": 0.2, "fadeIn": 0.4, "fadeOut": 0.5}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Air that thickens: streaks race round, are braked and hang as motes, 3.5 seconds. Radius 5 m
+  "vfx": {
+    "cloud-heavy": {
+      "cullDistance": [120, 160],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 0.6, "offset": [0, 0.8, 0], "lifetime": 3.6, "fadeIn": 0.2, "fadeOut": 0.8, "fog": 0.1},
+      "particles": [
+        {"burst": 1, "maxCount": 4, "lifetime": 3.6, "speed": 0, "size": [9.5, 11.0, 11.0], "alpha": [0, 0.55, 0.55, 0.5, 0], "color": "#2a2636", "intensity": 1, "emissive": 1, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.06, 0, 0.3, 0, 0, 0, 0]}},
+        {"burst": 130, "maxCount": 270, "lifetime": [2.6, 3.7], "speed": 0, "size": [0.08, 0.14, 0.13, 0.07], "alpha": [0, 1, 0.9, 0.8, 0], "intensity": 5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.075, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [4.5, 5.0, 2.3, 6.5, 2.2, 0.5, 0.35, 0.12]}},
+        {"burst": 12, "maxCount": 26, "lifetime": [2.4, 3.6], "speed": 0, "size": [1.4, 2.6, 3.0], "roll": [-180, 180], "alpha": [0, 0.3, 0.26, 0.18, 0], "color": "#e6e6f2", "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.7, "shader": {"file": "shaders/build/motion-zones.spv", "constants": [4, 4.9, 1.1, 5.0, 2.2, 0.55, 0.1, 0.25]}},
+        {"burst": 9, "maxCount": 20, "lifetime": [2.4, 3.4], "speed": 0, "size": [2.0, 3.2, 3.6], "roll": [-180, 180], "alpha": [0, 0.3, 0.28, 0.2, 0], "color": "#d8d8ea", "intensity": 0.8, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "depthFade": 1.4, "shader": {"file": "shaders/build/motion-zones.spv", "constants": [4, 4.6, 0.8, 4.2, 2.0, 0.3, 0.1, 0.4]}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+  <PropertyGroup>
+    <KilnModId>glimmerfx</KilnModId>
+    <Version>0.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <KilnServices>Vfx;World;Client;Chat;Items;Network;Players;Ui</KilnServices>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="GlimmerFX.Tests" />
+    <EmbeddedResource Include="fx.json" LogicalName="fx.json" />
+    <!-- the panel's texts and pictures, in the DLL: they are read when it is first opened -->
+    <None Remove="i18n/**;panel/**" />
+    <EmbeddedResource Include="i18n/*.json" LogicalName="i18n/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="panel/stills.*" LogicalName="panel/%(Filename)%(Extension)" />
+    <None Update="shaders/build/*.spv" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the icon stands at the root of the repository; Kiln finds it in the mod folder by its name -->
+    <None Include="../mod-icon.png" Link="mod-icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

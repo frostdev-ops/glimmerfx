@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // The edge of a zone: a broken, uneven seam of light that creeps along, a breath of light stands on it. The radius is 1 m times size, the seam keeps its width. Played with pitch=-90. Plays until it is stopped, then goes in a second.
+  "vfx": {
+    "ground-rim": {
+      "cullDistance": [120, 160],
+      "particles": [
+        {"burst": 30, "rate": 42, "maxCount": 240, "lifetime": [1.1, 1.8], "speed": 0, "size": 0.2, "alpha": 0.95, "intensity": 3.2, "emissive": 1, "blend": "additive", "texture": "vfx/ribbon.png", "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [18, 1, 0.03, 0.2, 26, 0.1, 0, 0]}},
+        {"burst": 18, "rate": 22, "maxCount": 150, "lifetime": [1.3, 2.0], "speed": 0, "size": 0.85, "alpha": 0.3, "intensity": 1.5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "sampler": "clamp", "mesh": "quad", "faceCamera": false,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [18, 1, 0.02, 0.12, 18, 0.2, 0, 0]}},
+        {"burst": 26, "rate": 36, "maxCount": 200, "lifetime": [0.9, 1.6], "speed": 0, "size": [0.5, 1.0, 1.35], "roll": [-180, 180], "alpha": [0, 0.15, 0.1, 0], "intensity": 1.3, "emissive": 1, "blend": "additive", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.4,
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [18, 1, 0.22, 0.25, 0, 0.2, 0.16, 0]}},
+        {"burst": 10, "rate": 20, "maxCount": 100, "lifetime": [0.7, 1.5], "speed": 0, "size": [0.03, 0.055, 0.02], "alpha": [0, 1, 0.8, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-shapes.spv", "constants": [18, 1, 0.05, 0.3, 0, 0.16, 0.42, 0]}}
+      ]
+    }
+  }
+}

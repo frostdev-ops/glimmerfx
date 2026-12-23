@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A body of water bursts: a crown opens, breaks into drops and leaves the ground wet.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["water"],
+  "metres": 6,
+  "seconds": 6.5,
+  "fade": 6.5,
+  "fire": false,
+  "sprites": 59,
+  "pictures": 12.95,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.4, 1.5],
+    "count": "ok"
+  }
+}

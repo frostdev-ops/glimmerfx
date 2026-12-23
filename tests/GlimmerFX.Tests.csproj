@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything about the library that needs no game: its own logic, and both mods in Kiln's real loader (Kiln.TestKit). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Kiln.TestKit" Version="0.2.0-dev.33.27" />
+    <!-- DocsTests compiles the C# blocks of the docs -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../mod/GlimmerFX.csproj" />
+    <ProjectReference Include="../examples/csharp/GlimmerFXUser.csproj" />
+    <ProjectReference Include="../examples/first-effect/FirstEffect.csproj" />
+    <ProjectReference Include="../examples/heart-wisp/HeartWisp.csproj" />
+    <ProjectReference Include="../examples/fireworks/Fireworks.csproj" />
+    <None Include="../examples/no-code/**" LinkBase="data-only" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/names.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/blocks/*.json" LinkBase="library/blocks" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/catalog/*.json" LinkBase="library/catalog" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/sequences/*.json" LinkBase="library/sequences" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/fx.json" LinkBase="library" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/vfx/*.png" LinkBase="library/vfx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/shaders/build/*.spv" LinkBase="library/shaders/build" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

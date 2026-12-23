@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // In the hand: the air is drawn in from all round and gets tight; no sign, no circle.
+  "vfx": {
+    "cast-thunder": {
+      "particles": [
+        {"speed": 0, "emissive": 1, "texture": "vfx/cloud.png", "sampler": "clamp", "burst": 6, "rate": 44, "duration": 0.36, "lifetime": [0.22, 0.36], "size": [0.75, 0.5, 0.12], "alpha": [0, 0.5, 0.7], "intensity": 1.1, "blend": "alpha", "roll": [-180, 180], "shader": {"file": "shaders/build/motion.spv", "constants": [0, 1.25, 0.16, 0.1, 0.2, 0, 0, 0]}, "maxCount": 48},
+        {"speed": 0, "emissive": 1, "texture": "vfx/ribbon.png", "sampler": "clamp", "burst": 6, "rate": 70, "duration": 0.36, "lifetime": [0.16, 0.28], "size": [0.03, 0.06, 0.04], "alpha": [0, 0.7, 0.9], "intensity": 2.2, "blend": "additive", "align": "velocity", "stretch": 0.05, "shader": {"file": "shaders/build/motion.spv", "constants": [0, 1.7, 0.1, 0.1, 0.1, 0, 0, 0]}, "maxCount": 60},
+        {"speed": 0, "emissive": 1, "texture": "vfx/glow.png", "sampler": "clamp", "burst": 1, "delay": 0.12, "lifetime": 0.46, "size": [0.1, 0.35, 0.6, 0.2], "alpha": [0, 0.5, 0.8, 0], "intensity": 2, "blend": "additive", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}, "maxCount": 4}
+      ],
+      "light": {"color": "#ffffff", "radius": 3, "brightness": 1.2, "fog": 0.4, "lifetime": 0.55, "fadeIn": 0.4, "fadeOut": 0.1}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Somebody lands from a jump: dust springs up round the feet, runs out low and hangs.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["earth"],
+  "metres": 3.3,
+  "seconds": 2.1,
+  "fade": 2.1,
+  "fire": false,
+  "sprites": 63,
+  "pictures": 13.28,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

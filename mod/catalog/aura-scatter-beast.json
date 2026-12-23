@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "An animal on four legs turns to a charred husk and crumbles, its embers run off over the ground.",
+  "class": "strong",
+  "where": "aura",
+  "tags": ["fire", "smoke"],
+  "metres": 6.4,
+  "seconds": 2.0,
+  "fade": 2.0,
+  "up": 0,
+  "fire": true,
+  "sprites": 439,
+  "pictures": 20.32,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.8, 2]
+  }
+}

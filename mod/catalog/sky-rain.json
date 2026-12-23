@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A downpour in two gusts: heavy streaks, curtains of rain, crowns and rings on the ground, driven spray.",
+  "class": "strong",
+  "where": "sky",
+  "tags": ["water", "wind"],
+  "metres": 18,
+  "seconds": 5,
+  "fade": 5,
+  "fire": false,
+  "sprites": 506,
+  "pictures": 15.53,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 2],
+    "count": [0.6, 2]
+  }
+}

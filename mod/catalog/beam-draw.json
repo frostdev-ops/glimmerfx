@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Sagging threads of light with dark edges and glowing drops, pulled from the far end to the start.",
+  "class": "strong",
+  "where": "beam",
+  "tags": ["blood", "shadow"],
+  "metres": 0.7,
+  "seconds": 0,
+  "fade": 1.2,
+  "line": true,
+  "fire": false,
+  "sprites": 415,
+  "pictures": 1.77,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 1]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // The sky opens and glows: a storm of ash with a hot middle, cinders fall out of it. sky-storm without its lightning.
+  "vfx": {
+    "sky-fire": {
+      "cullDistance": [250, 320],
+      "particles": [
+        {"burst": 130, "maxCount": 270, "lifetime": [4.6, 6.2], "speed": 0, "size": [4, 8, 9.5, 10], "roll": [-180, 180], "alpha": [0, 0.8, 0.85, 0.75, 0], "color": "#5d5a5e", "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [14.25, 2.0, 15, 16, 0.34, 3.6, 5, 1.7]}},
+        {"burst": 44, "maxCount": 92, "lifetime": [4.4, 5.8], "speed": 0, "size": [3, 6, 7, 7.5], "roll": [-180, 180], "alpha": [0, 0.55, 0.6, 0.5, 0], "color": "#3c393c", "lit": true, "blend": "alpha", "texture": "vfx/smoke-plume.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [14.25, 1.5, 12, 17, 0.34, 2.0, 5, 1.7]}},
+        {"burst": 50, "maxCount": 104, "lifetime": [4.2, 5.6], "speed": 0, "size": [3, 5.5, 6.5, 6.5], "roll": [-180, 180], "alpha": [0, 0.34, 0.4, 0.3, 0], "color": "#9aa4b8", "intensity": 1.0, "emissive": 1, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [14, 2.0, 9, 14.8, 0.45, 1.2, 5, 1.7]}},
+        {"rate": 5, "duration": 4.8, "maxCount": 12, "lifetime": [0.1, 0.26], "speed": 0, "size": [6, 12, 8], "alpha": [0, 0.8, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [14, 1.0, 11, 15.4, 0.3, 1.6, 5, 1.7]}},
+        {"burst": 1, "maxCount": 4, "lifetime": 5.4, "speed": 0, "size": [4, 15, 18, 18, 14], "alpha": [0, 0.8, 0.9, 0.7, 0], "intensity": 3.2, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 14.6, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 4, "lifetime": 5.2, "speed": 0, "size": [2, 6, 7, 6, 3], "alpha": [0, 0.9, 1, 0.8, 0], "intensity": 6, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [17, 15, 0, 0, 0, 0, 0, 0]}},
+        {"rate": 42, "duration": 4.6, "delay": 0.3, "maxCount": 164, "lifetime": [1.0, 1.8], "speed": 0, "size": [0.13, 0.1, 0.04], "alpha": [0.7, 1, 0.8, 0], "intensity": 9, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion.spv", "constants": [10, 9, 15, 11, 0.25, 0.3, 0.1, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 30, "brightness": 7, "fog": 0.4, "offset": [0, 12, 0], "lifetime": 5.4, "fadeIn": 1.4, "fadeOut": 1.2, "flicker": 0.35}
+    }
+  }
+}

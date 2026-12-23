@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A seam of light closes round the feet, warmth spirals up the body, and a sign and motes stay.",
+  "class": "strong",
+  "steps": [
+    "ground-rim tint=#ffcf70 size=0.85 for=1200",
+    "aura-heal tint=#ffd98a at=150",
+    "aura-mark tint=#ffe2a0 at=550 for=2400",
+    "aura-motes tint=#ffd98a at=650 for=2400"
+  ]
+}

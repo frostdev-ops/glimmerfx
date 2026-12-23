@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Wind runs round the body: bands of fine dust, bright threads in them, a few leaves, and the ground sweeps along.
+  "vfx": {
+    "aura-wind": {
+      "particles": [
+        {"rate": 120, "maxCount": 177, "lifetime": [0.4, 0.65], "speed": 0, "size": 0.4, "alpha": 0.48, "intensity": 1.6, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.12, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 44}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.625, 0.8, 0.05, -5.2, 1.6, 4, 0.03, 0]}},
+        {"rate": 300, "maxCount": 508, "lifetime": [0.45, 0.75], "speed": 0, "size": [0.014, 0.026, 0.012], "alpha": [0, 0.8, 0.6, 0], "intensity": 1.9, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.5, 0.8, 0.05, -5.2, 1.6, 4, 0.03, 0]}},
+        {"rate": 60, "maxCount": 91, "lifetime": [0.4, 0.66], "speed": 0, "size": 0.5, "alpha": 0.55, "color": "#d9cdb8", "intensity": 1.4, "lit": true, "blend": "alpha", "align": "velocity", "stretch": 0.1, "texture": "vfx/gust.png", "flipbook": {"columns": 8, "rows": 4, "fps": 40}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.625, 1.05, -0.74, -4.4, 0.22, 2, 0.02, 0]}},
+        {"rate": 20, "maxCount": 51, "lifetime": [0.6, 1.1], "speed": 0, "size": [0.3, 0.75, 1.0], "roll": [-180, 180], "alpha": [0, 0.26, 0.16, 0], "color": "#b7a68a", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.25, 1.0, -0.78, -3.4, 0.25, 2, 0, 0]}},
+        {"rate": 6, "maxCount": 16, "lifetime": [0.7, 1.1], "speed": 0, "size": 0.085, "roll": [-180, 180], "lit": true, "blend": "alpha", "texture": "vfx/leaf.png", "flipbook": {"columns": 4, "rows": 4, "fps": 20}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3.125, 0.84, 0, -4.8, 1.5, 0, 0.1, 0.5]}}
+      ]
+    }
+  }
+}

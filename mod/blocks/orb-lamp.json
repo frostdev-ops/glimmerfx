@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A small steady light in a soft halo, with a few motes about it. It burns until it is stopped.
+  "vfx": {
+    "orb-lamp": {
+      "particles": [
+        {"burst": 1, "rate": 2.5, "maxCount": 10, "lifetime": 0.8, "speed": 0, "size": 0.075, "alpha": [0, 1, 0], "intensity": 14, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "rate": 2.5, "maxCount": 10, "lifetime": 0.8, "speed": 0, "size": 0.2, "alpha": [0, 0.9, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "rate": 2.5, "maxCount": 10, "lifetime": 0.8, "speed": 0, "size": 0.62, "alpha": [0, 0.5, 0], "intensity": 1.1, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 1, "rate": 0.5, "maxCount": 8, "lifetime": 4, "speed": 0, "size": [0.5, 0.6, 0.5], "alpha": [0, 0.16, 0], "intensity": 1.2, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 0, 0, 0, 0, 0, 0]}},
+        {"burst": 2, "rate": 0.8, "maxCount": 14, "lifetime": [3, 5], "speed": 0, "size": [0.012, 0.02, 0.012], "alpha": [0, 1, 0.5, 1, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [3, 0.17, 0, 0.7, 0.16, 0, 0.03, 0.02]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 8, "brightness": 3, "fog": 0.4, "fadeIn": 0.3, "fadeOut": 0.5, "flicker": 0.04}
+    }
+  }
+}

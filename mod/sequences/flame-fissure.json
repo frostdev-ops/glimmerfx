@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "The ground splits with glowing heat, dust blows out and a wall of fire erupts over scorched ash.",
+  "class": "strong",
+  "steps": [
+    "ground-crack tint=#ff7a2e size=1.1",
+    "wave-dust tint=#ff9a50 size=0.35 at=60 brightness=0.7",
+    "ground-flame tint=#ff7a2e size=0.95 yaw=40 at=220 brightness=0.75",
+    "ground-scorch tint=#ff6820 size=1.35 at=350"
+  ]
+}

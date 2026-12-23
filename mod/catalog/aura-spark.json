@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Forked arcs jump from place to place on the body and throw off small sparks.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["lightning"],
+  "metres": 1.4,
+  "seconds": 0,
+  "fade": 0.5,
+  "fire": false,
+  "sprites": 14,
+  "pictures": 1.42,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.7, 2],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "glimmerfx-data-user",
+  "name": "Bubble Berry",
+  "version": "0.1.0",
+  "apiVersion": "0.2",
+  "description": "A berry that puts a bubble round you, then pops it. No code: it uses the effect library by name.",
+  "license": "MIT",
+  "side": "both",
+  "clients": "mod",
+  "dependencies": { "kiln": ">=0.2.0-dev.33.27", "glimmerfx": "^0.1" }
+}

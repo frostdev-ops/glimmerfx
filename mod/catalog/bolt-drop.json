@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A wobbling ball of liquid that sheds drops.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["water"],
+  "metres": 0.6,
+  "seconds": 0,
+  "fade": 0.6,
+  "fire": false,
+  "sprites": 82,
+  "pictures": 0.46,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

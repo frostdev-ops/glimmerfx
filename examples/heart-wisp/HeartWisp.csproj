@@ -1,0 +1,24 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+  <!-- A small light that circles you, shows your health by its colour and beats faster when you are hurt. -->
+  <PropertyGroup>
+    <KilnModId>heart-wisp</KilnModId>
+    <KilnModName>Heart Wisp</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>/wisp: a light that circles you and shows your health.</Description>
+    <KilnSide>both</KilnSide>
+    <KilnClients>mod</KilnClients>
+    <KilnServices>Chat;Combat;Vfx;World</KilnServices>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <KilnDependency Include="glimmerfx" Version="^0.1" />
+  </ItemGroup>
+  <!-- In this repository the library is built from its sources. In your own mod: GlimmerFX.dll out of the library's package, in lib/. -->
+  <ItemGroup Condition="Exists('../../mod/GlimmerFX.csproj')">
+    <ProjectReference Include="../../mod/GlimmerFX.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('../../mod/GlimmerFX.csproj')">
+    <Reference Include="lib/GlimmerFX.dll" Private="false" />
+  </ItemGroup>
+</Project>

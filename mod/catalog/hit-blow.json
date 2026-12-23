@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A blunt blow on a body: dust is beaten out of the cloth and a quick hard spray flies off.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["force", "earth"],
+  "metres": 1.6,
+  "seconds": 1.1,
+  "fade": 1.0,
+  "fire": false,
+  "sprites": 53,
+  "pictures": 2.18,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

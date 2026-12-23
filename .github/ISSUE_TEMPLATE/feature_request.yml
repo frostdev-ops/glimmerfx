@@ -1,0 +1,23 @@
+name: Effect wish
+description: An effect or an adjustment your mod needs that is not here.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: What it is for
+      description: The moment in your mod. A spell that hits, a shrine that wakes, a boss that slams the ground.
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: How you picture it
+      description: Size, colour, how long it lasts, where it sits. Sketches, pictures and clips are welcome.
+    validations:
+      required: true
+  - type: input
+    id: near
+    attributes:
+      label: The closest effect there is now
+      description: From PIECES.md or the /fx panel, and what it lacks.

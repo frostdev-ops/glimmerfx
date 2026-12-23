@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Threads that run taut from the ground to a body.",
+  "class": "small",
+  "where": "ground",
+  "tags": ["nature"],
+  "metres": 1.6,
+  "seconds": 11.6,
+  "fade": 11.6,
+  "fire": false,
+  "sprites": 9,
+  "pictures": 0.72,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": [0.5, 1.5],
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A bright point with two threads of light wound round its way.
+  "vfx": {
+    "bolt-star": {
+      "particles": [
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.75, "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17.5, 0, 1, 0, 4, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 0.55, "alpha": 0.6, "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0, 1, 0, 0, 0, 0, 0]}},
+        {"rate": 62, "maxCount": 60, "lifetime": 0.42, "speed": 0, "size": [0.1, 0.08, 0.03], "alpha": [1, 0.9, 0.6, 0], "intensity": 5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.09, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 2.4, 0.15, 1.2, 0, 0, 0.02, 0]}},
+        {"rate": 62, "maxCount": 60, "lifetime": 0.42, "speed": 0, "size": [0.1, 0.08, 0.03], "alpha": [1, 0.9, 0.6, 0], "intensity": 5, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.09, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 2.4, 0.15, 1.2, 0.5, 0, 0.02, 0]}},
+        {"rate": 60, "maxCount": 34, "lifetime": 0.22, "speed": 0, "size": [0.2, 0.05], "alpha": [0.7, 0], "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [8, 1.1, 0.01, 0, 0, 1, 0.01, 0]}},
+        {"rate": 44, "maxCount": 60, "lifetime": [0.25, 0.6], "speed": 0, "size": [0.035, 0.012], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [2, 26, 0.03, 0, 0, 0.5, 0.4, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 3, "fog": 0.4, "fadeOut": 0.15}
+    }
+  }
+}

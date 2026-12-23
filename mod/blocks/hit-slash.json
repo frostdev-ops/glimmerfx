@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A cut that hangs in the air for a moment.
+  "vfx": {
+    "hit-slash": {
+      "particles": [
+        {"burst": 96, "maxCount": 212, "lifetime": 0.5, "speed": 0, "size": 0.34, "alpha": [1, 1, 0.8, 0.3], "intensity": 3, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.06, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [16, 1.65, 2.5, 0.1, 0.35, 0.55, 0, 0]}},
+        {"burst": 44, "maxCount": 96, "lifetime": 0.42, "speed": 0, "size": 0.05, "alpha": [1, 1, 0.8, 0.3], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.034, "texture": "vfx/stroke.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [16.5, 1.7, 2.5, 0.1, 0.35, 0.02, 0, 0]}},
+        {"burst": 18, "delay": 0.05, "maxCount": 40, "lifetime": [0.2, 0.5], "speed": 0, "size": [0.03, 0.012], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [1, 6, -0.2, 5, 3, 1.2, 0.5, 1]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 4, "fog": 0.4, "lifetime": 0.3, "fadeOut": 0.25}
+    }
+  }
+}

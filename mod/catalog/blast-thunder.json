@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A breath of light races out and drags dust off the ground. The middle is empty.",
+  "class": "strong",
+  "where": "blast",
+  "tags": ["thunder", "wind", "earth"],
+  "metres": 8,
+  "seconds": 1.4,
+  "fade": 1.4,
+  "fire": false,
+  "sprites": 73,
+  "pictures": 10.16,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 1.5],
+    "count": "ok"
+  }
+}

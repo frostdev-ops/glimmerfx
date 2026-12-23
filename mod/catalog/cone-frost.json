@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A pale breath of frost with long threads in it. A tint colours the threads, the breath stays pale.",
+  "class": "strong",
+  "where": "cone",
+  "tags": ["frost", "wind"],
+  "metres": 10,
+  "seconds": 1.9,
+  "fade": 1.3,
+  "fire": false,
+  "sprites": 206,
+  "pictures": 6.03,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 2]
+  }
+}

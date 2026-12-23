@@ -1,0 +1,11 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A sign turns over a ground seam, breaks into rays and closes a shield round the body.",
+  "class": "strong",
+  "steps": [
+    "cast-rune tint=#6fb0ff",
+    "ground-rim tint=#6fb0ff at=80 size=0.75 for=1100",
+    "cast-star tint=#c0dcff at=480 size=0.7 brightness=0.8",
+    "aura-shield tint=#6fb0ff at=480 for=1800"
+  ]
+}

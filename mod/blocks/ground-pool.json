@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A puddle: wet earth round it, a dark surface, light on the rings that drops leave.
+  "vfx": {
+    "ground-pool": {
+      "particles": [
+        {"burst": 1, "maxCount": 3, "lifetime": 7.5, "speed": 0, "size": 4.8, "alpha": [0.95, 1, 1, 1, 1, 1, 0.7, 0], "intensity": 1.4, "lit": true, "blend": "alpha", "texture": "vfx/pool.png", "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.11, 0, 1.1, 0, 0, 0, 0]}},
+        {"burst": 1, "maxCount": 3, "lifetime": 7.5, "speed": 0, "size": 4.8, "alpha": [0, 0.9, 1, 1, 1, 0.9, 0.5, 0], "intensity": 1.2, "emissive": 1, "blend": "additive", "texture": "vfx/gleam.png", "flipbook": {"columns": 4, "rows": 4, "fps": 13}, "sampler": "clamp", "mesh": "quad-xz",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [17, 0.13, 0, 1.1, 0, 0, 0, 0]}},
+        {"rate": 7, "duration": 5.8, "maxCount": 14, "lifetime": [0.35, 0.5], "speed": 0, "size": [0.3, 0.42], "alpha": [0.9, 0.9, 0.6, 0], "intensity": 1.5, "lit": true, "blend": "alpha", "texture": "vfx/spray.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.5, 1.2, 900, 0.1, 0, 0, 0, 0]}},
+        {"rate": 10, "duration": 5.8, "maxCount": 14, "lifetime": [0.22, 0.34], "speed": 0, "size": [0.014, 0.01], "alpha": [1, 1, 0], "intensity": 3, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9, 1.2, 900, 0.3, 0, 0, 0, 0]}},
+        {"rate": 4, "duration": 5.5, "maxCount": 30, "lifetime": [1.6, 2.6], "speed": 0, "size": [0.9, 1.6, 2.1], "roll": [-180, 180], "alpha": [0, 0.07, 0.04, 0], "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.3,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [11.5, 1.3, 0.7, 0.1, 0, 0.1, 0, 0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 4, "brightness": 1.5, "fog": 0.4, "offset": [0, 0.3, 0], "lifetime": 6.5, "fadeIn": 0.3, "fadeOut": 2}
+    }
+  }
+}

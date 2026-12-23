@@ -1,0 +1,12 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A sign opens at the feet, three crossed chains snap shut round the body and sparks fly.",
+  "class": "strong",
+  "steps": [
+    "ground-sigil size=0.5 tint=#a8bcdc brightness=0.7",
+    "aura-chain up=0.8 pitch=16 yaw=15 at=150 for=2700",
+    "aura-chain up=1.1 pitch=-20 yaw=110 at=350 for=2500",
+    "aura-chain up=1.4 pitch=14 yaw=215 at=550 for=2300",
+    "hit-iron up=1.1 size=0.5 at=900 brightness=0.6"
+  ]
+}

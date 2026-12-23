@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // One breath of mist from a mouth. It comes strong, slows down, rises a little and is gone.
+  "vfx": {
+    "cone-mist": {
+      "cullDistance": [16, 24],
+      "particles": [
+        {"burst": 16, "maxCount": 35, "lifetime": [0.9, 1.7], "speed": 0, "size": [0.035, 0.236, 0.29, 0.323, 0.349, 0.367, 0.385, 0.4], "roll": [-180, 180], "alpha": [0.2, 0.5, 0.44, 0.32, 0.2, 0.11, 0.045, 0.0], "color": "#e4e9ee", "intensity": 1.9, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "depthFade": 0.12, "shader": {"file": "shaders/build/motion-steps.spv", "constants": [4, 2.0, 11, 1.9, 0.14, 0.6, 0.08, 0]}},
+        {"burst": 18, "maxCount": 39, "lifetime": [0.8, 1.6], "speed": 0, "size": 0.32, "roll": [-180, 180], "alpha": 0.78, "color": "#e4e9ee", "intensity": 2.2, "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.12, "shader": {"file": "shaders/build/motion-steps.spv", "constants": [4.125, 2.2, 10, 1.8, 0.14, 0.6, 0.1, 0]}}
+      ]
+    }
+  }
+}

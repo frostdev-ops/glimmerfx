@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Chains break out of the ground, close round a body the size of a person, hold it and are dragged back.",
+  "class": "strong",
+  "where": "ground",
+  "tags": ["metal", "earth"],
+  "metres": 4.4,
+  "seconds": 4.4,
+  "fade": 4.4,
+  "fire": false,
+  "sprites": 336,
+  "pictures": 3.44,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 1.6],
+    "count": [0.7, 2]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A hammer blow on hot iron: a white point and a shower of sparks that bounces.",
+  "class": "small",
+  "where": "hit",
+  "tags": ["metal", "fire"],
+  "metres": 2.0,
+  "seconds": 1.5,
+  "fade": 1.5,
+  "fire": false,
+  "sprites": 108,
+  "pictures": 2.84,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

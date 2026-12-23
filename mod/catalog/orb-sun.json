@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A small sun: dark cells drift over a glowing crust and flares leap off it.",
+  "class": "strong",
+  "where": "orb",
+  "tags": ["fire", "light"],
+  "metres": 1.6,
+  "seconds": 0,
+  "fade": 2.2,
+  "up": 2.9,
+  "fire": true,
+  "sprites": 91,
+  "pictures": 23.79,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 2],
+    "speed": "ok",
+    "brightness": [0.4, 1.4],
+    "count": "ok"
+  }
+}

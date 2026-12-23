@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A hole over the ground that eats the light round it and draws things in.",
+  "class": "strong",
+  "where": "hole",
+  "tags": ["shadow"],
+  "metres": 9,
+  "seconds": 0,
+  "fade": 2.6,
+  "fire": false,
+  "sprites": 556,
+  "pictures": 5.09,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.7, 2]
+  }
+}

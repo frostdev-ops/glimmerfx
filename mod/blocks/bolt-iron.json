@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A piece of white-hot iron flies and sheds sparks and a little dark smoke.
+  "vfx": {
+    "bolt-iron": {
+      "cullDistance": [90, 120],
+      "particles": [
+        {"burst": 4, "maxCount": 4, "lifetime": 30, "speed": 0, "size": 0.26, "spin": 0, "color": "#ffd8a0", "intensity": 11, "emissive": 1, "blend": "alpha", "texture": "vfx/clod.png", "flipbook": {"columns": 8, "rows": 8, "fps": 26}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [2.125, 0, 1, 0.04, 5.0, 0.07, 0, 0]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 30, "speed": 0, "size": 1.5, "alpha": 0.8, "intensity": 4, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-flow.spv", "constants": [2, 0, 1, 0.05, 0, 0, 0, 0]}},
+        {"rate": 110, "maxCount": 192, "lifetime": [0.3, 0.8], "speed": 0, "size": [0.075, 0.06, 0.015], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 13, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.04, "texture": "vfx/glow.png", "gravity": -7, "drag": 1.0, "shader": {"file": "shaders/build/motion.spv", "constants": [2, 34, 0.06, 0, 0, 2.6, 2.0, 0]}},
+        {"rate": 22, "maxCount": 48, "lifetime": [0.5, 0.9], "speed": 0, "size": [0.2, 0.5, 0.8], "roll": [-180, 180], "alpha": [0, 0.4, 0.2, 0], "color": "#3a3532", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "shader": {"file": "shaders/build/motion.spv", "constants": [2.25, 34, 0.03, 0, 0, 0.3, 0, 0.2]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 5, "fog": 0.4, "flicker": 0.3, "fadeOut": 0.15}
+    }
+  }
+}

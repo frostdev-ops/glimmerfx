@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A rolling ball of fire that leaves burning ground behind. Set a larger one higher: its place is its middle.",
+  "class": "strong",
+  "where": "orb",
+  "tags": ["fire"],
+  "metres": 1.6,
+  "seconds": 0,
+  "fade": 4.0,
+  "up": 0.5,
+  "fire": true,
+  "sprites": 155,
+  "pictures": 29.73,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

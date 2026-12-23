@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A piece of white-hot iron that sheds sparks and a little dark smoke.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["metal", "fire"],
+  "metres": 0.6,
+  "seconds": 0,
+  "fade": 0.9,
+  "fire": false,
+  "sprites": 113,
+  "pictures": 1.77,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

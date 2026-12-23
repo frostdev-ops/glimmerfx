@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Two tongues of fire run round somebody on the ground until the ring of flames is closed, embers climb round the body, and at last it shakes the rest off. Placed at the feet.
+  "vfx": {
+    "aura-rise": {
+      "particles": [
+        {"burst": 20, "maxCount": 44, "lifetime": [0.52, 0.58], "speed": 0, "size": 0.7, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0.045, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [6.1875, 0.62, 0.95, -3.55, 0.41, 2, 0.14, 0.97]}},
+        {"burst": 20, "maxCount": 44, "lifetime": [0.52, 0.58], "speed": 0, "size": 0.7, "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0.045, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [6.15625, 0.62, 0.95, -3.55, 0.41, 2, 0.14, 0.97]}},
+        {"burst": 84, "maxCount": 178, "lifetime": [1.35, 1.95], "speed": 0, "size": 0.44, "roll": [-12, 12], "intensity": 7, "emissive": 1, "blend": "alpha", "texture": "vfx/flame.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [5.125, 0.44, 0.95, 0.54, 0.36, 0.97, 2, 0]}},
+        {"burst": 8, "maxCount": 18, "lifetime": [0.5, 0.9], "speed": 0, "size": 0.26, "roll": [-12, 12], "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.1875, 0.95, 6, 0.34, 0.1, 0, 0.9, 0.04]}},
+        {"burst": 8, "maxCount": 18, "lifetime": [0.5, 0.9], "speed": 0, "size": 0.26, "roll": [-12, 12], "intensity": 6, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 1, "texture": "vfx/fire-pale.png", "flipbook": {"columns": 8, "rows": 8, "fps": 60}, "sampler": "clamp", "depthFade": 0.1,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [9.15625, 0.95, 6, 0.34, 0.1, 0, 0.9, 0.04]}},
+        {"burst": 120, "maxCount": 254, "lifetime": [2.0, 2.6], "speed": 0, "size": [0.05, 0.05, 0.04, 0.012], "alpha": [1, 1, 1, 0.7, 0], "intensity": 8, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [5, 0, 0.95, 1.5, 1.1, 0.72, 2, 1.45]}},
+        {"burst": 40, "maxCount": 86, "lifetime": [1.9, 2.4], "speed": 0, "size": [0.08, 0.075, 0.055, 0.02], "alpha": [1, 1, 0.9, 0.6, 0], "intensity": 3, "emissive": 1, "blend": "alpha", "texture": "vfx/smoke.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [5, 0, 0.9, 1.5, 1.1, 0.72, 2, 1.2]}},
+        {"burst": 40, "maxCount": 86, "lifetime": [2.2, 2.8], "speed": 0, "size": [0.036, 0.03, 0.01], "alpha": [1, 1, 0.85, 0.5, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [3, 1.6, 1.4, 1.0, 1.4, 1.35, 1.6, 0.5]}},
+        {"burst": 6, "maxCount": 14, "lifetime": [1.8, 2.4], "speed": 0, "size": [0.4, 1.0, 1.4], "roll": [-180, 180], "alpha": [0, 0.24, 0.14, 0], "color": "#3a3532", "lit": true, "blend": "alpha", "texture": "vfx/wisp.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion-bodies.spv", "constants": [5.25, 0, 0.7, 1.0, 0.8, 0.6, 2, 0.7]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 6, "brightness": 3.4, "fog": 0.35, "offset": [0, 0.6, 0], "lifetime": 2.2, "fadeIn": 0.35, "fadeOut": 1.0, "flicker": 0.25}
+    }
+  }
+}

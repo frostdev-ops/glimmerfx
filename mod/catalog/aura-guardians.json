@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Three hooded guardians of light walk round somebody, each with a veil behind it.",
+  "class": "strong",
+  "where": "aura",
+  "tags": ["holy", "light"],
+  "metres": 9,
+  "seconds": 0,
+  "fade": 3.5,
+  "up": 0,
+  "fire": false,
+  "sprites": 147,
+  "pictures": 2.82,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": {"only": [1, 2, 3]},
+    "brightness": "ok",
+    "count": "ok"
+  }
+}

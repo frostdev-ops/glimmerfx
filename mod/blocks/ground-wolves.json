@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // Two wolves of light run in over the ground, leave prints and come to rest in the middle; leaves whirl round them.
+  "vfx": {
+    "ground-wolves": {
+      "light": {"color": "#ffffff", "radius": 4.5, "brightness": 1.3, "offset": [0, 0.7, 0], "lifetime": 2, "fadeIn": 0.15, "fadeOut": 0.9, "fog": 0.2},
+      "particles": [
+        {"burst": 1, "maxCount": 1, "lifetime": 1.04, "speed": 0, "size": 1, "alpha": [1], "intensity": 1.5, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/wolf.png", "flipbook": {"columns": 4, "rows": 2, "fps": 22}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [6, 0.46, 5.6, 1.55, 0.1, 0.5, 0.5, 0.35]}},
+        {"burst": 1, "maxCount": 1, "lifetime": 1.04, "speed": 0, "size": 1, "alpha": [1], "intensity": 1.5, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/wolf.png", "flipbook": {"columns": 4, "rows": 2, "fps": 22}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [6, 0.46, 5.6, -1.55, 0.1, 0.5, 0.5, -0.35]}},
+        {"burst": 1, "delay": 0.09, "maxCount": 1, "lifetime": 1.04, "speed": 0, "size": 1, "alpha": [1], "intensity": 1.5, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/wolf.png", "flipbook": {"columns": 4, "rows": 2, "fps": 22}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [6, 0.07, 5.0, 1.4, 0.1, 0.5, 0.5, 0.35]}},
+        {"burst": 1, "delay": 0.09, "maxCount": 1, "lifetime": 1.04, "speed": 0, "size": 1, "alpha": [1], "intensity": 1.5, "emissive": 1, "blend": "alpha", "align": "velocity", "stretch": 0, "texture": "vfx/wolf.png", "flipbook": {"columns": 4, "rows": 2, "fps": 22}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [6, 0.07, 5.0, -1.4, 0.1, 0.5, 0.5, -0.35]}},
+        {"burst": 34, "maxCount": 76, "lifetime": 1.9, "speed": 0, "size": 0.5, "alpha": 0.9, "intensity": 0.42, "emissive": 1, "blend": "additive", "texture": "vfx/paw.png", "sampler": "clamp", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [5, 0.46, 5.4, 8, 0.5, 0.5, 0.19, 0.8]}},
+        {"burst": 30, "maxCount": 66, "lifetime": 1.9, "speed": 0, "size": 0.46, "alpha": 0.9, "intensity": 0.42, "emissive": 1, "blend": "additive", "texture": "vfx/paw.png", "sampler": "clamp", "mesh": "quad-xz", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [5, 0.07, 4.8, 7, 0.5, 0.59, 0.18, 0.8]}},
+        {"burst": 8, "rate": 36, "duration": 0.4, "maxCount": 54, "lifetime": [0.38, 0.62], "speed": 0, "size": [0.05, 0.1, 0.06], "alpha": [0, 1, 0.9, 0], "intensity": 2.6, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.05, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [1, 4.6, 0.8, 0.12, 0.25, 1.1, 0.5, 0.75]}},
+        {"burst": 34, "maxCount": 76, "lifetime": [1.2, 2.0], "speed": 0, "size": 0.24, "roll": [-180, 180], "spin": [-260, 260], "alpha": [0, 1, 1, 0.9, 0], "color": "#b9a45c", "intensity": 1.1, "lit": true, "blend": "alpha", "texture": "vfx/leaf.png", "flipbook": {"columns": 4, "rows": 4, "fps": 9}, "sampler": "clamp", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [4.25, 1.15, 1.7, 10, 1.9, 0.5, 1.1, 0.12]}},
+        {"burst": 22, "maxCount": 48, "lifetime": [0.8, 1.5], "speed": 0, "size": [0.03, 0.07, 0.02], "alpha": [0, 1, 0.8, 0], "intensity": 3, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.03, "texture": "vfx/glow.png", "shader": {"file": "shaders/build/motion-zones.spv", "constants": [4, 1.1, 1.7, 9, 2.0, 0.4, -0.3, 0.1]}}
+      ]
+    }
+  }
+}

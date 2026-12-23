@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/frostdev-ops/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  // A white breath of cold or wind, long threads in it, 10 m.
+  "vfx": {
+    "cone-frost": {
+      "cullDistance": [120, 160],
+      "particles": [
+        {"burst": 6, "rate": 86, "duration": 0.65, "maxCount": 160, "lifetime": [0.6, 1.05], "speed": 0, "size": [0.4, 1.6, 2.8, 3.4], "roll": [-180, 180], "spin": [-40, 40], "alpha": [0, 0.55, 0.42, 0.2, 0], "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/cloud.png", "sampler": "clamp", "depthFade": 0.5,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [6.5, 9.5, 0.5, 0.1, 0.5, 0.3, 0.34, 1.0]}},
+        {"burst": 8, "rate": 100, "duration": 0.6, "maxCount": 175, "lifetime": [0.38, 0.7], "speed": 0, "size": [0.05, 0.12, 0.1], "alpha": [0, 0.75, 0.5, 0], "intensity": 2.4, "emissive": 1, "blend": "additive", "align": "velocity", "stretch": 0.09, "texture": "vfx/ribbon.png", "sampler": "clamp",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [6, 11, 0.46, 0.16, 0.4, 0.3, 0.36, 1.0]}},
+        {"rate": 90, "duration": 0.6, "maxCount": 140, "lifetime": [0.5, 1.1], "speed": 0, "size": [0.04, 0.09, 0.03], "roll": [-180, 180], "alpha": [0, 1, 0.8, 0], "intensity": 5, "emissive": 1, "blend": "additive", "texture": "vfx/sparkle.png",
+          "shader": {"file": "shaders/build/motion.spv", "constants": [6, 10.5, 0.52, 0.2, 0.6, 0.3, 0.4, 1.0]}},
+        {"rate": 36, "duration": 0.6, "maxCount": 60, "lifetime": [0.8, 1.3], "speed": 0, "size": [0.4, 1.3, 2.0], "roll": [-180, 180], "alpha": [0, 0.5, 0.32, 0], "color": "#f2f6f8", "intensity": 1.0, "lit": true, "blend": "alpha", "texture": "vfx/smoke-plume.png", "flipbook": {"columns": 8, "rows": 8}, "sampler": "clamp", "depthFade": 0.5,
+          "shader": {"file": "shaders/build/motion.spv", "constants": [6.5, 8.6, 0.48, 0.1, -0.4, 0.5, 0.12, 1.0]}}
+      ],
+      "light": {"color": "#ffffff", "radius": 9, "brightness": 4, "fog": 0.4, "lifetime": 0.9, "fadeIn": 0.1, "fadeOut": 0.4}
+    }
+  }
+}

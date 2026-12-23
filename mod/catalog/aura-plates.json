@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Thin splinters of light close round a body, a line runs along their seams.",
+  "class": "small",
+  "where": "aura",
+  "tags": ["force", "arcane"],
+  "metres": 1.4,
+  "seconds": 1.5,
+  "fade": 1.5,
+  "fire": false,
+  "sprites": 198,
+  "pictures": 1.4,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.8, 1.3],
+    "speed": [0.5, 1.5],
+    "brightness": [0.4, 1.4],
+    "count": "ok"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A shaft of light shoots down, a star bursts where it lands and a ring of light runs out.",
+  "class": "strong",
+  "steps": [
+    "column-light tint=#ffe6a0 size=0.5 speed=1.8",
+    "hit-star tint=#fff0c0 up=0.5 at=300 size=2",
+    "wave-light tint=#ffe08a size=0.5 at=340 brightness=1.1"
+  ]
+}

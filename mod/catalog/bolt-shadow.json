@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A hole in the air with a bright rim that burns black.",
+  "class": "small",
+  "where": "bolt",
+  "tags": ["shadow"],
+  "metres": 0.8,
+  "seconds": 0,
+  "fade": 0.6,
+  "fire": false,
+  "sprites": 118,
+  "pictures": 8.5,
+  "adjust": {
+    "tint": "ok",
+    "size": [0.4, 3],
+    "speed": "ok",
+    "brightness": "ok",
+    "count": [0.4, 2]
+  }
+}

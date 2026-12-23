@@ -1,0 +1,10 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "A warm shaft of light opens over a spot, ripples outward and brings glowing stalks from the ground.",
+  "class": "strong",
+  "steps": [
+    "column-shaft tint=#ffe08a size=0.85 for=4200",
+    "wave-light at=150 tint=#ffe08a size=0.35 brightness=0.7",
+    "ground-bloom at=250 tint=#e8f080 size=0.9"
+  ]
+}

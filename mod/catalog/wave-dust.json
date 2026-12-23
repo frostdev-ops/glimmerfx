@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "A wall of dust rolls out over the ground, tears open and hangs. It is dust coloured: a tint only stains it.",
+  "class": "strong",
+  "where": "wave",
+  "tags": ["earth", "wind"],
+  "metres": 17,
+  "seconds": 4.2,
+  "fade": 4.2,
+  "fire": false,
+  "sprites": 388,
+  "pictures": 13.3,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.6, 1.5],
+    "count": "ok"
+  }
+}

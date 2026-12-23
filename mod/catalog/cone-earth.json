@@ -1,0 +1,21 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Dirt is torn loose at one point and flies ahead: clods, crumbs and the dust that hung on them.",
+  "class": "small",
+  "where": "cone",
+  "tags": ["earth"],
+  "metres": 3.5,
+  "seconds": 2.0,
+  "fade": 2.0,
+  "up": 0,
+  "fire": false,
+  "sprites": 72,
+  "pictures": 13.28,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": [0.85, 1.5],
+    "count": "ok"
+  }
+}

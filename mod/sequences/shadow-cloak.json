@@ -1,0 +1,9 @@
+{
+  "$schema": "../sequences.schema.json",
+  "about": "Violet light falls inward, then dark smoke with small motes wraps the body and thins out.",
+  "class": "small",
+  "steps": [
+    "hit-shadow tint=#8a5cff size=0.85",
+    "aura-shadow tint=#9a70ff size=1.15 up=1.35 count=1.6 at=180 for=2800"
+  ]
+}

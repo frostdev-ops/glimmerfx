@@ -1,0 +1,20 @@
+{
+  "$schema": "../catalog.schema.json",
+  "about": "Needles of ice grow out of the fist and cold breath sinks from it.",
+  "class": "small",
+  "where": "cast",
+  "tags": ["frost"],
+  "metres": 0.8,
+  "seconds": 1.4,
+  "fade": 0.9,
+  "fire": false,
+  "sprites": 51,
+  "pictures": 1.51,
+  "adjust": {
+    "tint": "ok",
+    "size": "ok",
+    "speed": "ok",
+    "brightness": "ok",
+    "count": "ok"
+  }
+}
