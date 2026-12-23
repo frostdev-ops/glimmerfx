@@ -6,7 +6,7 @@
 
 **No release yet:** until there is one, [build it from source](#building-and-testing-from-source).
 
-[Guide](docs/start.md) · [All effects](PIECES.md) · [Examples](#examples) · [Get Kiln](https://frostdev.io/kiln) · [Kiln Discord](https://discord.gg/7pjr8SMTfU)
+[Guide](docs/start.md) · [Effect Builder](https://frostdev.io/kiln/effect-builder) · [All effects](PIECES.md) · [Examples](#examples) · [Get Kiln](https://frostdev.io/kiln) · [Kiln Discord](https://discord.gg/7pjr8SMTfU)
 
 ![A stone hall at night. Spikes of ice stand up from the floor, a black sphere with a violet glow opens, a point of light flies on two twisting threads and a ball of fire bursts.](art/page/title.gif)
 
@@ -17,6 +17,8 @@ Then you are in the right place. That mod shows its magic with GlimmerFX. Instal
 ## Quick start for mod makers
 
 Your spell hits. Your shrine wakes up. Your boss slams the ground. Your mod names an effect, says which colour and how big, and it plays for everyone nearby. It works from a block file, from C# and through Kiln's library contract.
+
+Want to see it first? The [Effect Builder](https://frostdev.io/kiln/effect-builder) runs in your browser: put effects together, change their colour, size and timing, and download the files for your mod.
 
 First put `"glimmerfx": "^0.1"` under `dependencies` in your `kiln.mod.json`. Then take one of the three ways.
 
