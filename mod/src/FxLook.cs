@@ -22,7 +22,7 @@ public sealed record FxLook
     /// <summary>How bright it is, its light on the ground included.</summary>
     public float? Brightness { get; init; }
 
-    /// <summary>How many sprites. Kiln up to 0.2.0-dev.33.27 leaves out layers that are a single picture below 0.5.</summary>
+    /// <summary>How many sprites.</summary>
     public float? Count { get; init; }
 
     /// <summary>Where it looks; <see cref="Fx.Towards(Vector3)"/> makes one. Effects that lie on the ground lie flat without it.</summary>

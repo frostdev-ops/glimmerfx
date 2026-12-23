@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.28">
   <!-- A mod that uses the library. Outside this folder the reference is the DLL out of the library's package:
          <Reference Include="lib/GlimmerFX.dll" Private="false" />     (Private: compile only, never ship it) -->
   <PropertyGroup>

@@ -1,5 +1,5 @@
 {
-  "about": "Names in More Spells (without \"kit-\") -> names in this library. A published name stays for ever; until the first release a name changes only here. tools/import.py reads this.",
+  "about": "Names in More Spells (without \"kit-\") -> names in this library. A published name stays for ever. tools/import.py reads this.",
   "effects": {
     "ash-fall": "hit-ash",
     "aura-drip": "aura-drip",

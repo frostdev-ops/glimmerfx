@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.28">
   <PropertyGroup>
     <KilnModId>glimmerfx</KilnModId>
     <Version>0.1.0</Version>

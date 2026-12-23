@@ -20,7 +20,7 @@ A berry that wraps you in green flames. Two small files.
   "apiVersion": "0.2",
   "side": "both",
   "clients": "mod",
-  "dependencies": { "kiln": ">=0.2.0-dev.33.27", "glimmerfx": "^0.1" }
+  "dependencies": { "kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1" }
 }
 ```
 

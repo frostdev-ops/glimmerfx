@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.28">
   <!-- Fireworks made of the library's effects: one sequence for each colour. -->
   <PropertyGroup>
     <KilnModId>fireworks</KilnModId>

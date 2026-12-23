@@ -121,7 +121,7 @@ public sealed class CatalogTests
         try
         {
             File.WriteAllText(Path.Combine(mod, "kiln.mod.json"),
-                """{"id":"glimmerfx-blocks","name":"Every block","version":"0.1.0","apiVersion":"0.2","side":"both","clients":"mod","dependencies":{"kiln":">=0.2.0-dev.33.27"}}""");
+                """{"id":"glimmerfx-blocks","name":"Every block","version":"0.1.0","apiVersion":"0.2","side":"both","clients":"mod","dependencies":{"kiln":">=0.2.0-dev.33.28"}}""");
             foreach (var sub in (string[])["blocks", "vfx", "shaders/build"])
             {
                 Directory.CreateDirectory(Path.Combine(mod, sub));

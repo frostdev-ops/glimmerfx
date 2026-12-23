@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.27">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.28">
   <!-- A small light that circles you, shows your health by its colour and beats faster when you are hurt. -->
   <PropertyGroup>
     <KilnModId>heart-wisp</KilnModId>

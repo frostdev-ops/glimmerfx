@@ -11,7 +11,7 @@
   "gate": 1,
   "entryAssembly": "GlimmerFX.dll",
   "exports": ["GlimmerFX.dll"],
-  "dependencies": {"kiln": ">=0.2.0-dev.33.27"},
+  "dependencies": {"kiln": ">=0.2.0-dev.33.28"},
   "libraries": {
     "format": 1,
     "binding": 1,

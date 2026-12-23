@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup Condition="'$(KilnRepo)' == ''">
-    <PackageReference Include="Kiln.TestKit" Version="0.2.0-dev.33.27" />
+    <PackageReference Include="Kiln.TestKit" Version="0.2.0-dev.33.28" />
   </ItemGroup>
   <ItemGroup Condition="'$(KilnRepo)' != ''">
     <ProjectReference Include="$(KilnRepo)/managed/Kiln.TestKit/Kiln.TestKit.csproj" />

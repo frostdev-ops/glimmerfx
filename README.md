@@ -4,7 +4,7 @@
 
 **135 visual effects for Enshrouded mods, ready to play, recolour and combine**, as a [Kiln](https://github.com/frostdev-ops/kiln) library mod.
 
-**No release yet:** until there is one, [build it from source](#building-and-testing-from-source).
+**[Download GlimmerFX on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/559)**
 
 [Guide](docs/start.md) · [Effect Builder](https://frostdev.io/kiln/effect-builder) · [All effects](PIECES.md) · [Examples](#examples) · [Get Kiln](https://frostdev.io/kiln) · [Kiln Discord](https://discord.gg/7pjr8SMTfU)
 
@@ -247,9 +247,9 @@ The same works by typing:
 
 ## Installing
 
-You need **Kiln 0.2.0-dev.33.28 or newer**. The server or host and everyone who joins need the same version of GlimmerFX. It is one `.kiln` file; until the first release you [build it yourself](#building-and-testing-from-source).
+You need **Kiln 0.2.0-dev.33.28 or newer**. The server or host and everyone who joins need the same version of GlimmerFX. Get the ZIP from the Files tab of [the Nexus page](https://www.nexusmods.com/enshrouded/mods/559); the one `.kiln` file is inside.
 
-- **Players and co-op hosts:** double click the `.kiln` file, or drop it on the Kiln launcher. You can also copy it into `kiln/mods/` in the game folder.
+- **Players and co-op hosts:** drop the ZIP or the `.kiln` file on the Kiln launcher. You can also copy it into `kiln/mods/` in the game folder.
 - **Dedicated servers:** copy the `.kiln` file into `kiln/mods/` in the server folder and restart the server. Each player installs it too.
 - **Mod makers:** add `"glimmerfx": "^0.1"` to the `dependencies` in your `kiln.mod.json`, and name GlimmerFX in the requirements of your mod's page.
 
@@ -264,7 +264,7 @@ A player who joins without it is turned away, and the message names the missing 
 
 ## Building and testing from source
 
-You need the .NET 10 SDK, and Python 3 for the tools. The Kiln SDK (0.2.0-dev.33.27) comes from that Kiln release's public NuGet feed, which `nuget.config` names. No game is needed.
+You need the .NET 10 SDK, and Python 3 for the tools. The Kiln SDK (0.2.0-dev.33.28) comes from that Kiln release's public NuGet feed, which `nuget.config` names. No game is needed.
 
 - **Build the package:** `dotnet build mod/GlimmerFX.csproj -c Release -t:KilnPack` writes `mod/bin/Release/glimmerfx-0.1.0.kiln`.
 - **Test:** `dotnet test tests/GlimmerFX.Tests.csproj` loads the library and the examples into Kiln's test harness, and compiles or reads every code sample in this file and in `docs/`.

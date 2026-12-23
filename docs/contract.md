@@ -20,7 +20,7 @@ Take the contract when your mod should build without the library's DLL. Take the
 ```json from=examples/contract/kiln.mod.json
 "gate": 1,
 "entryAssembly": "GlimmerFXContractUser.dll",
-"dependencies": {"kiln": ">=0.2.0-dev.33.27", "glimmerfx": "^0.1"},
+"dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1"},
 "libraries": {
 "format": 1,
 "binding": 1,
