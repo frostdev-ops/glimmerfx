@@ -102,7 +102,7 @@ The project is in [examples/first-effect](../examples/first-effect).
 
 An admin can see every effect in the game without writing a mod. Type `/fx` in the chat.
 
-A panel opens at the side. It shows a picture of every effect, sorted by place, and you can filter by place and element. Click a picture: the effect plays in the world, for you alone. Under the list you choose:
+A panel opens at the side. It shows every effect, sorted by place, and you can filter by place and element. 119 of the 135 have a picture; the 16 newest have a plain mark until theirs are made. Click one: the effect plays in the world, for you alone. Under the list you choose:
 
 - where: in front of you, where you look, on you, or from you to where you look;
 - the colour: a named one, or your own mix;
