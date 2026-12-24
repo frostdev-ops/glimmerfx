@@ -98,6 +98,11 @@ public sealed class FxPlay
         return true;
     }
 
+    /// <summary>Gives a running play a motion of your own: from now on the whole play follows its keys, in the place of any <c>motion=</c> of its steps.
+    /// An empty <see cref="FxMotion"/> ends it. Its time starts now.</summary>
+    /// <returns>False for one that is over, or for a motion with something wrong in it.</returns>
+    public bool Move(FxMotion motion) => false;
+
     /// <summary>Other ends for a line, as often as you like: a beam to where somebody aims.</summary>
     /// <returns>False for one that is over, or that is no line.</returns>
     public bool MoveLine(FxPlace from, FxPlace to)

@@ -114,4 +114,6 @@ public enum FxEase
     In,
     /// <summary>Ends gently.</summary>
     Out,
+    /// <summary>Stays as it is, then jumps.</summary>
+    Hold,
 }

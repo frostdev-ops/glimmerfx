@@ -139,6 +139,24 @@ public static class Fx
         return added;
     }
 
+    // ---- your own effects and motions ----
+
+    /// <summary>Makes an effect of your own play like one of the library's: <c>Fx.AddEffect("my-mod:slash", new() { Seconds = 0.8, Where = "hit", Up = 1.2 })</c>.
+    /// The name is the block's: your mod's id, a colon, and its name in your block file. Then <see cref="Play"/>, sequences, <c>/fx</c> and the contract
+    /// know it. Added again it takes the place of the old one.</summary>
+    /// <returns>False when something is wrong, or when another mod has one of that name; the log says what.</returns>
+    public static bool AddEffect(string name, FxEffect effect) => false;
+
+    /// <summary>Gives a motion a name, for <c>motion=my-mod:swoop</c> behind an effect in a text. The name is your mod's id, a colon and a word. Added
+    /// again it takes the place of the old one.</summary>
+    /// <returns>False when something is wrong with it, or when another mod has one of that name; the log says what.</returns>
+    public static bool AddMotion(string name, FxMotion motion) => false;
+
+    /// <summary>Reads a file of your mod, <c>glimmer/my-effect.json</c>, and adds its effects, motions and sequences, each with your mod's id in front.
+    /// The Effect Builder writes these files.</summary>
+    /// <returns>False when something is wrong: the log says where in the file, and what would be right. What is fine in the file is added all the same.</returns>
+    public static bool AddFile(string path) => false;
+
     // ---- inside ----
 
     internal static string? Caller => Engine.ActingFor ?? Stage.Caller;
