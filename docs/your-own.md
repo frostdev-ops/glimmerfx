@@ -185,7 +185,7 @@ motes.Move(new FxMotion { Place = [new(0, 0, 0, 0), new(1000, 0, 1, 0)] });
 
 Give a short effect its motion when you play it: one that already plays on somebody cannot be moved any more. On a beam or a flight the way moves it beside its line, and `turn` is not used. In a client's code a path on somebody goes to +Z, because Kiln cannot tell a client yet where somebody looks. Give the play a `Turn` there.
 
-Everybody near sees the same motion on a server, also who comes near while it runs. A player with an older GlimmerFX sees the effect without it.
+On a server, everybody near sees the same motion, and so does somebody who comes near while it runs.
 
 ## The file
 

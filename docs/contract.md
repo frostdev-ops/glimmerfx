@@ -106,8 +106,11 @@ public sealed class SparkMod : Mod
 | `find` | `where, tag`, each may be empty | effect names, one a line, best first |
 | `pick` | `where, tag` | a line of text you can play |
 | `info` | `name` | JSON about the effect |
+| `addFile` | `path`, from your mod's folder, such as `glimmer/my-effect.json` | true if all of it was added |
 
 A play gives 0 when there is no such effect. A number belongs to the mod that got it. There are no callbacks.
+
+`addFile` adds the effects, motions and sequences of a [file](your-own.md#the-file) of your mod. Call it once, from your tick, before the first play. After it, `effect` and `change` can name them, with your mod's id in front: `my-mod:slash motion=my-mod:swoop`. `info` and `find` know your effects too.
 
 `see` chooses who sees a play: `true` shows it only to the players you name, `false` shows it to everybody but them. Call it in the same tick as the play.
 

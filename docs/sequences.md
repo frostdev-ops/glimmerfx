@@ -31,7 +31,9 @@ Fx.Play("my-mod:level-up", player);
 - The lines are joined with `;`, so they play side by side. A `>` in a line starts the next part for that line and all after it.
 - `Fx.Add` returns false when a word is wrong. The log says which.
 
-A contract has no `Add`. Keep your text in a constant and pass it to `play`.
+A contract has no `Add`. Keep your text in a constant and pass it to `play`, or put your sequences into a [file](your-own.md#the-file), which the contract can add too.
+
+A line can name effects of your own, once the library [knows them](your-own.md#your-effect-beside-ours).
 
 ## The words of a step
 
@@ -47,6 +49,7 @@ A contract has no `Add`. Keep your text in a constant and pass it to `play`.
 | `along` | where it stands between the two ends: 0 is the start, 1 the end |
 | `fly` | flies from one end to the other, in metres a second |
 | `arc` | lifts the middle of the flight, in metres |
+| `motion` | follows keyframes of your own: [motions](your-own.md#motions) |
 
 `at` counts from the start of its own part. After a `>`, it counts from the moment that part begins.
 

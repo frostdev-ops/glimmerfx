@@ -88,6 +88,7 @@ aura-motes brightness=0.6 count=0.5 speed=0.7 in=800 out=1500
 | `yaw` `pitch` | `Yaw` `Pitch` | turns it right and up, in degrees |
 | | `Turn` | the whole direction; `Fx.Towards` makes one |
 | `spin` | `Spin` | turns while it plays, in degrees a second. With `ahead` or `side` it circles |
+| `motion` | `play.Move(motion)` | follows keyframes of your own: [motions](your-own.md#motions) |
 | `slot` | `Fx.On(who, Slot.HandL)` | which part of a body |
 
 On a player or creature the library puts an effect where it belongs: a `cast-` effect in the right hand, `aura-` and `orb-` effects 1 m up, hits and bolts 1.05 m up, beams and cones 1.15 m up, everything else at the feet. Some effects have a height of their own, the `up` of their entry: the ones for a [body that comes or goes](csharp.md#a-body-that-comes-or-goes) stand at the feet, `orb-lamp` above the head.
@@ -134,7 +135,7 @@ aura.Stop(TimeSpan.FromSeconds(1));
 - `Move` and `MoveLine` put it somewhere else. An effect on a body follows the body by itself.
 - `Stop` ends it. Without a time it fades as it was made.
 
-In a text, the words of a change are `over=`, `ease=` (`linear`, `soft`, `in`, `out`), `pulse=` and `times=`. In the game:
+In a text, the words of a change are `over=`, `ease=` (`linear`, `soft`, `in`, `out`, `hold`), `pulse=` and `times=`. In the game:
 
 ```chat
 /fx aura-motes on me

@@ -18,7 +18,7 @@ Then you are in the right place. That mod shows its magic with GlimmerFX. Instal
 
 Your spell hits. Your shrine wakes up. Your boss slams the ground. Your mod names an effect, says which colour and how big, and it plays for everyone nearby. It works from a block file, from C# and through Kiln's library contract.
 
-Want to see it first? The [Effect Builder](https://frostdev.io/kiln/effect-builder) runs in your browser: put effects together, change their colour, size and timing, and download the files for your mod.
+Want to see it first? The [Effect Builder](https://frostdev.io/kiln/effect-builder) runs in your browser: put effects together, change their colour, size and timing, bring your own pictures, give them keyframes, and download the files for your mod.
 
 First put `"glimmerfx": "^0.2"` under `dependencies` in your `kiln.mod.json`. Then take one of the three ways.
 
@@ -209,6 +209,17 @@ Fx.Fly("bolt-star", caster, target, metresPerSecond: 25).Then("hit-star tint=gol
 
 19 ready sequences are included, such as `star-fall`, `portal-open` and `time-freeze`. Play them as they are, or give a sequence of your own a name with `Fx.Add`. See [sequences](docs/sequences.md).
 
+## Bring your own
+
+Your own pictures and effects play beside ours, and keyframes move any of them the way you like. The [Effect Builder](https://frostdev.io/kiln/effect-builder) makes the files, your mod reads them with one line, and `motion=` puts a motion behind an effect:
+
+```csharp
+Fx.AddMotion("my-mod:swoop", new() { Place = [new(0, -1.5, 0, 0), new(500, 1.5, 0.5, 0)], Curved = true });
+Fx.Play("hit-star motion=my-mod:swoop", player);
+```
+
+See [your own pictures and motion](docs/your-own.md).
+
 ## Look at all of them in the game
 
 Type `/fx` in the chat as an admin. A panel opens at the side, with the effects as pictures, sorted by place. Click one and it plays in the world, for you alone. Change its colour, size and speed until it fits, then press **Take it along**: the lines for your mod are on your clipboard, in the log and in `effects.txt`. The panel speaks English, French and German.
@@ -242,6 +253,7 @@ The same works by typing:
 | [first-effect](examples/first-effect) | one command in C# |
 | [heart-wisp](examples/heart-wisp) | a light that circles you and shows your health by colour and beat |
 | [fireworks](examples/fireworks) | sequences of your own, launched into the sky |
+| [moonblade](examples/moonblade) | a picture of its own, a keyframed layer and a motion |
 | [csharp](examples/csharp) | more of the C# interface |
 | [contract](examples/contract) | the same through the contract |
 

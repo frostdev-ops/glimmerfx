@@ -155,6 +155,16 @@ It needs `Abilities` in `<KilnServices>`.
 
 A status in a block file needs no code for this: its `vfx` ends with the status.
 
+## Your own effects and motions
+
+```csharp
+Fx.AddEffect("my-mod:slash", new() { Seconds = 0.8, Where = "hit" });    // a block of your mod
+Fx.AddMotion("my-mod:swoop", new() { Place = [new(0, -1, 0, 0), new(500, 1, 0.5, 0)], Curved = true });
+Fx.Play("my-mod:slash motion=my-mod:swoop", player);
+```
+
+`Fx.AddFile("glimmer/my-effect.json")` does the same from a file, as the Effect Builder writes it. [Your own pictures and motion](your-own.md) has all of it.
+
 ## Ask the library what it has
 
 ```csharp
