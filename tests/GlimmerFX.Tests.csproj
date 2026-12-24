@@ -23,6 +23,7 @@
     <ProjectReference Include="../examples/first-effect/FirstEffect.csproj" />
     <ProjectReference Include="../examples/heart-wisp/HeartWisp.csproj" />
     <ProjectReference Include="../examples/fireworks/Fireworks.csproj" />
+    <ProjectReference Include="../examples/moonblade/Moonblade.csproj" />
     <None Include="../examples/no-code/**" LinkBase="data-only" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/names.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/blocks/*.json" LinkBase="library/blocks" CopyToOutputDirectory="PreserveNewest" />

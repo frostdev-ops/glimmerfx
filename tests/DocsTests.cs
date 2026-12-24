@@ -365,6 +365,11 @@ public sealed partial class DocsTests : WithNotebook
                 }
             return kiln.LoadFolder(folder);
         }).ToArray();
+        return Read(kiln, users);
+    }
+
+    private static List<string> Read(KilnHarness kiln, params ModHandle[] users)
+    {
         kiln.Step(3);
         foreach (var user in users) kiln.As(user, () => Blocks.Find("anything"));      // without the game nothing asks for the files by itself
         kiln.Step(2);
@@ -389,6 +394,39 @@ public sealed partial class DocsTests : WithNotebook
     }
 
     // ---- the example mods ----
+
+    /// <summary>The example with a picture, a keyframed layer and a motion of its own: Kiln reads its block, the library its file.</summary>
+    [Fact]
+    public void Moonblade_plays_what_it_brings()
+    {
+        var example = Path.Combine(Guide.Root, "examples", "moonblade");
+        using (var kiln = Library())
+        {
+            var folder = Directory.CreateTempSubdirectory("moonblade").FullName;
+            foreach (var part in (string[])["blocks", "vfx", "shaders/build"])
+            {
+                Directory.CreateDirectory(Path.Combine(folder, part));
+                foreach (var file in Directory.GetFiles(Path.Combine(example, part)))
+                    File.Copy(file, Path.Combine(folder, part, Path.GetFileName(file)));
+            }
+            File.WriteAllText(Path.Combine(folder, "kiln.mod.json"), """{ "id": "moonblade", "name": "Moonblade", "version": "0.1.0", "apiVersion": "0.2", "side": "both", "clients": "mod" }""");
+            Assert.Equal("", Assert.Single(Read(kiln, kiln.LoadFolder(folder))));
+        }
+
+        Fx.Reset();
+        (Fx.Stage, Fx.Wire, Fx.Warn) = (Game, Game, Said.Add);
+        Game.Mods.Add("moonblade");
+        Game.Files["moonblade/glimmer/moonblade.json"] = Guide.Read("examples/moonblade/glimmer/moonblade.json");
+        Game.Caller = "moonblade";
+        Assert.True(Fx.AddFile("glimmer/moonblade.json"), string.Join('\n', Said));
+        Assert.NotNull(Fx.Play("moonblade:strike", Ann));
+        Game.Until(2);
+        var crescents = Game.Lines.Where(l => l.What is "at" or "on" && l.Vfx == VfxId.Named("moonblade", "crescent")).ToList();
+        Assert.Equal(2, crescents.Count);
+        Assert.Contains(Game.Lines, l => l.What == "move" && l.Handle.Equals(crescents[^1].Handle));      // the one with the motion is carried
+        Assert.Single(Game.Of("hit-star"));
+        Assert.Empty(Said);
+    }
 
     // The harness loads every mod as a copy of its own, the library too, so the Fx of these tests is not the one the mods call. That copy gets
     // this test's notebook as its stage: it draws on this side, and one can see what was asked for.

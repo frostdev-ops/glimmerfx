@@ -1,0 +1,20 @@
+{
+  "glimmerfx": 1,
+  "effects": {
+    "crescent": { "seconds": 0.6, "where": "hit", "up": 1.2, "metres": 2.4, "about": "a blue crescent that sweeps across" }
+  },
+  "motions": {
+    "rise": {
+      "place": [{ "at": 0, "to": [0, -0.4, 0], "ease": "out" }, { "at": 500, "to": [0, 1.4, 1.2] }],
+      "size": [{ "at": 0, "to": 0.7, "ease": "soft" }, { "at": 500, "to": 1.4 }]
+    }
+  },
+  "sequences": {
+    "strike": [
+      "cast-spark tint=frost",
+      "crescent at=150",
+      "crescent motion=rise yaw=25 at=400",
+      "hit-star tint=frost size=0.7 up=2.6 ahead=1.2 at=900"
+    ]
+  }
+}

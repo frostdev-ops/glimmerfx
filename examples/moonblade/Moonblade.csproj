@@ -1,0 +1,26 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.28">
+  <!-- /moonblade: an effect with a picture of its own, a keyframed layer and a motion. -->
+  <PropertyGroup>
+    <KilnModId>moonblade</KilnModId>
+    <KilnModName>Moonblade</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>/moonblade: a crescent of its own that sweeps and rises.</Description>
+    <KilnSide>both</KilnSide>
+    <KilnClients>mod</KilnClients>
+    <KilnServices>Chat;Vfx;World</KilnServices>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <KilnDependency Include="glimmerfx" Version="^0.2" />
+    <!-- Kiln takes blocks/, vfx/ and shaders/ into your mod by itself, glimmer/ only when you say so -->
+    <None Update="glimmer/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- In this repository the library is built from its sources. In your own mod: GlimmerFX.dll out of the library's package, in lib/. -->
+  <ItemGroup Condition="Exists('../../mod/GlimmerFX.csproj')">
+    <ProjectReference Include="../../mod/GlimmerFX.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('../../mod/GlimmerFX.csproj')">
+    <Reference Include="lib/GlimmerFX.dll" Private="false" />
+  </ItemGroup>
+</Project>
