@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
+using System.Text.Unicode;
 using Kiln;
 
 namespace GlimmerFX;
@@ -55,13 +56,13 @@ internal sealed class FxFile
                 else if (file.Length > MostBytes) why = TooBig();
                 else
                 {
-                    using var open = file.OpenRead();
+                    using var open = Open(file.FullName);
                     return Capped(open, out why);
                 }
             }
             else if (File.Exists(mod))
             {
-                using var package = ZipFile.OpenRead(mod);
+                using var package = new ZipArchive(Open(mod));
                 if (package.GetEntry(path) is not { } entry) why = none + " (in a package the capitals count too)";
                 else if (entry.Length > MostBytes) why = TooBig();
                 else
@@ -78,6 +79,8 @@ internal sealed class FxFile
         }
         return null;
 
+        // Kiln may have the package open, or a build the file
+        static FileStream Open(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         static string TooBig() => $"the file is larger than {MostBytes / 1024} KB";
         // what a header says of a size is only what it says
         static byte[]? Capped(Stream from, out string? why)
@@ -105,6 +108,7 @@ internal sealed class FxFile
         {
             var text = bytes.AsMemory();
             if (text.Span.StartsWith((ReadOnlySpan<byte>)[0xef, 0xbb, 0xbf])) text = text[3..];
+            if (!Utf8.IsValid(text.Span)) { Wrong("", "it is not written in UTF-8; save it as UTF-8 in your editor"); return; }
             doc = JsonDocument.Parse(text, new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
         }
         catch (JsonException e)
@@ -113,6 +117,13 @@ internal sealed class FxFile
             return;
         }
         using var owned = doc;
+        try { Read(doc); }
+        // half of a \ud83d\ude00 passes for JSON, and is no text
+        catch (InvalidOperationException) { Wrong("", "a \\u in a text of it stands for half a character"); }
+    }
+
+    private void Read(JsonDocument doc)
+    {
         if (Fields(doc.RootElement, "", "glimmerfx", "$schema", "effects", "motions", "sequences") is not { } root) return;
         if (!root.TryGetValue("glimmerfx", out var format) || format.ValueKind != JsonValueKind.Number || !format.TryGetInt32(out var version) || version < 1)
         {
@@ -167,12 +178,12 @@ internal sealed class FxFile
     {
         var at = "effects." + name;
         var before = _wrong.Count;
-        if (Fields(value, at, "seconds", "where", "up", "line", "fire", "pitch", "metres", "fade", "about") is not { } f) return;
+        if (Fields(value, at, "seconds", "where", "up", "line", "fire", "pitch", "metres", "fade", "steady", "about") is not { } f) return;
         if (!f.ContainsKey("seconds")) Wrong(at, "say how long it takes: \"seconds\": 0.8, or 0 when it runs until it is stopped");
         var effect = new FxEffect
         {
             Seconds = Number(f, at, "seconds") ?? 0, Up = Number(f, at, "up"), Pitch = Number(f, at, "pitch") ?? 0, Metres = Number(f, at, "metres") ?? 1,
-            Fade = Number(f, at, "fade") ?? 0, Line = Flag(f, at, "line"), Fire = Flag(f, at, "fire") ?? false, Where = Text(f, at, "where") ?? "", About = Text(f, at, "about") ?? "",
+            Fade = Number(f, at, "fade") ?? 0, Line = Flag(f, at, "line"), Fire = Flag(f, at, "fire") ?? false, Steady = Flag(f, at, "steady") ?? false, Where = Text(f, at, "where") ?? "", About = Text(f, at, "about") ?? "",
         };
         if (_wrong.Count > before) return;
         var problems = new List<string>();
@@ -275,21 +286,26 @@ internal sealed class FxFile
 
     private void Sequences(List<(string Name, JsonElement Value)> found, HashSet<string> effects)
     {
-        var waiting = new List<(string Name, string[] Lines)>();
+        var waiting = new List<(string Name, string[] Lines, HashSet<string> Used)>();
         foreach (var (name, value) in found)
         {
             var at = "sequences." + name;
             if (effects.Contains(name)) Wrong(at, "an effect of this file has that name already");
             else if (value.ValueKind != JsonValueKind.Array || value.GetArrayLength() == 0 || value.EnumerateArray().Any(l => l.ValueKind != JsonValueKind.String))
                 Wrong(at, "this has to be a list of lines in quotes: [\"hit-star\", \"wave-light size=0.5 at=200\"]");
-            else waiting.Add((name, [.. value.EnumerateArray().Select(l => l.GetString()!)]));
+            else if (value.GetArrayLength() > Catalog.MostSteps) Wrong(at, $"{value.GetArrayLength()} lines; {Catalog.MostSteps} is the most");
+            else
+            {
+                string[] lines = [.. value.EnumerateArray().Select(l => l.GetString()!)];
+                waiting.Add((name, lines, [.. lines.SelectMany(Effects).Where(used => used != name)]));
+            }
         }
         var names = waiting.Select(s => s.Name).ToHashSet(StringComparer.Ordinal);
         // one that another is made of has to be there first
         while (waiting.Count > 0)
         {
-            var next = waiting.FindIndex(s => !s.Lines.SelectMany(Effects).Any(used => used != s.Name && waiting.Any(o => o.Name == used)));
-            var (name, lines) = waiting[Math.Max(next, 0)];      // two made of each other: the first says what is missing
+            var next = waiting.FindIndex(s => !waiting.Any(o => s.Used.Contains(o.Name)));
+            var (name, lines, _) = waiting[Math.Max(next, 0)];      // two made of each other: the first says what is missing
             waiting.RemoveAt(Math.Max(next, 0));
             var problems = new List<string>();
             Catalog.Add(_owner, _owner + ":" + name, [.. lines.Select(l => Full(l, used => used != name && (names.Contains(used) || effects.Contains(used))))], problems);

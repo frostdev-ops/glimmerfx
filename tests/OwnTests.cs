@@ -122,6 +122,68 @@ public sealed class OwnTests : WithNotebook
         Assert.Equal((1f, 1f, 0f), (motion.At(200).Brightness, motion.At(200).Count, motion.At(200).Yaw));
     }
 
+    [Fact]
+    public void A_loop_that_has_run_for_a_day_is_as_smooth_as_a_new_one()
+    {
+        var motion = Made(new() { Loop = true, Place = [At(0), At(1000, up: 8)], Size = [new(0, 1), new(700, 3)] });
+        foreach (var ms in (double[])[0, 0.5, 16.25, 333.125, 999.875]) Assert.Equal(motion.At(ms), motion.At(86_400_000 + ms));
+    }
+
+    [Fact]
+    public void What_a_motion_makes_as_small_as_nothing_is_not_seen_and_comes_back()
+    {
+        // a sprite of size 0 is nowhere, and Kiln takes away for good what is nowhere
+        Own(seconds: 1);
+        Assert.True(Fx.AddMotion("user:pop", new() { Size = [new(0, 0), new(400, 2)] }));
+        Fx.Play("user:slash motion=pop tint=frost", Here);
+        Game.Tick();
+        Assert.Equal((0.01f, FxTint.Frost with { A = 0 }), (Value(Drawn.Values, "size"), Tint(Drawn.Values)));
+        Game.Until(0.2);
+        Assert.Equal(1, Game.Set("size"), 2);
+        Assert.Equal(FxTint.Frost, Game.Last("tint").Tint);
+    }
+
+    [Fact]
+    public void A_steady_loop_keeps_its_sprites_at_any_speed()
+    {
+        foreach (var (name, steady, count) in new[] { ("user:ring", true, 2f), ("user:motes", false, 1f) })
+        {
+            Assert.True(Fx.AddEffect(name, new() { Seconds = 0, Steady = steady }));
+            Game.Lines.Clear();
+            Fx.Play(name + " speed=0.5 count=2", Here);
+            Game.Tick();
+            Assert.Equal((0.5f, count), (Value(Drawn.Values, "speed"), Drawn.Values!.Has("count") ? Value(Drawn.Values, "count") : 1));
+        }
+    }
+
+    [Fact]
+    public void Following_a_motion_leaves_nothing_to_clean_up()
+    {
+        Own(seconds: 0);
+        var play = Fx.Play("user:slash motion=m", Here);
+        Assert.True(play.Move(new FxMotion
+        {
+            Loop = true, Curved = true, Place = [At(0), At(400, up: 2), At(900, side: 1)], Turn = [new(0, 0, 0), new(900, 90, 10)],
+            Size = [new(0, 1), new(500, 2)], Brightness = [new(0, 1), new(500, 2)], Count = [new(0, 1), new(500, 2)], Tint = [new(0, FxTint.Red), new(500, FxTint.Blue)],
+        }));
+        Said.Clear();
+        Game.Until(0.2);
+        var (show, sum) = (play.Show, 0f);
+        long Used(int ticks)
+        {
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < ticks; i++)
+            {
+                show.Advance(0.016, _ => null);
+                foreach (var part in show.Parts) sum += show.Place(part, carried: true).Scale + show.Shade(part).Size;
+            }
+            return GC.GetAllocatedBytesForCurrentThread() - before;
+        }
+        Used(100);
+        Assert.Equal(Used(10), Used(1000));         // what a call costs once, and nothing for a tick
+        Assert.True(sum > 0);
+    }
+
     private Motion Made(FxMotion motion)
     {
         var wrong = new List<string>();
@@ -176,6 +238,20 @@ public sealed class OwnTests : WithNotebook
         Near(Here with { Y = Here.Y + 1.05, Z = Here.Z + 7 }, Latest.At, 0.05);
     }
 
+    [Theory]
+    [InlineData("user:slash motion=out size=2 yaw=90 spin=360")]
+    [InlineData("user:slash motion=out size=2 yaw=90 spin=360; hit-star")]       // alone or beside others: the same way
+    public void The_words_of_an_effect_turn_it_and_not_its_way(string text)
+    {
+        Own(seconds: 1);
+        Assert.True(Fx.AddMotion("user:out", new() { Place = [At(0), At(400, ahead: 4)] }));
+        Fx.Play(text, Here, new() { Turn = Fx.Towards(Vector3.UnitX) });
+        Game.Until(0.5);
+        var last = Game.Lines.Last(l => l.What == "move" && l.Handle == Game.Lines.First(o => o.Vfx == Slash).Handle);
+        Near(Here with { X = Here.X + 4 }, last.At);
+        Assert.True(Math.Abs(last.Turn!.Value.W) > 0.999, $"{last.Turn}");      // all the way round: 90 of the play, 90 said, 180 spun
+    }
+
     [Fact]
     public void A_running_play_takes_a_motion_and_gives_it_up()
     {
@@ -205,6 +281,24 @@ public sealed class OwnTests : WithNotebook
         Assert.True(Fx.AddMotion("user:swoop", new()));
         Assert.Contains("there is no motion \"user:swop\"; close to it: user:swoop", Fx.Check("hit-star motion=swop"));
         Assert.Null(Fx.Check("hit-star motion=none; hit-star motion=swoop"));
+    }
+
+    [Fact]
+    public void A_sequence_does_not_take_the_place_of_the_effect_it_plays()
+    {
+        Own();
+        Assert.False(Fx.Add("user:slash", "user:slash", "hit-star at=100"));
+        Assert.Contains("your effect of that name is one of its steps", Assert.Single(Said));
+        Assert.Empty(Fx.Info("user:slash")!.Steps);
+        Assert.Contains("\"where\":\"hit\"", Catalog.Json("user:slash"));
+    }
+
+    [Fact]
+    public void What_the_log_repeats_of_a_name_is_one_line_and_no_page()
+    {
+        Assert.False(Fx.AddEffect("user:a\n\u001b[31mb" + new string('x', 5000), new() { Seconds = 1 }));
+        var line = Assert.Single(Said);
+        Assert.True(line.Length < 1100 && !line.Any(char.IsControl), line);
     }
 
     [Fact]
@@ -318,9 +412,62 @@ public sealed class OwnTests : WithNotebook
     }
 
     [Fact]
+    public void A_steady_effect_is_steady_for_the_players_too()
+    {
+        Assert.True(Fx.AddEffect("user:ring", new() { Seconds = 0, Steady = true }));
+        var notes = FromServer(() => Fx.Play("user:ring speed=0.5 count=2", Here));
+        Catalog.Forget(_ => false);
+        Fx.Local.Receive(Assert.Single(notes));
+        Fx.Tick(server: false);
+        Assert.Equal(2, Value(Drawn.Values, "count"));
+    }
+
+    [Fact]
+    public void A_damaged_note_costs_nothing_but_itself()
+    {
+        Own(seconds: 0);
+        Assert.True(Fx.AddMotion("user:m", new() { Loop = true, Place = [At(0), At(300, up: 1), At(600)], Tint = [new(0, FxTint.Red), new(600, FxTint.Blue)] }));
+        var notes = FromServer(() => Fx.Play("user:slash motion=m; hit-star at=200", Here), p => { p.Move(new FxMotion { Size = [new(0, 0), new(90, 2)] }); p.Then("user:slash motion=m for=300"); });
+        Assert.Equal(3, notes.Count);
+        Catalog.Forget(_ => false);
+        var random = new Random(5);
+        for (var round = 0; round < 3000; round++)
+        {
+            foreach (var note in notes)
+            {
+                var bad = (byte[])note.Clone();
+                if (random.Next(4) == 0) bad = bad[..random.Next(bad.Length)];
+                else for (var n = random.Next(1, 4); n > 0; n--) bad[random.Next(2, bad.Length)] = (byte)random.Next(256);
+                Fx.Local.Receive(bad);
+            }
+            for (var i = 0; i < 2; i++) { Fx.Tick(server: false); Game.Now += 0.05; }
+            if (round % 100 == 0) { Fx.Local.Clear(); Game.Lines.Clear(); }
+        }
+        Fx.Local.Clear();
+        Game.Lines.Clear();
+        foreach (var note in notes) Fx.Local.Receive(note);
+        Fx.Tick(server: false);
+        Assert.Equal(Slash, Drawn.Vfx);
+    }
+
+    [Theory]
+    [InlineData(0, 0, 1)]                   // two keys at one time
+    [InlineData(5, 1, 1)]
+    [InlineData(0, float.NaN, 1)]
+    [InlineData(0, 1, float.PositiveInfinity)]
+    [InlineData(0, 1, 1e30f)]
+    public void Keys_that_cannot_be_are_not_read(float first, float second, float to)
+    {
+        var w = new NetWriter();
+        new Motion([null, null, new Motion.Track([first, second], [1, to], [default, default]), null, null, null], false, false).Write(w);
+        var note = w.ToArray();
+        Assert.Throws<NetFormatException>(() => { var r = new NetReader(note); Motion.Read(ref r); });
+    }
+
+    [Fact]
     public void A_plain_play_is_sent_without_anything_at_its_end()
     {
-        // the last byte of a note of 0.1 says whether it pulses: a game that has 0.1 reads this one as it always did
+        // the last byte of a note of 0.1.0 says whether it pulses: a game that has 0.1.0 reads this one as it always did
         var note = FromServer(() => Fx.Play("hit-star", Here))[0];
         Assert.Equal(0, note[^1]);
         Assert.NotNull(Notes.Read(note).Show);
@@ -381,6 +528,22 @@ public sealed class OwnTests : WithNotebook
     {
         Assert.False(AddFile(text));
         Assert.Contains(Said, s => s.Contains("glimmer/my.json") && s.Contains(why));
+    }
+
+    [Fact]
+    public void A_file_that_is_no_text_is_said_so()
+    {
+        Game.Raw["user/glimmer/my.json"] = Encoding.Unicode.GetBytes("\ufeff{ \"glimmerfx\": 1 }");
+        Assert.False(Fx.AddFile("glimmer/my.json"));
+        Assert.Contains("save it as UTF-8", Assert.Single(Said));
+        Game.Raw["user/glimmer/my.json"] = [0xef, 0xbb, 0xbf, .. "{ \"glimmerfx\": 1, \"motions\": { \"m\": {} } }"u8];
+        Assert.True(Fx.AddFile("glimmer/my.json"));
+        Assert.Equal(["user:m"], Catalog.MotionNames);
+        Game.Raw.Clear();
+        Assert.False(AddFile("""{ "glimmerfx": 1, "effects": { "a": { "seconds": 1, "about": "\ud83d" } } }"""));
+        Assert.Contains("half a character", Said[^1]);
+        Assert.False(AddFile($$"""{ "glimmerfx": 1, "sequences": { "s": [{{string.Join(", ", Enumerable.Repeat("\"hit-star\"", 65))}}] } }"""));
+        Assert.Contains("sequences.s: 65 lines; 64 is the most", Said[^1]);
     }
 
     [Fact]

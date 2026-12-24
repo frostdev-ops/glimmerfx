@@ -290,7 +290,8 @@ internal sealed class Engine(bool server)
             else if (op is not null && _copies.TryGetValue(id, out var play)) play.Do(op);
             else if (id == 0) Fx.Say(["the server has a newer version of the library; some of its effects are not shown"]);
         }
-        catch (NetFormatException e) { Fx.Say([$"a message of the server could not be read: {e.Message}"]); }
+        // a broken note costs what it was about, not what came with it
+        catch (Exception e) { Fx.Say([$"a message of the server could not be read: {e.Message}"]); }
     }
 
     // ---- callbacks ----

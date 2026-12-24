@@ -2,6 +2,8 @@
 
 GlimmerFX plays effects that you make yourself, with your own pictures, and it moves any effect the way your keyframes say. A keyframe says: at this moment, be like this. The way from one keyframe to the next is worked out for you.
 
+All of this came with GlimmerFX 0.1.1. Ask for `"glimmerfx": "^0.1.1"` in your `kiln.mod.json`, or `<KilnDependency Include="glimmerfx" Version="^0.1.1" />` in your project file. With `^0.1` Kiln would load your mod beside 0.1.0 too, which cannot play it.
+
 - [With the Effect Builder](#with-the-effect-builder)
 - [A whole example](#a-whole-example)
 - [Your effect beside ours](#your-effect-beside-ours)
@@ -105,7 +107,7 @@ The block is a normal Kiln effect:
 }
 ```
 
-The crescent sweeps, turns, grows, fades and turns blue because of `crescent-keys.spv`. It is a copy of the library's keyframe module, `mod/shaders/motion-keys.hlsl`, with those keys written into it. The Effect Builder writes such a copy for every layer you give keyframes. The number under `constants` is the layer's `burst`.
+The crescent sweeps, turns, grows, fades and turns blue because of `crescent-keys.spv`. It is a copy of the library's keyframe module, `mod/shaders/motion-keys.hlsl`, with those keys written into it. The Effect Builder writes such a copy for every layer you give keyframes. The first number under `constants` is the layer's `burst`. A second number, `1`, makes the sprites of a layer with `"align": "velocity"` look along their keyframed way.
 
 ## Your effect beside ours
 
@@ -128,6 +130,7 @@ Fx.Play("my-mod:slash tint=frost size=1.5", player);
 | `pitch` | `Pitch` | degrees up, for a block that was made standing up |
 | `metres` | `Metres` | how wide it is at size 1 |
 | `fade` | `Fade` | how many seconds the last of it is still seen after a stop |
+| `steady` | `Steady` | for a loop without any shader in its layers: it keeps its number of sprites at any `speed`. Without it, a loop at half the speed sends out half as many, because the sprites of our shaders then live twice as long |
 | `about` | `About` | one line for `/fx` |
 
 ## Motions
@@ -165,12 +168,13 @@ In a file the same keys look like this:
 
 | track | `to` | what it does |
 | --- | --- | --- |
-| `place` | `[side, up, ahead]` in metres, up to 64 | added to where the effect stands, turned with where the play looks |
+| `place` | `[side, up, ahead]` in metres, up to 64 | added to where the effect stands, turned with where the play looks. The words `size`, `yaw`, `pitch` and `spin` of the effect leave it as it is |
 | `turn` | `[yaw, pitch]` in degrees | added to the effect's turn |
 | `size`, `brightness`, `count` | 0 to 16; 1 leaves it as it is | times the effect's own |
 | `tint` | a colour: `"#40a0ff"` or `"frost"` | instead of the effect's colour. A tint asked for the whole play still wins |
 
 - `at` is in milliseconds after the effect began. A track has up to 32 keys, in the order of their times. A track you leave out changes nothing.
+- At `size` 0 the effect is not seen. It comes back when its size grows again.
 - `ease` says how it goes from this key to the next: `line` evenly (when you say nothing), `soft` slowly at both ends, `in` slowly at first, `out` slowly at last, `hold` not at all until the next key is there. In C# they are `FxEase`.
 - `curved` leads the way through its keys in a curve. `loop` begins again after the last key.
 - `speed=2` runs the keys twice as fast. A motion does not make an effect last longer.
@@ -196,7 +200,7 @@ On a server, everybody near sees the same motion, and so does somebody who comes
 - `motions`: your motions.
 - `sequences`: names for [lists of lines](sequences.md), such as `"strike": ["cast-spark", "crescent at=150"]`.
 
-Write names without your mod's id: every name in the file gets it. A name of the file wins over one of ours inside the file. When something is wrong, the log says where, such as `motions.rise.place[1].ease`, and what would be right, and `AddFile` gives false. The rest of the file is read all the same. A file is at most 1 MB and has at most 256 names of each kind.
+Write names without your mod's id: every name in the file gets it. A name of the file wins over one of ours inside the file. When something is wrong, the log says where, such as `motions.rise.place[1].ease`, and what would be right, and `AddFile` gives false. The rest of the file is read all the same. A file is text in UTF-8, at most 1 MB, and has at most 256 names of each kind. A sequence has at most 64 lines.
 
 When your mod is loaded again, what it adds takes the place of what it added before. When it is unloaded, it is gone.
 

@@ -135,6 +135,7 @@ internal sealed class Show
     private const double Tiny = 1e-6;                       // what adding up ticks loses
     private const float Ahead = 10;                         // metres along a line at scale 1
     internal const float Slowest = 0.05f, Most = 16;        // our shaders and Kiln go no further
+    internal const float Smallest = 0.01f;                  // our shaders divide by the size
 
     internal uint Id;
     internal string Effect = "";
@@ -222,7 +223,7 @@ internal sealed class Show
     {
         if (Moves(part.Step) is not { } motion) return Motion.Held.Still;
         var since = Override is null ? part.Began : Math.Max(part.Began, OverrideAt);
-        return motion.At((float)(Math.Max(0, Clock - since) * Math.Max(part.Step.Look.Speed ?? 1, Slowest) * 1000));
+        return motion.At(Math.Max(0, Clock - since) * Math.Max(part.Step.Look.Speed ?? 1, Slowest) * 1000);
     }
 
     /// <summary>The dials a look names. A number that cannot be is brought into what Kiln and the shaders take: 0 to 16, and never quite 0 where it
@@ -232,7 +233,7 @@ internal sealed class Show
         var values = new float[Dials];
         var mask = 0;
         if (look.Tint is { } t) { Put(Dial.Red, t.R / 255f); Put(Dial.Green, t.G / 255f); Put(Dial.Blue, t.B / 255f); Put(Dial.Default, 0); }
-        Factor(Dial.Size, look.Size, 0.01f);
+        Factor(Dial.Size, look.Size, Smallest);
         Factor(Dial.Speed, look.Speed, Slowest);
         Factor(Dial.Brightness, look.Brightness, 0);
         Factor(Dial.Count, look.Count, 0);
@@ -534,21 +535,32 @@ internal sealed class Show
         var frame = Frame(line: Moves(part.Step) is { Moving: true });
         var (own, held) = (part.Step.Look, Held(part));
         var (yaw, pitch) = ((own.Yaw ?? 0) + held.Yaw + (float)((own.Spin ?? 0) * (Clock - part.Began)), (part.Info?.Pitch ?? 0) + (own.Pitch ?? 0) + held.Pitch);
-        var shift = Shift(part) + held.Place * (part.Step.Fixed ? 1 : Now[(int)Dial.Size]);
-        Quaternion? Turned(Quaternion? f) => yaw == 0 && pitch == 0 ? f : (f ?? Quaternion.Identity) * Degrees(yaw, pitch);
+        var (shift, way) = (Shift(part), held.Place * (part.Step.Fixed ? 1 : Now[(int)Dial.Size]));
+        Quaternion? Turned(Quaternion? f)
+        {
+            if (yaw == 0 && pitch == 0) return f;
+            if (!part.Step.Fixed || held.Yaw == 0) return (f ?? Quaternion.Identity) * Degrees(yaw, pitch);
+            // the words of the only effect are in the frame already; its keys add to them, as they do beside others
+            var (y, p) = (Now[(int)Dial.Yaw] + Angle, Now[(int)Dial.Pitch]);
+            return (f ?? Quaternion.Identity) * Quaternion.Conjugate(Degrees(y, p)) * Degrees(y + yaw, p + pitch);
+        }
 
         if (Flies(part) || part.Info is { Line: true })
         {
             var (a, b) = Ends();
             var toward = Towards(Way(a, b));
-            var aside = Vector3.Transform(shift, toward);
+            var aside = Vector3.Transform(shift + way, toward);
             var roll = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, -(Angle + (float)((own.Spin ?? 0) * (Clock - part.Began))) * MathF.PI / 180);
             if (!Flies(part)) return new(Plus(a, aside), toward * roll, (float)Math.Max(a.DistanceTo(b), 0.05) / Ahead, null, default, default);
             var t = Flown(part);
             var at = Path(part, b, t);
-            var way = t < 0.995 ? Way(at, Path(part, b, t + 0.005)) : Way(Path(part, b, t - 0.005), at);
-            return new(Plus(at, aside), Towards(way) * roll, 1, null, default, default);
+            var on = t < 0.995 ? Way(at, Path(part, b, t + 0.005)) : Way(Path(part, b, t - 0.005), at);
+            return new(Plus(at, aside), Towards(on) * roll, 1, null, default, default);
         }
+        // The words of the only effect are the play's and turn all of it. Its keyframed way they leave alone, as the words of one of several do.
+        if (!part.Step.Fixed) shift += way;
+        Vector3 Apart(Quaternion? look) => part.Step.Fixed ? Vector3.Transform(way, look ?? Quaternion.Identity) : default;
+        var looks = TurnNow() ?? Facing;
 
         var spot = Stands(part);
         if (spot is { Who.IsNone: false })
@@ -559,13 +571,14 @@ internal sealed class Show
             var offset = shift + spot.Offset + new Vector3(0, up, 0);
             if (!carried) return new(spot.At, Turned(frame), 1, spot, slot ?? Slot.Root, offset);
             var body = Body(slot ?? Slot.Root);
-            return new(Plus(spot.Now(Age), Vector3.Transform((body + offset) with { Y = 0 }, frame ?? Quaternion.Identity) + new Vector3(0, body.Y + offset.Y, 0)), Turned(frame), 1, null, default, default);
+            return new(Plus(spot.Now(Age), Vector3.Transform((body + offset) with { Y = 0 }, frame ?? Quaternion.Identity) + new Vector3(0, body.Y + offset.Y, 0) + Apart(looks)), Turned(frame), 1, null, default, default);
         }
-        if (To is null && spot is not null) return new(Plus(spot.Now(Age), Vector3.Transform(shift, frame ?? Quaternion.Identity)), Turned(frame), 1, null, default, default);
+        if (To is null && spot is not null) return new(Plus(spot.Now(Age), Vector3.Transform(shift, frame ?? Quaternion.Identity) + Apart(looks)), Turned(frame), 1, null, default, default);
         // on the way between the ends; without a second one it looks where the play looks, as its line does
         var (from, to) = Ends();
         var faces = To is null ? Frame(line: true) : Turn is not null ? frame : Towards(Way(from, to)) * (frame ?? Quaternion.Identity);
-        return new(Plus(Between(from, to, Along(part)), Vector3.Transform(shift, faces ?? Quaternion.Identity)), Turned(faces), 1, null, default, default);
+        var apart = Apart(To is null || Turn is not null ? looks : Towards(Way(from, to)));
+        return new(Plus(Between(from, to, Along(part)), Vector3.Transform(shift, faces ?? Quaternion.Identity) + apart), Turned(faces), 1, null, default, default);
     }
 
     private float Along(Part part) => part.Step.Along ?? (Arrived ? 1 : 0);
@@ -681,7 +694,7 @@ internal sealed class Show
 
     /// <summary>How many sprites a play asks Kiln for. Slower sprites live longer: a loop that kept its birth rate would pile up, and a faster one
     /// would thin out.</summary>
-    internal static float Crowd(FxInfo? info, float count, float speed) => info is { Loops: true } && !Steady.Contains(info.Name) ? count * speed : count;
+    internal static float Crowd(FxInfo? info, float count, float speed) => info is { Loops: true, Steady: false } && !Steady.Contains(info.Name) ? count * speed : count;
 
     private static byte Byte(float v) => (byte)Math.Clamp(MathF.Round(v * 255), 0, 255);
 
@@ -691,7 +704,7 @@ internal sealed class Show
         var (own, held) = (part.Step.Look, Held(part));
         float Dialled(Dial d) => Now[(int)d];
         var speed = (own.Speed ?? 1) * Dialled(Dial.Speed);
-        var count = Crowd(part.Info, (own.Count ?? 1) * Dialled(Dial.Count) * held.Count, speed);
+        var count = Crowd(part.Info, Limit((own.Count ?? 1) * Dialled(Dial.Count) * held.Count), speed);
         // The play's tint, and of the step's default colour as much as is left: straight from the one to the other. A motion's colour takes the
         // place of the step's.
         var (made, left) = (held.Tint ?? part.Default ?? FxTint.White, Dialled(Dial.Default));
@@ -700,8 +713,10 @@ internal sealed class Show
         // The tint's alpha fades sprites and not the light, the brightness fades both. Half of the way each, so sprites fade evenly and dark
         // ones do not turn black, and the light goes with them.
         var half = MathF.Sqrt(Seen(part));
-        return new(tint with { A = Byte(half) }, Limit((own.Size ?? 1) * Dialled(Dial.Size) * held.Size), Limit(speed),
-            Limit((own.Brightness ?? 1) * Dialled(Dial.Brightness) * held.Brightness * half), Limit(count));
+        // A sprite of size 0 is nowhere, and what is nowhere dies for good. So what a motion makes that small keeps a little size and fades instead.
+        var size = (own.Size ?? 1) * Dialled(Dial.Size) * held.Size;
+        return new(tint with { A = Byte(half * Math.Clamp(size / Smallest, 0, 1)) }, Math.Clamp(size, Smallest, Most), Limit(speed),
+            Limit((own.Brightness ?? 1) * Dialled(Dial.Brightness) * held.Brightness) * half, Limit(count));
 
         static float Limit(float v) => Math.Clamp(v, 0, Most);
     }

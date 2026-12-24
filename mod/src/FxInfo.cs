@@ -47,6 +47,8 @@ public sealed record FxInfo
     /// <summary>For a sequence: its effects, one line each. Empty for a single effect.</summary>
     public IReadOnlyList<string> Steps { get; internal init; } = [];
 
+    /// <summary>A loop that keeps as many sprites as it has, however fast it plays.</summary>
+    internal bool Steady { get; init; }
     // Some effects are made standing up and have to be laid flat: degrees.
     internal float Pitch { get; init; }
     /// <summary>How high over the feet it belongs when it plays on somebody; null: what its <see cref="Where"/> says.</summary>

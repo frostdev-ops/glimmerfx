@@ -31,8 +31,11 @@ internal sealed class Notebook : IStage, IWire
     public object? Load(string mod) => Loading;
     public uint World(bool server) => Session;
     internal readonly Dictionary<string, string> Files = [];       // "mod/glimmer/x.json"
+    internal readonly Dictionary<string, byte[]> Raw = [];         // the same, for what is no text
     public byte[]? Read(string mod, string path, out string? why)
     {
+        why = null;
+        if (Raw.TryGetValue($"{mod}/{path}", out var bytes)) return bytes;
         why = Files.TryGetValue($"{mod}/{path}", out var text) ? null : "there is no such file in your mod";
         return why is null ? System.Text.Encoding.UTF8.GetBytes(text!) : null;
     }

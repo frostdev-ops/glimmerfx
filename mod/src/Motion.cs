@@ -40,9 +40,9 @@ internal sealed class Motion
         internal static readonly Held Still = new(default, 0, 0, 1, 1, 1, null);
     }
 
-    internal Held At(float ms)
+    internal Held At(double time)
     {
-        if (Loop && _long > 0) ms %= _long;
+        var ms = Loop && _long > 0 ? time % _long : time;
         var now = Held.Still;
         Span<float> v = stackalloc float[3];
         if (Value(Place, ms, v)) now = now with { Place = new(v[0], v[1], v[2]) };
@@ -54,13 +54,14 @@ internal sealed class Motion
         return now;
     }
 
-    private bool Value(int which, float ms, Span<float> into)
+    // the time in float64: a loop that has run for hours would go in jerks
+    private bool Value(int which, double ms, Span<float> into)
     {
         if (Tracks[which] is not { } t) return false;
         var (wide, last) = (Wide[which], t.At.Length - 1);
         var i = 0;
         while (i < last && ms >= t.At[i + 1]) i++;
-        var e = i == last ? 0 : Eased(t.Ease[i], Math.Clamp((ms - t.At[i]) / (t.At[i + 1] - t.At[i]), 0, 1));
+        var e = i == last ? 0 : Eased(t.Ease[i], (float)Math.Clamp((ms - t.At[i]) / (t.At[i + 1] - t.At[i]), 0, 1));
         for (var c = 0; c < wide; c++)
         {
             float Key(int k) => which == Tint ? Linear(t.To[k * wide + c]) : t.To[k * wide + c];
@@ -161,16 +162,20 @@ internal sealed class Motion
         {
             if ((flags >> i & 1) == 0) continue;
             int n = r.Byte();
-            if (n is 0 or > MostKeys) throw new NetFormatException("a motion has too many keys");
+            if (n is 0 or > MostKeys) throw new NetFormatException($"a motion has {n} keys in a track");
             var (at, to, ease) = (new float[n], new float[n * Wide[i]], new FxEase[n]);
             for (var k = 0; k < n; k++)
             {
-                at[k] = r.Single();
-                for (var c = 0; c < Wide[i]; c++) to[k * Wide[i] + c] = i == Tint ? r.Byte() / 255f : r.Single();
+                at[k] = Sound(r.Single());
+                if (k > 0 && at[k] <= at[k - 1]) throw new NetFormatException("the keys of a motion are out of order");
+                for (var c = 0; c < Wide[i]; c++) to[k * Wide[i] + c] = i == Tint ? r.Byte() / 255f : Sound(r.Single());
                 ease[k] = (FxEase)r.Byte();
             }
             tracks[i] = new(at, to, ease);
         }
         return new(tracks, (flags & 64) != 0, (flags & 128) != 0);
     }
+
+    /// <summary>A number of a note that something is worked out with. A later version may go further than this one, but not without end.</summary>
+    internal static float Sound(float v) => MathF.Abs(v) <= 1e6f ? v : throw new NetFormatException("a number is out of range");
 }

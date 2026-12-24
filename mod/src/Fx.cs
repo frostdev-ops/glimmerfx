@@ -213,12 +213,19 @@ public static class Fx
         owner ??= Caller;
         foreach (var what in wrong)
         {
-            var line = owner is null or ModId ? what : $"\"{owner}\": {what}";
+            var line = Readable(owner is null or ModId ? what : $"\"{owner}\": {what}");
             lock (Said)
             {
                 if (Said.Count >= 500 || !Said.Add(line)) continue;
             }
             Warn(line);
+        }
+
+        // it repeats what somebody wrote, or what stood in a file: one line of the log, and no page of it
+        static string Readable(string line)
+        {
+            if (line.Length > 1000) line = line[..1000] + "...";
+            return line.Any(char.IsControl) ? string.Concat(line.Select(c => char.IsControl(c) ? ' ' : c)) : line;
         }
     }
 

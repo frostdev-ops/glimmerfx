@@ -47,8 +47,8 @@ internal sealed class GameWire(NetChannel? channel) : IWire
 }
 
 /// <summary>What the server tells a player's game. Later versions add fields at the end of a note, dials and step fields with a higher number; a reader
-/// leaves alone what it does not know. Since 0.2 a note can end with the motions and the mods' own effects it speaks of, each once, so a game
-/// needs none of the server's files; a note without them is as 0.1 wrote it.</summary>
+/// leaves alone what it does not know. Since 0.1.1 a note can end with the motions and the mods' own effects it speaks of, each once, so a game
+/// needs none of the server's files; a note without them is as 0.1.0 wrote it.</summary>
 internal static class Notes
 {
     private const byte Version = 1, Start = 1, Change = 2, Pulse = 3, Move = 4, Then = 5, Stop = 6, Motioned = 7;
@@ -187,7 +187,7 @@ internal static class Notes
             foreach (var v in new[] { e.Seconds, e.Metres, e.Fade, e.Pitch }) w.Single(v);
             Maybe(w, e.Up);
             w.String(e.Where);
-            w.Byte((byte)((e.Line ? 1 : 0) | (e.Fire ? 2 : 0)));
+            w.Byte((byte)((e.Line ? 1 : 0) | (e.Fire ? 2 : 0) | (e.Steady ? 4 : 0)));
         }
     }
 
@@ -201,12 +201,12 @@ internal static class Notes
         for (var n = Listed(ref r); n > 0; n--)
         {
             var name = r.String();
-            var (seconds, metres, fade, pitch) = (r.Single(), r.Single(), r.Single(), r.Single());
+            var (seconds, metres, fade, pitch) = (Motion.Sound(r.Single()), Motion.Sound(r.Single()), Motion.Sound(r.Single()), Motion.Sound(r.Single()));
             var (up, where, flags) = (Maybe(ref r), r.String(), r.Byte());
             (effects ??= new(StringComparer.Ordinal))[name] = new(name)
             {
                 Owner = name.Split(':')[0], Seconds = seconds, Metres = metres, Fade = fade, Pitch = pitch, Up = up, Where = where,
-                Line = (flags & 1) != 0, Fire = (flags & 2) != 0,
+                Line = (flags & 1) != 0, Fire = (flags & 2) != 0, Steady = (flags & 4) != 0,
             };
         }
         foreach (var group in groups)

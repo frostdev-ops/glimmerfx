@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Kiln;
 
 namespace GlimmerFX;
@@ -171,6 +172,12 @@ internal static class Catalog
         var info = Sequence(name, lines, problems, owner);
         wrong.AddRange(problems.Select(p => $"\"{name}\" is not added: {p}"));
         if (info is null || !Free(owner, name, Info(name)?.Owner, wrong)) return false;
+        // it would take the place of the very effect it plays
+        if (info.Groups!.Any(g => g.Any(s => s.Name == name)))
+        {
+            wrong.Add($"\"{name}\" is not added: your effect of that name is one of its steps; give the sequence another name");
+            return false;
+        }
         Put(name, info with { Owner = owner });
         return true;
     }
@@ -193,7 +200,7 @@ internal static class Catalog
         Put(name, new FxInfo(name)
         {
             Owner = owner, About = about.Length > 200 ? about[..200] : about, Where = where, Seconds = (float)effect.Seconds, Metres = (float)effect.Metres,
-            Up = (float?)effect.Up, Line = effect.Line ?? where == "beam", Fire = effect.Fire, Pitch = (float)effect.Pitch, Fade = (float)effect.Fade,
+            Up = (float?)effect.Up, Line = effect.Line ?? where == "beam", Fire = effect.Fire, Steady = effect.Steady, Pitch = (float)effect.Pitch, Fade = (float)effect.Fade,
         });
         return true;
 
@@ -335,16 +342,23 @@ internal static class Catalog
         return string.IsNullOrEmpty(tag) || own || !FxTint.All.ContainsKey(tag) ? best.Name : $"{best.Name} tint={tag.ToLowerInvariant()}";
     }
 
-    /// <summary>What fx.json says about it, or the same for a sequence that was added; empty for a name that is not there.</summary>
+    /// <summary>What fx.json says about it, or the same for what a mod has added; empty for a name that is not there.</summary>
     internal static string Json(string name)
     {
         if (Info(name) is not { } info) return "";
         lock (Gate) if (Raw.TryGetValue(info.Name, out var raw)) return raw;
-        return new System.Text.Json.Nodes.JsonObject
+        var json = new JsonObject
         {
             ["about"] = info.About, ["class"] = info.Class, ["metres"] = info.Metres, ["seconds"] = info.Seconds,
-            ["tags"] = new System.Text.Json.Nodes.JsonArray([.. info.Tags.Select(t => (System.Text.Json.Nodes.JsonNode)t)]),
-            ["steps"] = new System.Text.Json.Nodes.JsonArray([.. info.Steps.Select(t => (System.Text.Json.Nodes.JsonNode)t)]),
-        }.ToJsonString();
+            ["tags"] = new JsonArray([.. info.Tags.Select(t => (JsonNode)t)]),
+            ["steps"] = new JsonArray([.. info.Steps.Select(t => (JsonNode)t)]),
+        };
+        if (info.Where.Length > 0) json["where"] = info.Where;
+        if (info.Up is { } up) json["up"] = up;
+        if (info.Fade > 0) json["fade"] = info.Fade;
+        if (info.Line) json["line"] = true;
+        if (info.Fire) json["fire"] = true;
+        if (info.Pitch != 0) json["pitch"] = info.Pitch;
+        return json.ToJsonString();
     }
 }

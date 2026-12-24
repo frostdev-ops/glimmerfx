@@ -31,6 +31,10 @@ public sealed record FxEffect
     /// <summary>How many seconds the last of it is still seen after <see cref="FxPlay.Stop"/>.</summary>
     public double Fade { get; init; }
 
+    /// <summary>For a loop: a play at another speed asks for no more and no fewer sprites. Say it when no layer has a shader, for then speed does not
+    /// change how long a sprite lives. False: a loop at half the speed asks for half as many, because each of them stays twice as long.</summary>
+    public bool Steady { get; init; }
+
     /// <summary>What it looks like, in one line, for <c>/fx</c>.</summary>
     public string About { get; init; } = "";
 }
