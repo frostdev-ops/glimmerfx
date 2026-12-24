@@ -1,7 +1,7 @@
 {
   "id": "glimmerfx",
   "name": "GlimmerFX",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Visual effects for other mods: play them, tint them, change their size and speed.",
   "authors": ["Frostdev"],
   "url": "https://www.nexusmods.com/enshrouded/mods/559",
@@ -16,6 +16,18 @@
     "format": 1,
     "binding": 1,
     "provides": [
+      {
+        "name": "client.addFile",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "client",
+        "thread": "clientTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"type": "text", "maxBytes": 256},
+        "output": "bool",
+        "units": "allAdded"
+      },
       {
         "name": "client.between",
         "version": "1.0.0",
@@ -264,6 +276,18 @@
         "input": "i32",
         "output": "i32",
         "units": "milliseconds"
+      },
+      {
+        "name": "server.addFile",
+        "version": "1.0.0",
+        "kind": "call",
+        "role": "authority",
+        "thread": "serverTick",
+        "scope": "world",
+        "effect": "query",
+        "input": {"type": "text", "maxBytes": 256},
+        "output": "bool",
+        "units": "allAdded"
       },
       {
         "name": "server.between",

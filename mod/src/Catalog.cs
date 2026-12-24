@@ -17,6 +17,8 @@ internal static class Catalog
     private static readonly Lock Gate = new();
     private static readonly Dictionary<string, FxInfo> Known = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, string> Raw = new(StringComparer.Ordinal);      // what fx.json says, for the contract
+    private static readonly Dictionary<string, (Motion Data, string? Owner, object? Load)> Motions = new(StringComparer.Ordinal);
+    private static volatile bool _unstamped;
 
     static Catalog()
     {
@@ -82,7 +84,8 @@ internal static class Catalog
 
     // ---- what a text means ----
 
-    internal static FxPlan Plan(string text, List<string> wrong)
+    /// <param name="owner">The mod that asks: <c>motion=swoop</c> without an id is one of its own.</param>
+    internal static FxPlan Plan(string text, List<string> wrong, string? owner = null)
     {
         var groups = Words.Text(text, wrong);
         if (groups.Length == 0) return new(new(), []);
@@ -93,7 +96,11 @@ internal static class Catalog
         {
             var times = groups.Length > 1 ? new FxLook { Delay = only.Look.Delay, Lifetime = only.Look.Lifetime, FadeIn = only.Look.FadeIn, FadeOut = only.Look.FadeOut } : new();
             own = groups.Length > 1 ? only.Look with { Delay = null, Lifetime = null, FadeIn = null, FadeOut = null } : only.Look;
-            groups[0] = [only with { Look = times }];
+            // A motion with colours of its own takes the place of the effect's tint, so that one stays with the effect. A tint asked for
+            // later is for the whole play and wins.
+            if (own.Tint is { } tint && FindMotion(only.MotionName, owner).Data is { Tinted: true })
+                (own, times) = (own with { Tint = null }, times with { Tint = tint });
+            groups[0] = [only with { Look = times, Fixed = true }];
         }
         FxStep[][] flat = [.. groups.SelectMany(g => Expand(g, wrong))];
         if (flat.Sum(g => g.Length) > MostSteps)
@@ -101,6 +108,8 @@ internal static class Catalog
             wrong.Add($"{flat.Sum(g => g.Length)} effects in one play; {MostSteps} is the most");
             return new(own, []);
         }
+        foreach (var group in flat)
+            for (var i = 0; i < group.Length; i++) group[i] = Moved(group[i], owner, wrong);
         for (var i = 0; i + 1 < flat.Length; i++)
             if (own.Lifetime is null && flat[i].FirstOrDefault(s => Endless(s)) is { } endless)
                 wrong.Add($"\"{endless.Name}\" runs until it is stopped, so nothing can come after it; say how long: for=2000");
@@ -129,9 +138,9 @@ internal static class Catalog
 
     // ---- sequences ----
 
-    private static FxInfo? Sequence(string name, IReadOnlyList<string> lines, List<string> wrong)
+    private static FxInfo? Sequence(string name, IReadOnlyList<string> lines, List<string> wrong, string? owner = null)
     {
-        var plan = Plan(string.Join(';', lines), wrong);
+        var plan = Plan(string.Join(';', lines), wrong, owner);
         if (wrong.Count > 0 || plan.Groups.Length == 0) return null;
         var all = new FxStep("") { Look = plan.Own };
         FxStep[][] groups = [.. plan.Groups.Select(g => g.Select(s => s.In(all).Named()).ToArray())];
@@ -157,33 +166,143 @@ internal static class Catalog
 
     internal static bool Add(string? owner, string name, IReadOnlyList<string> lines, List<string> wrong)
     {
-        if (name.IndexOf(':') < 1 || name.StartsWith(Fx.ModId + ":", StringComparison.Ordinal) || name.Any(c => char.IsWhiteSpace(c) || c is ';' or '>' or '='))
-        {
-            wrong.Add($"\"{name}\" cannot be the name of a sequence: write your mod's id, a colon and a word: \"{owner ?? "my-mod"}:{name.Split(':')[^1].Split(' ')[0]}\"");
-            return false;
-        }
+        if (!Ours(owner, name, "sequence", wrong)) return false;
         var problems = new List<string>();
-        var info = Sequence(name, lines, problems);
+        var info = Sequence(name, lines, problems, owner);
         wrong.AddRange(problems.Select(p => $"\"{name}\" is not added: {p}"));
-        if (info is null) return false;
-        if (Info(name)?.Owner is { } other && other != owner && Fx.Stage.Loaded(other))
+        if (info is null || !Free(owner, name, Info(name)?.Owner, wrong)) return false;
+        Put(name, info with { Owner = owner });
+        return true;
+    }
+
+    // ---- a mod's own effects and motions ----
+
+    internal static bool AddEffect(string? owner, string name, FxEffect effect, List<string> wrong)
+    {
+        if (!Ours(owner, name, "effect", wrong)) return false;
+        var before = wrong.Count;
+        var where = (effect.Where ?? "").ToLowerInvariant();
+        if (where.Length > 0 && !Wheres.Contains(where)) Wrong($"there is no \"where\" of \"{effect.Where}\"; there are {string.Join(", ", Words.Close(where, Wheres, Wheres.Length))}");
+        Range("seconds", effect.Seconds, 0, 3600);
+        Range("up", effect.Up ?? 0, -64, 64);
+        Range("pitch", effect.Pitch, -360, 360);
+        Range("metres", effect.Metres, 0.01, 1000);
+        Range("fade", effect.Fade, 0, 60);
+        if (wrong.Count > before || !Free(owner, name, Info(name)?.Owner, wrong)) return false;
+        var about = string.IsNullOrWhiteSpace(effect.About) ? $"an effect of {owner ?? name[..name.IndexOf(':')]}" : effect.About.ReplaceLineEndings(" ");
+        Put(name, new FxInfo(name)
         {
-            wrong.Add($"\"{name}\" is not added: \"{other}\" has one of that name");
-            return false;
+            Owner = owner, About = about.Length > 200 ? about[..200] : about, Where = where, Seconds = (float)effect.Seconds, Metres = (float)effect.Metres,
+            Up = (float?)effect.Up, Line = effect.Line ?? where == "beam", Fire = effect.Fire, Pitch = (float)effect.Pitch, Fade = (float)effect.Fade,
+        });
+        return true;
+
+        void Wrong(string why) => wrong.Add($"\"{name}\" is not added: {why}");
+        void Range(string what, double value, double least, double most)
+        {
+            if (!(value >= least && value <= most)) Wrong(FormattableString.Invariant($"{what} is from {least} to {most}, not {value}"));
         }
+    }
+
+    internal static bool AddMotion(string? owner, string name, FxMotion motion, List<string> wrong)
+    {
+        if (!Ours(owner, name, "motion", wrong)) return false;
+        var problems = new List<string>();
+        var made = Motion.Of(motion, problems);
+        wrong.AddRange(problems.Select(p => $"\"{name}\" is not added: {p}"));
+        if (made is null) return false;
+        string? other;
+        lock (Gate) other = Motions.GetValueOrDefault(name).Owner;
+        if (!Free(owner, name, other, wrong)) return false;
         lock (Gate)
         {
-            Known[name] = info with { Owner = owner };
-            Raw.Remove(name);
+            Motions[name] = (made, owner, null);
+            _unstamped |= owner is not null;
         }
         return true;
     }
 
-    /// <summary>The sequences of a mod that is gone.</summary>
-    internal static void Forget(Func<string, bool> loaded)
+    /// <summary>The names a mod may give: its id, a colon and a word that reads as one in a text.</summary>
+    private static bool Ours(string? owner, string name, string what, List<string> wrong)
+    {
+        var cut = name.IndexOf(':');
+        if (cut >= 1 && cut < name.Length - 1 && !name.StartsWith(Fx.ModId + ":", StringComparison.Ordinal) && !name.Any(c => char.IsWhiteSpace(c) || c is ';' or '>' or '=')) return true;
+        wrong.Add($"\"{name}\" cannot be the name of {(what == "effect" ? "an" : "a")} {what}: write your mod's id, a colon and a word: \"{owner ?? "my-mod"}:{name.Split(':')[^1].Split(' ')[0]}\"");
+        return false;
+    }
+
+    private static bool Free(string? owner, string name, string? other, List<string> wrong)
+    {
+        if (other is null || other == owner || !Fx.Stage.Loaded(other)) return true;
+        wrong.Add($"\"{name}\" is not added: \"{other}\" has one of that name");
+        return false;
+    }
+
+    private static void Put(string name, FxInfo info)
     {
         lock (Gate)
-            foreach (var gone in Known.Values.Where(i => i.Owner is { } owner && !loaded(owner)).ToArray()) Known.Remove(gone.Name);
+        {
+            Known[name] = info;
+            Raw.Remove(name);
+            _unstamped |= info.Owner is not null;
+        }
+    }
+
+    /// <summary>Something was added since <see cref="Forget"/> last looked, so it does not know yet by which load of its mod.</summary>
+    internal static bool Unstamped => _unstamped;
+
+    /// <summary>What mods added that are gone, or were loaded again and did not add it again. In a tick only: while a mod loads, Kiln does not
+    /// have it in its list yet. So what is new is stamped with its mod's load here, not when it is added.</summary>
+    internal static void Forget(Func<string, bool> loaded)
+    {
+        var stage = Fx.Stage;
+        lock (Gate)
+        {
+            _unstamped = false;
+            foreach (var old in Known.Values.Where(i => i.Owner is not null).ToArray())
+                if (!Kept(old.Owner!, old.Load, out var load)) Known.Remove(old.Name);
+                else if (!ReferenceEquals(load, old.Load)) Known[old.Name] = old with { Load = load };
+            foreach (var (name, old) in Motions.Where(m => m.Value.Owner is not null).ToArray())
+                if (!Kept(old.Owner!, old.Load, out var load)) Motions.Remove(name);
+                else Motions[name] = old with { Load = load };
+        }
+
+        bool Kept(string owner, object? was, out object? load)
+        {
+            load = was;
+            if (!loaded(owner)) return false;
+            var now = stage.Load(owner);
+            load ??= now;
+            return now is null || ReferenceEquals(load, now);
+        }
+    }
+
+    // ---- motions by name ----
+
+    internal static IReadOnlyList<string> MotionNames { get { lock (Gate) return [.. Motions.Keys.Order(StringComparer.Ordinal)]; } }
+
+    /// <summary>What a name behind <c>motion=</c> means to a mod; the name in full, and null when there is none. <c>none</c> is no motion.</summary>
+    internal static (string? Name, Motion? Data) FindMotion(string? name, string? owner)
+    {
+        if (name is null) return default;
+        if (name.Equals("none", StringComparison.OrdinalIgnoreCase)) return (name, Motion.None);
+        var full = name.Contains(':') || owner is null or Fx.ModId ? name : owner + ":" + name;
+        lock (Gate) return (full, Motions.TryGetValue(full, out var found) ? found.Data : null);
+    }
+
+    internal static string NoSuchMotion(string name)
+    {
+        var all = MotionNames;
+        return all.Count == 0 ? $"there is no motion \"{name}\": no motion is added yet (Fx.AddMotion, Fx.AddFile)" : $"there is no motion \"{name}\"; close to it: {string.Join(", ", Words.Close(name, all, 5))}";
+    }
+
+    private static FxStep Moved(FxStep step, string? owner, List<string> wrong)
+    {
+        var (name, data) = FindMotion(step.MotionName, owner);
+        if (name is null) return step;
+        if (data is not null) return step with { MotionName = name, Moves = data };
+        if (step.Moves is null) wrong.Add(NoSuchMotion(name));      // one of a sequence keeps what it had
+        return step;
     }
 
     // ---- by meaning ----

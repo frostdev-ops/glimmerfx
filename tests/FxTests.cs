@@ -30,6 +30,12 @@ internal sealed class Notebook : IStage, IWire
     internal object Loading = new();
     public object? Load(string mod) => Loading;
     public uint World(bool server) => Session;
+    internal readonly Dictionary<string, string> Files = [];       // "mod/glimmer/x.json"
+    public byte[]? Read(string mod, string path, out string? why)
+    {
+        why = Files.TryGetValue($"{mod}/{path}", out var text) ? null : "there is no such file in your mod";
+        return why is null ? System.Text.Encoding.UTF8.GetBytes(text!) : null;
+    }
     public WorldPosition? Where(bool server, EntityId who) => (server || !OutOfSight.Contains(who)) && People.TryGetValue(who, out var at) ? at : null;
     public float? Facing(EntityId who) => Faces.TryGetValue(who, out var yaw) ? yaw : null;
     public IReadOnlyList<FxPeer> Peers() => [.. Players.Select(p => p with { At = Where(true, p.Player) })];

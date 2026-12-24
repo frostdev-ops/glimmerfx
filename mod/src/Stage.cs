@@ -20,6 +20,9 @@ internal interface IStage
     /// <summary>Another number for each world of that side.</summary>
     uint World(bool server);
 
+    /// <summary>A file of a mod; null with the reason.</summary>
+    byte[]? Read(string mod, string path, out string? why);
+
     /// <summary>Where somebody stands, in the server's world or in this player's. Only in that side's tick.</summary>
     WorldPosition? Where(bool server, EntityId who);
     /// <summary>Where somebody of the server's world looks: degrees from +Z to the right. Null when it cannot be told; a player's game never can yet.</summary>
@@ -49,6 +52,14 @@ internal sealed class GameStage : IStage
     public bool Loaded(string mod) => Mods.IsLoaded(mod) || Mods.Current?.Id == mod;       // a mod that is still in its OnLoad counts
     public object? Load(string mod) => Mods.Get(mod)?.Info;
     public uint World(bool server) => server ? Client.ServerWorldSession : Client.ClientWorldSession;
+
+    public byte[]? Read(string mod, string path, out string? why)
+    {
+        // a mod that is in its OnLoad is in the list already, with its folder or package
+        if (Mods.Get(mod)?.Directory is { Length: > 0 } at) return FxFile.Bytes(at, path, out why);
+        why = "Kiln does not say where the mod is";
+        return null;
+    }
 
     public WorldPosition? Where(bool server, EntityId who)
     {

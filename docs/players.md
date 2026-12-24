@@ -4,7 +4,7 @@ GlimmerFX is a library of visual effects. Other mods use it to show things: a sh
 
 ## Do I need it?
 
-Only when a mod asks for it. That mod then says so: without the library it does not load, and Kiln's log says `missing dependency glimmerfx ^0.1`.
+Only when a mod asks for it. That mod then says so: without the library it does not load, and Kiln's log says `missing dependency glimmerfx ^0.2`.
 
 ## Install
 

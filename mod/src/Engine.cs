@@ -282,7 +282,7 @@ internal sealed class Engine(bool server)
             if (show is not null)
             {
                 var play = new FxPlay(this, show, new(), world) { Effect = show.Groups.FirstOrDefault()?.FirstOrDefault()?.Name ?? "" };
-                foreach (var name in show.Groups.SelectMany(g => g).Select(s => s.Name).Where(n => Catalog.Info(n) is null)) Fx.Say([$"the server plays \"{name}\", which this version of the library does not have"]);
+                foreach (var name in show.Groups.SelectMany(g => g).Select(s => s.Name).Where(n => show.Info(n) is null)) Fx.Say([$"the server plays \"{name}\", which this version of the library does not have"]);
                 if (_copies.Remove(id, out var old)) old.Show.Over = true;
                 _copies[id] = play;
                 lock (_gate) _plays.Add(play);

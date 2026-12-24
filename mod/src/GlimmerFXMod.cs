@@ -52,6 +52,7 @@ public sealed class GlimmerFXMod : Mod
         l.Provide(Offers.Server.Find, a => Yes(c.Find(a)));
         l.Provide(Offers.Server.Pick, a => Yes(c.Pick(a)));
         l.Provide(Offers.Server.Info, a => Yes(c.Info(a)));
+        l.Provide(Offers.Server.AddFile, a => Yes(c.AddFile(a)));
 
         l.Provide(Offers.Client.Play, a => Yes(c.Play(a)));
         l.Provide(Offers.Client.PlayOn, a => Yes(c.PlayOn(a)));
@@ -70,6 +71,7 @@ public sealed class GlimmerFXMod : Mod
         l.Provide(Offers.Client.Find, a => Yes(c.Find(a)));
         l.Provide(Offers.Client.Pick, a => Yes(c.Pick(a)));
         l.Provide(Offers.Client.Info, a => Yes(c.Info(a)));
+        l.Provide(Offers.Client.AddFile, a => Yes(c.AddFile(a)));
 
         static LibraryAnswer<T> Yes<T>(T value) => LibraryAnswer<T>.Accept(value);
     }
@@ -82,12 +84,22 @@ public sealed class GlimmerFXMod : Mod
         var now = Fx.Stage.Now;
         _panel?.Tick();
         foreach (var one in _tries.Values) one.Tick(now);
-        if (now < _forget) return;
+        Forget(now);
+    }
+
+    private void OnClientTick(in TickInfo tick)
+    {
+        Fx.Tick(server: false);
+        // a player who has joined a game has no server tick
+        if (!Client.IsHosting) Forget(Fx.Stage.Now);
+    }
+
+    private void Forget(double now)
+    {
+        if (now < _forget && !Catalog.Unstamped) return;
         _forget = now + 5;
         Catalog.Forget(Fx.Stage.Loaded);
     }
-
-    private static void OnClientTick(in TickInfo tick) => Fx.Tick(server: false);
 
     private void Try(CommandContext ctx)
     {

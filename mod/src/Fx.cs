@@ -111,7 +111,7 @@ public static class Fx
     public static string? Check(string effect)
     {
         var wrong = new List<string>();
-        Catalog.Plan(effect ?? "", wrong);
+        Catalog.Plan(effect ?? "", wrong, Caller);
         return wrong.Count == 0 ? null : string.Join("\n", wrong);
     }
 
@@ -122,7 +122,7 @@ public static class Fx
         var info = Info(name);
         if (info is null) Say([Catalog.NoSuch(name ?? "")]);
         else if (info.Groups is not null) Say([$"\"{name}\" is a sequence: only Fx.Play plays it"]);
-        return info is null or { Groups: not null } ? VfxId.None : VfxId.Named(ModId, info.Name);
+        return info is null or { Groups: not null } ? VfxId.None : info.Block;
     }
 
     // ---- your own sequences ----
@@ -145,17 +145,35 @@ public static class Fx
     /// The name is the block's: your mod's id, a colon, and its name in your block file. Then <see cref="Play"/>, sequences, <c>/fx</c> and the contract
     /// know it. Added again it takes the place of the old one.</summary>
     /// <returns>False when something is wrong, or when another mod has one of that name; the log says what.</returns>
-    public static bool AddEffect(string name, FxEffect effect) => false;
+    public static bool AddEffect(string name, FxEffect effect)
+    {
+        var wrong = new List<string>();
+        var added = Catalog.AddEffect(Caller, name ?? "", effect ?? new(), wrong);
+        Say(wrong);
+        return added;
+    }
 
     /// <summary>Gives a motion a name, for <c>motion=my-mod:swoop</c> behind an effect in a text. The name is your mod's id, a colon and a word. Added
     /// again it takes the place of the old one.</summary>
     /// <returns>False when something is wrong with it, or when another mod has one of that name; the log says what.</returns>
-    public static bool AddMotion(string name, FxMotion motion) => false;
+    public static bool AddMotion(string name, FxMotion motion)
+    {
+        var wrong = new List<string>();
+        var added = Catalog.AddMotion(Caller, name ?? "", motion ?? new(), wrong);
+        Say(wrong);
+        return added;
+    }
 
     /// <summary>Reads a file of your mod, <c>glimmer/my-effect.json</c>, and adds its effects, motions and sequences, each with your mod's id in front.
     /// The Effect Builder writes these files.</summary>
     /// <returns>False when something is wrong: the log says where in the file, and what would be right. What is fine in the file is added all the same.</returns>
-    public static bool AddFile(string path) => false;
+    public static bool AddFile(string path)
+    {
+        var wrong = new List<string>();
+        var added = FxFile.Add(Caller, path ?? "", wrong);
+        Say(wrong);
+        return added;
+    }
 
     // ---- inside ----
 
@@ -165,7 +183,7 @@ public static class Fx
     {
         var (wrong, owner, stage) = (new List<string>(), Caller, Stage);
         effect ??= "";
-        var plan = Catalog.Plan(effect, wrong);
+        var plan = Catalog.Plan(effect, wrong, owner);
         var engine = stage.Server ? Everybody : Local;
         if (fly is { } speed)
         {

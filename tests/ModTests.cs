@@ -46,7 +46,7 @@ public sealed class ModTests : IDisposable
     {
         using var kiln = new KilnHarness();
         kiln.Load<GlimmerFXUser.UserMod>();
-        Assert.Contains("missing dependency glimmerfx ^0.1", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
+        Assert.Contains("missing dependency glimmerfx ^0.2", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
     }
 
     // One test, because Kiln compiles block files once in a process: a mod that writes the names right, and one that does not.
@@ -80,6 +80,6 @@ public sealed class ModTests : IDisposable
     {
         using var kiln = new KilnHarness();
         kiln.LoadFolder(DataOnly);
-        Assert.Contains("missing dependency glimmerfx ^0.1", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
+        Assert.Contains("missing dependency glimmerfx ^0.2", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
     }
 }

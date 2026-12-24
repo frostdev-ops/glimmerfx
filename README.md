@@ -20,7 +20,7 @@ Your spell hits. Your shrine wakes up. Your boss slams the ground. Your mod name
 
 Want to see it first? The [Effect Builder](https://frostdev.io/kiln/effect-builder) runs in your browser: put effects together, change their colour, size and timing, and download the files for your mod.
 
-First put `"glimmerfx": "^0.1"` under `dependencies` in your `kiln.mod.json`. Then take one of the three ways.
+First put `"glimmerfx": "^0.2"` under `dependencies` in your `kiln.mod.json`. Then take one of the three ways.
 
 ### A block file, no code
 
@@ -60,7 +60,7 @@ Take `GlimmerFX.dll` out of the library's `.kiln` file (it is a zip), put it in 
   <KilnServices>Chat;Vfx;World</KilnServices>
 </PropertyGroup>
 <ItemGroup>
-  <KilnDependency Include="glimmerfx" Version="^0.1" />
+  <KilnDependency Include="glimmerfx" Version="^0.2" />
   <Reference Include="lib/GlimmerFX.dll" Private="false" />
 </ItemGroup>
 ```
@@ -75,7 +75,7 @@ This is the fullest way: beams between creatures, bolts that fly and burst, chan
 
 ### The contract, without the DLL
 
-When your mod should build without the library's DLL, use Kiln's library contract. Take it out of the package with `kiln library add glimmerfx-0.1.0.kiln --out glimmerfx.contract.json`. Bind a member once:
+When your mod should build without the library's DLL, use Kiln's library contract. Take it out of the package with `kiln library add glimmerfx-0.2.0.kiln --out glimmerfx.contract.json`. Bind a member once:
 
 ```csharp from=docs/contract.md
 _playOn = Context.Libraries.Bind(Effects.Server.PlayOn);
@@ -251,7 +251,7 @@ You need **Kiln 0.2.0-dev.33.28 or newer**. The server or host and everyone who 
 
 - **Players and co-op hosts:** drop the ZIP or the `.kiln` file on the Kiln launcher. You can also copy it into `kiln/mods/` in the game folder.
 - **Dedicated servers:** copy the `.kiln` file into `kiln/mods/` in the server folder and restart the server. Each player installs it too.
-- **Mod makers:** add `"glimmerfx": "^0.1"` to the `dependencies` in your `kiln.mod.json`, and name GlimmerFX in the requirements of your mod's page.
+- **Mod makers:** add `"glimmerfx": "^0.2"` to the `dependencies` in your `kiln.mod.json`, and name GlimmerFX in the requirements of your mod's page.
 
 A player who joins without it is turned away, and the message names the missing mod. More [for players and server owners](docs/players.md).
 
@@ -266,7 +266,7 @@ A player who joins without it is turned away, and the message names the missing 
 
 You need the .NET 10 SDK, and Python 3 for the tools. The Kiln SDK (0.2.0-dev.33.28) comes from that Kiln release's public NuGet feed, which `nuget.config` names. No game is needed.
 
-- **Build the package:** `dotnet build mod/GlimmerFX.csproj -c Release -t:KilnPack` writes `mod/bin/Release/glimmerfx-0.1.0.kiln`.
+- **Build the package:** `dotnet build mod/GlimmerFX.csproj -c Release -t:KilnPack` writes `mod/bin/Release/glimmerfx-0.2.0.kiln`.
 - **Test:** `dotnet test tests/GlimmerFX.Tests.csproj` loads the library and the examples into Kiln's test harness, and compiles or reads every code sample in this file and in `docs/`.
 - **Check the effects' entries:** `python3 -I -B tools/catalog.py --check`. Without `--check` it writes `mod/fx.json` and `PIECES.md` again.
 

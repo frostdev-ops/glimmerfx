@@ -16,6 +16,11 @@ internal sealed record FxStep(string Name)
     /// <summary>Metres a second, when it flies from one end to the other.</summary>
     internal float? Fly { get; init; }
     internal float? Arc { get; init; }
+    /// <summary>The name behind <c>motion=</c>, and what <see cref="Catalog.Plan"/> found by it.</summary>
+    internal string? MotionName { get; init; }
+    internal Motion? Moves { get; init; }
+    /// <summary>The only effect of a text: its size has become the play's, so the play's size does not stretch its way.</summary>
+    internal bool Fixed { get; init; }
 
     // only in a change
     internal float Over { get; init; }
@@ -32,6 +37,9 @@ internal sealed record FxStep(string Name)
         var (own, all) = (Look, outer.Look);
         return this with
         {
+            MotionName = MotionName ?? outer.MotionName,
+            Moves = MotionName is null ? outer.Moves : Moves,
+            Fixed = false,
             Slot = Slot ?? outer.Slot,
             Along = Along ?? outer.Along,
             Fly = Fly ?? outer.Fly,
@@ -105,12 +113,13 @@ internal static class Words
         ["light"] = "brightness", ["bright"] = "brightness", ["glow"] = "brightness", ["turn"] = "yaw", ["rotate"] = "yaw", ["rotation"] = "yaw", ["roll"] = "spin",
         ["height"] = "up", ["y"] = "up", ["forward"] = "ahead", ["front"] = "ahead", ["z"] = "ahead", ["right"] = "side", ["left"] = "side", ["x"] = "side",
         ["fadein"] = "in", ["fadeout"] = "out", ["fade"] = "out", ["range"] = "radius", ["on"] = "slot", ["bone"] = "slot", ["hand"] = "slot", ["velocity"] = "fly",
-        ["repeat"] = "pulse", ["easing"] = "ease",
+        ["repeat"] = "pulse", ["easing"] = "ease", ["path"] = "motion", ["move"] = "motion", ["keys"] = "motion", ["animation"] = "motion",
     };
 
     /// <summary>The words that can stand in a text of this use.</summary>
     internal static IEnumerable<string> Known(WordUse use) =>
-        new[] { "tint" }.Concat(Numbers.Where(w => (use & w.Use) != 0).Select(w => w.Name)).Concat((use & WordUse.Step) != 0 ? ["slot"] : []).Concat((use & WordUse.Change) != 0 ? ["ease"] : []);
+        new[] { "tint" }.Concat(Numbers.Where(w => (use & w.Use) != 0).Select(w => w.Name)).Concat((use & WordUse.Step) != 0 ? ["slot"] : []).Concat((use & WordUse.Change) != 0 ? ["ease"] : [])
+            .Concat((use & (WordUse.Step | WordUse.Change)) != 0 ? ["motion"] : []);
 
     /// <summary>Groups that come one after the other (<c>&gt;</c>), each with effects side by side (<c>;</c>).</summary>
     internal static FxStep[][] Text(string text, List<string> wrong)
@@ -155,8 +164,13 @@ internal static class Words
             }
             else if (word == "ease" && (use & WordUse.Change) != 0)
             {
-                if (Enum.TryParse<FxEase>(value, true, out var ease) && Enum.IsDefined(ease) && !char.IsAsciiDigit(value[0])) step = step with { Ease = ease };
-                else Wrong("write linear, soft, in or out");
+                if (Ease(value) is { } ease) step = step with { Ease = ease };
+                else Wrong("write linear, soft, in, out or hold");
+            }
+            else if (word == "motion" && (use & (WordUse.Step | WordUse.Change)) != 0)
+            {
+                if (value.Length > 0) step = step with { MotionName = value };
+                else Wrong("write the motion's name, like motion=my-mod:swoop, or motion=none");
             }
             else if (Array.Find(Numbers, w => w.Name == word) is { } number)
             {
@@ -172,6 +186,7 @@ internal static class Words
                 }
             }
             else if (word is "slot" or "ease") Wrong(word == "ease" ? "ease is for changing something that plays" : "slot is for starting an effect");
+            else if (word == "motion") Wrong("motion is for an effect in a text, or for changing something that plays");
             else if (Meant.TryGetValue(word, out var meant) && Known(use).Contains(meant))
             {
                 var wants = word == "left" ? "metres to the right, so below 0" : Array.Find(Numbers, w => w.Name == meant)?.Wants;
@@ -186,6 +201,11 @@ internal static class Words
         }
         return step;
     }
+
+    /// <summary>An ease by its name. <c>line</c> is what the files of the Effect Builder call <see cref="FxEase.Linear"/>.</summary>
+    internal static FxEase? Ease(string value) =>
+        value.Equals("line", StringComparison.OrdinalIgnoreCase) ? FxEase.Linear
+        : Enum.TryParse<FxEase>(value, true, out var ease) && Enum.IsDefined(ease) && !char.IsAsciiDigit(value[0]) ? ease : null;
 
     /// <summary>The words of a look, as <see cref="FxLook.From"/> and a change read them. A turn has none.</summary>
     internal static string Text(FxLook look)

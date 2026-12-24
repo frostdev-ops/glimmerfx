@@ -15,6 +15,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../mod/GlimmerFX.csproj" Private="false" />
-    <KilnDependency Include="glimmerfx" Version="^0.1" />
+    <KilnDependency Include="glimmerfx" Version="^0.2" />
   </ItemGroup>
 </Project>

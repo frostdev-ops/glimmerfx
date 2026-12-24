@@ -47,10 +47,13 @@ internal sealed class GameWire(NetChannel? channel) : IWire
 }
 
 /// <summary>What the server tells a player's game. Later versions add fields at the end of a note, dials and step fields with a higher number; a reader
-/// leaves alone what it does not know.</summary>
+/// leaves alone what it does not know. Since 0.2 a note can end with the motions and the mods' own effects it speaks of, each once, so a game
+/// needs none of the server's files; a note without them is as 0.1 wrote it.</summary>
 internal static class Notes
 {
-    private const byte Version = 1, Start = 1, Change = 2, Pulse = 3, Move = 4, Then = 5, Stop = 6;
+    private const byte Version = 1, Start = 1, Change = 2, Pulse = 3, Move = 4, Then = 5, Stop = 6, Motioned = 7;
+    private const byte More = 1;            // what comes at the end of a note
+    private const int MotionField = 18, FixedField = 19, MostListed = 1024;
 
     internal static byte[] Of(uint id, Op op)
     {
@@ -83,7 +86,14 @@ internal static class Notes
                 break;
             case ThenOp t:
                 Head(Then);
-                Put(w, t.Groups);
+                var motions = new List<Motion>();
+                Put(w, t.Groups, motions);
+                var effects = Own(t.Groups, Catalog.Info);
+                if (motions.Count > 0 || effects.Count > 0) Tail(w, motions, effects);
+                break;
+            case MotionOp m:
+                Head(Motioned);
+                m.Motion.Write(w);
                 break;
             case StopOp s:
                 Head(Stop);
@@ -103,7 +113,9 @@ internal static class Notes
         w.Byte(Start);
         w.UInt32(s.Id);
         foreach (var d in new[] { s.Wait, s.FadeIn, s.FadeOut, s.Lifetime, s.Age, s.Clock, s.GroupClock, s.StopAt, s.StopFade }) w.Single((float)d);
-        Put(w, [.. s.Groups.Select(g => g.ToArray())]);
+        FxStep[][] groups = [.. s.Groups.Select(g => g.ToArray())];
+        var motions = new List<Motion>();
+        Put(w, groups, motions);
         w.VarUInt((uint)s.Main);
         Put(w, s.From, s.Age);
         w.Bool(s.To is not null);
@@ -145,7 +157,65 @@ internal static class Notes
             w.VarUInt((uint)Math.Max(0, p.Times));
             w.Single((float)(s.Age - s.PulseFrom));
         }
+        var effects = Own(groups, s.Info);
+        if (motions.Count > 0 || effects.Count > 0 || s.Override is not null)
+        {
+            Tail(w, motions, effects);
+            w.Bool(s.Override is not null);
+            if (s.Override is { } given)
+            {
+                given.Write(w);
+                w.Single((float)s.OverrideAt);
+            }
+        }
         return w.ToArray();
+    }
+
+    // the mods' own effects among the steps
+    private static List<FxInfo> Own(FxStep[][] groups, Func<string, FxInfo?> info) =>
+        [.. groups.SelectMany(g => g).Select(s => s.Name).Distinct().Where(n => n.Contains(':')).Select(info).OfType<FxInfo>().Where(i => i.Groups is null)];
+
+    private static void Tail(NetWriter w, List<Motion> motions, List<FxInfo> effects)
+    {
+        w.Byte(More);
+        w.VarUInt((uint)motions.Count);
+        foreach (var m in motions) m.Write(w);
+        w.VarUInt((uint)effects.Count);
+        foreach (var e in effects)
+        {
+            w.String(e.Name);
+            foreach (var v in new[] { e.Seconds, e.Metres, e.Fade, e.Pitch }) w.Single(v);
+            Maybe(w, e.Up);
+            w.String(e.Where);
+            w.Byte((byte)((e.Line ? 1 : 0) | (e.Fire ? 2 : 0)));
+        }
+    }
+
+    // reads the end of a note and gives the steps their motions
+    private static Dictionary<string, FxInfo>? Tail(ref NetReader r, IEnumerable<IList<FxStep>> groups)
+    {
+        if (r.End || r.Byte() != More) return null;
+        var motions = new Motion[Listed(ref r)];
+        for (var i = 0; i < motions.Length; i++) motions[i] = Motion.Read(ref r);
+        Dictionary<string, FxInfo>? effects = null;
+        for (var n = Listed(ref r); n > 0; n--)
+        {
+            var name = r.String();
+            var (seconds, metres, fade, pitch) = (r.Single(), r.Single(), r.Single(), r.Single());
+            var (up, where, flags) = (Maybe(ref r), r.String(), r.Byte());
+            (effects ??= new(StringComparer.Ordinal))[name] = new(name)
+            {
+                Owner = name.Split(':')[0], Seconds = seconds, Metres = metres, Fade = fade, Pitch = pitch, Up = up, Where = where,
+                Line = (flags & 1) != 0, Fire = (flags & 2) != 0,
+            };
+        }
+        foreach (var group in groups)
+            for (var i = 0; i < group.Count; i++)
+                if (group[i].MotionName is ['#', ..] at && int.Parse(at.AsSpan(1), System.Globalization.CultureInfo.InvariantCulture) is var k && k >= 0 && k < motions.Length)
+                    group[i] = group[i] with { Moves = motions[k] };
+        return effects;
+
+        static int Listed(ref NetReader r) => r.VarUInt() is <= MostListed and var n ? (int)n : throw new NetFormatException("a count is out of range");
     }
 
     /// <summary>The play or the change in a note; neither when it comes from a newer library.</summary>
@@ -168,8 +238,11 @@ internal static class Notes
                 var from = Spot(ref r);
                 var to = r.Bool() ? Spot(ref r) : null;
                 return (id, null, new MoveOp(from, to, r.Single(), (FxEase)r.Byte()));
-            case Then: return (id, null, new ThenOp(Groups(ref r)));
+            case Then:
+                var groups = Groups(ref r);
+                return (id, null, new ThenOp(groups, Tail(ref r, groups)));
             case Stop: return (id, null, new StopOp(r.Single()));
+            case Motioned: return (id, null, new MotionOp(Motion.Read(ref r)));
             default: return default;
         }
     }
@@ -210,6 +283,8 @@ internal static class Notes
             s.Pulse = new(m, v, r.Single(), (int)r.VarUInt());
             s.PulseFrom = s.Age - r.Single();
         }
+        s.Effects = Tail(ref r, s.Groups);
+        if (!r.End && r.Bool()) (s.Override, s.OverrideAt) = (Motion.Read(ref r), r.Single());
         return s;
     }
 
@@ -297,7 +372,7 @@ internal static class Notes
     }
 
     // A step travels as its text would read, name first, then what is different: the server may know sequences no player's game has.
-    private static void Put(NetWriter w, FxStep[][] groups)
+    private static void Put(NetWriter w, FxStep[][] groups, List<Motion> motions)
     {
         w.VarUInt((uint)groups.Length);
         foreach (var g in groups)
@@ -306,7 +381,9 @@ internal static class Notes
             foreach (var s in g)
             {
                 w.String(s.Name);
-                float?[] all = Fields(s);
+                var motion = s.Moves is null ? -1 : motions.IndexOf(s.Moves);
+                if (s.Moves is not null && motion < 0) { motions.Add(s.Moves); motion = motions.Count - 1; }
+                float?[] all = Fields(s, motion);
                 ulong mask = 0;
                 for (var i = 0; i < all.Length; i++) if (all[i] is not null) mask |= 1ul << i;
                 w.VarUInt(mask);
@@ -317,10 +394,12 @@ internal static class Notes
         }
     }
 
-    private static float?[] Fields(FxStep s) =>
+    // the numbers are the fields' places; a new one goes at the end
+    private static float?[] Fields(FxStep s, int motion) =>
     [
         s.Look.Size, s.Look.Speed, s.Look.Brightness, s.Look.Count, s.Look.Up, s.Look.Ahead, s.Look.Side, s.Look.Yaw, s.Look.Pitch, s.Look.Spin,
         Seconds(s.Look.Delay), Seconds(s.Look.Lifetime), Seconds(s.Look.FadeIn), Seconds(s.Look.FadeOut), s.Slot is { } slot ? (int)slot : null, s.Along, s.Fly, s.Arc,
+        motion < 0 ? null : motion, s.Fixed ? 1 : null,
     ];
 
     private static float? Seconds(TimeSpan? t) => (float?)t?.TotalSeconds;
@@ -348,6 +427,7 @@ internal static class Notes
                         Delay = Time(f[10]), Lifetime = Time(f[11]), FadeIn = Time(f[12]), FadeOut = Time(f[13]),
                     },
                     Slot = f[14] is { } slot ? (Slot)(int)slot : null, Along = f[15], Fly = f[16], Arc = f[17],
+                    MotionName = f[MotionField] is { } motion ? "#" + ((int)motion).ToString(System.Globalization.CultureInfo.InvariantCulture) : null, Fixed = f[FixedField] is not null,
                 };
             }
         }

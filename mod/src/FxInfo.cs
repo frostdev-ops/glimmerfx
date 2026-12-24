@@ -55,6 +55,10 @@ public sealed record FxInfo
     internal FxStep[][]? Groups { get; init; }
     /// <summary>The mod that added it; null: it is the library's own.</summary>
     internal string? Owner { get; init; }
+    /// <summary>The load of that mod that added it.</summary>
+    internal object? Load { get; init; }
+    /// <summary>The block that draws it: the library's, or for <c>my-mod:slash</c> the mod's own.</summary>
+    internal Kiln.VfxId Block => Name.IndexOf(':') is var cut and > 0 ? Kiln.VfxId.Named(Name[..cut], Name[(cut + 1)..]) : Kiln.VfxId.Named(Fx.ModId, Name);
 }
 
 /// <summary>Where an adjustment looks right. Nothing stops you from going past it.</summary>

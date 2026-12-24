@@ -6,7 +6,7 @@ Take the contract when your mod should build without the library's DLL. Take the
 
 ## Set up
 
-1. Take the contract out of the library's package with Kiln's tool: `kiln library add glimmerfx-0.1.0.kiln --out glimmerfx.contract.json`.
+1. Take the contract out of the library's package with Kiln's tool: `kiln library add glimmerfx-0.2.0.kiln --out glimmerfx.contract.json`.
 2. Add it to the project file, and say that you need the library:
 
 ```xml
@@ -20,7 +20,7 @@ Take the contract when your mod should build without the library's DLL. Take the
 ```json from=examples/contract/kiln.mod.json
 "gate": 1,
 "entryAssembly": "GlimmerFXContractUser.dll",
-"dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1"},
+"dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.2"},
 "libraries": {
 "format": 1,
 "binding": 1,

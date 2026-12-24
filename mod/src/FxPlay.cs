@@ -101,7 +101,19 @@ public sealed class FxPlay
     /// <summary>Gives a running play a motion of your own: from now on the whole play follows its keys, in the place of any <c>motion=</c> of its steps.
     /// An empty <see cref="FxMotion"/> ends it. Its time starts now.</summary>
     /// <returns>False for one that is over, or for a motion with something wrong in it.</returns>
-    public bool Move(FxMotion motion) => false;
+    // behind Move(WorldPosition), so that play.Move(new(x, y, z)) still means a place
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public bool Move(FxMotion motion)
+    {
+        if (!IsPlaying || motion is null) return false;
+        var wrong = new List<string>();
+        if (GlimmerFX.Motion.Of(motion, wrong) is { } made) Give(made);
+        Fx.Say(wrong, Show.Owner);
+        return wrong.Count == 0;
+    }
+
+    /// <summary>A motion that is checked already, for <c>motion=</c> in a change.</summary>
+    internal void Give(Motion motion) => Do(new MotionOp(motion));
 
     /// <summary>Other ends for a line, as often as you like: a beam to where somebody aims.</summary>
     /// <returns>False for one that is over, or that is no line.</returns>
@@ -150,7 +162,7 @@ public sealed class FxPlay
     public FxPlay Then(string effect)
     {
         var wrong = new List<string>();
-        var plan = Catalog.Plan(effect ?? "", wrong);
+        var plan = Catalog.Plan(effect ?? "", wrong, Show.Owner);
         Fx.Say(wrong, Show.Owner);
         var own = new FxStep("") { Look = plan.Own };
         if (plan.Groups.Length > 0) Do(new ThenOp([.. plan.Groups.Select((g, i) => g.Select(s => s.In(i == 0 ? own : own with { Look = own.Look with { Delay = null } })).ToArray())]));
@@ -211,7 +223,8 @@ public sealed class FxPlay
         switch (a, b)
         {
             case (MoveOp was, MoveOp now) when was.Over > 0 || now.Over == 0: return was.To is null || now.To is not null ? now : null;
-            case (PulseOp, PulseOp): return b;
+            case (PulseOp, PulseOp):
+            case (MotionOp, MotionOp): return b;
             case (ChangeOp { Over: 0 } was, ChangeOp { Over: 0 } now):
                 var values = (float[])was.Values.Clone();
                 for (var i = 0; i < Show.Dials; i++) if ((now.Mask >> i & 1) != 0) values[i] = now.Values[i];

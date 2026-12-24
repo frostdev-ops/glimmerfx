@@ -21,10 +21,13 @@ internal sealed class Contract(Func<string?> caller)
     {
         var wrong = new List<string>();
         var c = Words.Step("", a.change, WordUse.Look | WordUse.Change, wrong);
+        var (motion, moves) = Catalog.FindMotion(c.MotionName, caller());
+        if (motion is not null && moves is null) wrong.Add(Catalog.NoSuchMotion(motion));
         Fx.Say(wrong, caller());
+        if (moves is not null) play.Give(moves);
         if (c.Pulse > 0) play.Pulse(c.Look, TimeSpan.FromSeconds(c.Pulse), c.Times);
         else if (a.change.Contains("pulse=", StringComparison.OrdinalIgnoreCase)) play.Pulse(new(), TimeSpan.Zero);
-        else play.To(c.Look, TimeSpan.FromSeconds(c.Over), c.Ease);
+        else if (motion is null || Words.Text(c.Look).Length > 0) play.To(c.Look, TimeSpan.FromSeconds(c.Over), c.Ease);
         return true;
     });
 
@@ -39,6 +42,8 @@ internal sealed class Contract(Func<string?> caller)
     internal (bool known, double x, double y, double z) Position(int play) => With(play, p => p.Position is { } at ? (true, at.X, at.Y, at.Z) : default);
     internal (bool known, double x, double y, double z, double toX, double toY, double toZ) Ends(int play) => With(play, p => p.Ends is var (a, b) ? (true, a.X, a.Y, a.Z, b.X, b.Y, b.Z) : default);
     internal int TimeLeft(int play) => With(play, p => p.TimeLeft is not { } left ? 0 : left == TimeSpan.MaxValue ? -1 : (int)Math.Clamp(Math.Ceiling(left.TotalMilliseconds), 1, int.MaxValue));
+
+    internal bool AddFile(string path) => Safe(() => Fx.AddFile(path), false);
 
     internal string Find((string where, string tag) a) => Safe(() => string.Join('\n', Fx.Find(a.where, a.tag).Select(i => i.Name)), "");
     internal string Pick((string where, string tag) a) => Safe(() => Fx.Pick(a.where, a.tag), "");

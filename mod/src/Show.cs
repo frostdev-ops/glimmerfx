@@ -29,7 +29,7 @@ internal struct Track
     internal static float Eased(FxEase ease, double t)
     {
         t = Math.Clamp(t, 0, 1);
-        return (float)(ease switch { FxEase.Soft => t * t * (3 - 2 * t), FxEase.In => t * t, FxEase.Out => t * (2 - t), _ => t });
+        return (float)(ease switch { FxEase.Soft => t * t * (3 - 2 * t), FxEase.In => t * t, FxEase.Out => t * (2 - t), FxEase.Hold => t < 1 ? 0 : 1, _ => t });
     }
 }
 
@@ -85,7 +85,9 @@ internal abstract record Op;
 internal sealed record ChangeOp(int Mask, float[] Values, Quaternion? Turn, float? Lifetime, float? FadeOut, float Over, FxEase Ease) : Op;
 internal sealed record PulseOp(int Mask, float[] Values, float Every, int Times) : Op;
 internal sealed record MoveOp(Spot From, Spot? To, float Over, FxEase Ease) : Op;
-internal sealed record ThenOp(FxStep[][] Groups) : Op;
+internal sealed record ThenOp(FxStep[][] Groups, Dictionary<string, FxInfo>? Effects = null) : Op;
+/// <summary>A motion for the whole play, in the place of its steps' own.</summary>
+internal sealed record MotionOp(Motion Motion) : Op;
 /// <param name="Fade">Seconds; 0 at once, below 0 the way it was made.</param>
 internal sealed record StopOp(float Fade) : Op;
 
@@ -177,6 +179,11 @@ internal sealed class Show
     /// <summary>It was turned or shifted while it played.</summary>
     internal bool Shifted;
     internal Part[] Parts = [];
+    /// <summary>What <see cref="FxPlay.Move(FxMotion)"/> gave the whole play, and when on its clock.</summary>
+    internal Motion? Override;
+    internal double OverrideAt;
+    /// <summary>On a player's game: the server's mods' own effects in this play, which this game may not have added itself.</summary>
+    internal Dictionary<string, FxInfo>? Effects;
     internal float[] Now { get; private set; } = (float[])Natural.Clone();
 
     internal Show() { for (var i = 0; i < Dials; i++) Tracks[i].To = Natural[i]; }
@@ -196,6 +203,27 @@ internal sealed class Show
     }
 
     internal static double Seconds(TimeSpan? t) => t is { } s ? Math.Max(0, s.TotalSeconds) : 0;
+
+    /// <summary>What is known about an effect of this play.</summary>
+    internal FxInfo? Info(string name) => Effects?.GetValueOrDefault(name) ?? Catalog.Info(name);
+    private bool Endless(FxStep s) => s.Look.Lifetime is null && s.Fly is null && Info(s.Name) is { Loops: true };
+    private bool Crossing(FxStep s) => s.Fly is not null || s.Along > 0 || Info(s.Name) is { Line: true };
+
+    // ---- motions ----
+
+    private Motion? Moves(FxStep step) => Override ?? step.Moves;
+
+    /// <summary>It is carried from place to place or turned, so it cannot be attached to somebody.</summary>
+    internal bool Carries(Part part) => Shifted || Angle != 0 || Tracks[(int)Dial.Spin].To != 0 || Moves(part.Step) is { Moving: true };
+
+    /// <summary>What a part's motion holds now. Its keys count milliseconds from the start of the step, or from when the play was given it, at the
+    /// speed of the step and of the play.</summary>
+    private Motion.Held Held(Part part)
+    {
+        if (Moves(part.Step) is not { } motion) return Motion.Held.Still;
+        var since = Override is null ? part.Began : Math.Max(part.Began, OverrideAt);
+        return motion.At((float)(Math.Max(0, Clock - since) * Math.Max(part.Step.Look.Speed ?? 1, Slowest) * 1000));
+    }
 
     /// <summary>The dials a look names. A number that cannot be is brought into what Kiln and the shaders take: 0 to 16, and never quite 0 where it
     /// would divide.</summary>
@@ -224,7 +252,7 @@ internal sealed class Show
     // ---- time ----
 
     /// <summary>It ends by itself.</summary>
-    internal bool Finite => !double.IsPositiveInfinity(Lifetime) || !Groups.Take(Main).Any(g => g.Any(Catalog.Endless));
+    internal bool Finite => !double.IsPositiveInfinity(Lifetime) || !Groups.Take(Main).Any(g => g.Any(Endless));
 
     /// <summary>How long one part lasts on its play's clock; without end for a loop.</summary>
     internal static double Length(FxInfo info, FxLook own) =>
@@ -256,7 +284,7 @@ internal sealed class Show
         if (!Copy && Alone()) { Over = Lost = true; return; }
         for (; ; Late = false)
         {
-            if (Parts.Length == 0) Parts = [.. Groups[Group].Select(s => new Part(s, Catalog.Info(s.Name)))];
+            if (Parts.Length == 0) Parts = [.. Groups[Group].Select(s => new Part(s, Info(s.Name)))];
             var over = true;
             foreach (var part in Parts)
             {
@@ -379,7 +407,11 @@ internal sealed class Show
                 From.Glide(m.From, Age, m.Over, m.Ease);
                 if (m.To is { } to) (To ??= new()).Glide(to, Age, m.Over, m.Ease);
                 break;
+            case MotionOp m:
+                (Override, OverrideAt) = (m.Motion, Clock);
+                break;
             case ThenOp t:
+                if (t.Effects is not null) foreach (var (name, info) in t.Effects) (Effects ??= new(StringComparer.Ordinal))[name] = info;
                 for (var i = 0; i < t.Groups.Length; i++)
                 {
                     if (Groups.Count <= Main + i) Groups.Add([]);
@@ -498,10 +530,11 @@ internal sealed class Show
     /// <param name="carried">What plays on somebody is given as a place too, for the drawing side to carry along.</param>
     internal Pose Place(Part part, bool carried = false)
     {
-        var frame = Frame();
-        var own = part.Step.Look;
-        var (yaw, pitch) = ((own.Yaw ?? 0) + (float)((own.Spin ?? 0) * (Clock - part.Began)), (part.Info?.Pitch ?? 0) + (own.Pitch ?? 0));
-        var shift = Shift(part);
+        // A way goes where the play looks, on somebody the way they looked when it started.
+        var frame = Frame(line: Moves(part.Step) is { Moving: true });
+        var (own, held) = (part.Step.Look, Held(part));
+        var (yaw, pitch) = ((own.Yaw ?? 0) + held.Yaw + (float)((own.Spin ?? 0) * (Clock - part.Began)), (part.Info?.Pitch ?? 0) + (own.Pitch ?? 0) + held.Pitch);
+        var shift = Shift(part) + held.Place * (part.Step.Fixed ? 1 : Now[(int)Dial.Size]);
         Quaternion? Turned(Quaternion? f) => yaw == 0 && pitch == 0 ? f : (f ?? Quaternion.Identity) * Degrees(yaw, pitch);
 
         if (Flies(part) || part.Info is { Line: true })
@@ -549,7 +582,7 @@ internal sealed class Show
 
     // ---- what it says of itself ----
 
-    private bool Crosses => Groups.Any(g => g.Any(Catalog.Crosses));
+    private bool Crosses => Groups.Any(g => g.Any(Crossing));
 
     /// <summary>A copy for who asks how it is now. What was said since the last message is in it, and what only smooths the step to it is done: who reads a
     /// value and says it again a little larger, in every tick, gets as far as they said.</summary>
@@ -588,7 +621,7 @@ internal sealed class Show
     // The tint that was asked for. While steps go from their own colours to it there is no one colour to tell: then it is the one they go to.
     private Color? TintNow()
     {
-        var own = Group < Groups.Count && Groups[Group].Any(s => s.Look.Tint is null && Part.Own(s, Catalog.Info(s.Name)) is not null);
+        var own = Group < Groups.Count && Groups[Group].Any(s => Moves(s) is { Tinted: true } || s.Look.Tint is null && Part.Own(s, Info(s.Name)) is not null);
         var there = own ? 1 - Now[(int)Dial.Default] : 1;
         if (there < 1 / 255f) return null;
         var tint = new Color(Asked(Dial.Red), Asked(Dial.Green), Asked(Dial.Blue));
@@ -603,7 +636,7 @@ internal sealed class Show
         if (!Placed) return null;
         foreach (var p in Parts) if (Flies(p) && p.Begun) return Path(p, Ends().B, Flown(p));
         if (Arrived) return Ends().B;
-        return To is not null || Group < Groups.Count && Groups[Group].Any(Catalog.Crosses) ? Ends().A : From.Now(Age);
+        return To is not null || Group < Groups.Count && Groups[Group].Any(Crossing) ? Ends().A : From.Now(Age);
     }
 
     /// <summary>Both ends; null for what is no line.</summary>
@@ -631,7 +664,7 @@ internal sealed class Show
         double Whole(FxStep s)
         {
             var wait = Seconds(s.Look.Delay) / speed;
-            if (s.Fly is null) return wait + (Catalog.Info(s.Name) is { } info ? Length(info, s.Look) / speed : 0);
+            if (s.Fly is null) return wait + (Info(s.Name) is { } info ? Length(info, s.Look) / speed : 0);
             if (!Placed) return wait;
             var (a, b) = Ends();
             return wait + Flight(s, a, b);
@@ -655,18 +688,20 @@ internal sealed class Show
     /// <summary>What Kiln is told: the step's own values and the play's together.</summary>
     internal Shades Shade(Part part)
     {
-        var own = part.Step.Look;
+        var (own, held) = (part.Step.Look, Held(part));
         float Dialled(Dial d) => Now[(int)d];
         var speed = (own.Speed ?? 1) * Dialled(Dial.Speed);
-        var count = Crowd(part.Info, (own.Count ?? 1) * Dialled(Dial.Count), speed);
-        // The play's tint, and of the step's default colour as much as is left: straight from the one to the other.
-        var (made, left) = (part.Default ?? FxTint.White, Dialled(Dial.Default));
+        var count = Crowd(part.Info, (own.Count ?? 1) * Dialled(Dial.Count) * held.Count, speed);
+        // The play's tint, and of the step's default colour as much as is left: straight from the one to the other. A motion's colour takes the
+        // place of the step's.
+        var (made, left) = (held.Tint ?? part.Default ?? FxTint.White, Dialled(Dial.Default));
         byte Mixed(Dial d, byte c) => Byte(Dialled(d) + left * (c / 255f - 1));
-        var tint = own.Tint ?? new Color(Mixed(Dial.Red, made.R), Mixed(Dial.Green, made.G), Mixed(Dial.Blue, made.B));
+        var tint = held.Tint is null && own.Tint is { } said ? said : new Color(Mixed(Dial.Red, made.R), Mixed(Dial.Green, made.G), Mixed(Dial.Blue, made.B));
         // The tint's alpha fades sprites and not the light, the brightness fades both. Half of the way each, so sprites fade evenly and dark
         // ones do not turn black, and the light goes with them.
         var half = MathF.Sqrt(Seen(part));
-        return new(tint with { A = Byte(half) }, Limit((own.Size ?? 1) * Dialled(Dial.Size)), Limit(speed), Limit((own.Brightness ?? 1) * Dialled(Dial.Brightness) * half), Limit(count));
+        return new(tint with { A = Byte(half) }, Limit((own.Size ?? 1) * Dialled(Dial.Size) * held.Size), Limit(speed),
+            Limit((own.Brightness ?? 1) * Dialled(Dial.Brightness) * held.Brightness * half), Limit(count));
 
         static float Limit(float v) => Math.Clamp(v, 0, Most);
     }

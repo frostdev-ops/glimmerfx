@@ -20,7 +20,7 @@ A berry that wraps you in green flames. Two small files.
   "apiVersion": "0.2",
   "side": "both",
   "clients": "mod",
-  "dependencies": { "kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1" }
+  "dependencies": { "kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.2" }
 }
 ```
 
@@ -53,7 +53,7 @@ A berry that wraps you in green flames. Two small files.
 
 What the lines mean:
 
-- `"glimmerfx": "^0.1"` says your mod needs the library. Without the library, Kiln does not load your mod and says why.
+- `"glimmerfx": "^0.2"` says your mod needs the library. Without the library, Kiln does not load your mod and says why.
 - `glimmerfx:aura-flame` is the effect. `glimmerfx:` is the library. The rest is the name of the effect.
 - `tint` is the colour. `offset` moves the effect: sideways, up, ahead.
 - The effect stays on you as long as the status lasts: 20 seconds here.
@@ -72,7 +72,7 @@ C# needs a project. Make one as Kiln's own guide says (`dotnet new kiln-mod`). T
   <KilnServices>Chat;Vfx;World</KilnServices>
 </PropertyGroup>
 <ItemGroup>
-  <KilnDependency Include="glimmerfx" Version="^0.1" />
+  <KilnDependency Include="glimmerfx" Version="^0.2" />
   <Reference Include="lib/GlimmerFX.dll" Private="false" />
 </ItemGroup>
 ```

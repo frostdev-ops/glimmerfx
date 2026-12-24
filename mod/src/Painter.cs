@@ -27,7 +27,7 @@ internal static class Painter
 
     private static void Start(Show show, Part part, double now, IStage stage)
     {
-        var pose = show.Place(part, Carried(show));
+        var pose = show.Place(part, show.Carries(part));
         if (pose.On is null && (!show.From.Placed || show.To is { Placed: false })) return;
         // Somebody this game does not see yet, which may take a moment after they came near, or not any more.
         if (stage.Sees && show.Stands(part) is { Who.IsNone: false } on && (!on.Seen || on.Missing > 0))
@@ -37,7 +37,7 @@ internal static class Painter
         }
         var shades = show.Shade(part);
         var values = new VfxParams();
-        if (show.Tinted || (part.Step.Look.Tint ?? part.Default) is not null || shades.Tint.A < 255) values.Set("color", shades.Tint);
+        if (show.Tinted || (part.Step.Look.Tint ?? part.Default) is not null || shades.Tint != FxTint.White) values.Set("color", shades.Tint);
         Number("size", shades.Size);
         Number("speed", shades.Speed);
         Number("brightness", shades.Brightness);
@@ -47,7 +47,7 @@ internal static class Painter
         // sprites and how long the light is on, takes the same time at every speed. The half second is for the last wisps, which Seconds leaves out.
         TimeSpan? told = part.Info!.Loops ? Vfx.UntilStopped : TimeSpan.FromSeconds((part.Info.Seconds + 0.5) / Math.Clamp(shades.Speed, Show.Slowest, 1));
         var life = part.Info.Loops || shades.Speed < 1 ? told : null;
-        var vfx = VfxId.Named(Fx.ModId, part.Info.Name);
+        var vfx = part.Info.Block;
         var paint = part.Paint;
         paint.Handle = pose.On is { } who
             ? stage.On(vfx, who.Who, pose.Slot, new(Local: pose.Offset with { Y = 0 }, World: new(0, pose.Offset.Y, 0), Rotation: pose.Turn), values, told)
@@ -71,7 +71,7 @@ internal static class Painter
         if (paint.Attached)
         {
             // What stands on somebody cannot be moved by Kiln: a loop that starts to circle is put down anew and carried from then on.
-            if (Carried(show) && part.Info!.Loops && now - paint.Since > 0.1) { Again(); return; }
+            if (show.Carries(part) && part.Info!.Loops && now - paint.Since > 0.1) { Again(); return; }
         }
         else
         {
@@ -106,9 +106,6 @@ internal static class Painter
             stage.Stop(handle, false);
         }
     }
-
-    // Kiln follows somebody better than we could, but it cannot turn or shift what it follows with.
-    private static bool Carried(Show show) => show.Shifted || show.Angle != 0 || show.Tracks[(int)Dial.Spin].To != 0;
 
     private static void LetGo(Part part, IStage stage, bool cut)
     {
