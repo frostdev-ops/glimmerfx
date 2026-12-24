@@ -210,6 +210,33 @@ public sealed class PanelTests : WithNotebook
     }
 
     [Theory, MemberData(nameof(Languages))]
+    public void A_mods_effects_and_motions_stand_in_the_panel(string language)
+    {
+        Fx.Stage = Game;
+        Game.Caller = "user";
+        Assert.True(Fx.AddEffect("user:slash", new() { Seconds = 5 }));
+        Assert.True(Fx.AddMotion("user:swoop", new() { Place = [new(0, 0, 2, 0)] }));
+        Game.Caller = "glimmerfx";
+        _m.Refresh();
+        Assert.Contains(PanelModel.Own, _m.Places);
+        var text = In(language);
+        Frame(text: text);
+        Frame(chosen: ("place", _m.Places.ToList().IndexOf(PanelModel.Own) + 1));
+        Frame("fx-user:slash");
+        var paper = Frame(chosen: ("motion", 1), text: text);
+        Assert.True(paper.Cut.Count == 0, $"{language}, cut: {string.Join(" | ", paper.Cut)}");
+        Run(0.4);
+        Assert.Equal("user:swoop", _m.Motion);
+        Assert.Contains("motion=user:swoop", _asked[^1]);
+        Assert.Equal("user:slash motion=user:swoop", Playing);
+        Assert.Contains("\"name\": \"user:slash\"", PanelTake.Block(_m, out var note));
+        Assert.Contains("motion", note);
+        Frame(chosen: ("motion", 0));
+        Run(0.4);
+        Assert.Equal("user:slash", Playing);
+    }
+
+    [Theory, MemberData(nameof(Languages))]
     public void Help_for_every_button_fits(string language)
     {
         Frame("fx-ground-bloom");

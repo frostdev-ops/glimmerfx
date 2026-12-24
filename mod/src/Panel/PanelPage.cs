@@ -75,7 +75,7 @@ internal sealed class PanelPage(PanelModel m)
 
         void All(ICanvas c, float high)
         {
-            Filters(c, t);
+            Filters(c, t, now);
             var list = new Box(0, top, c.Width, high - top - foot);
             if (m.Mixing is null) List(c, t, list); else Mixer(c, t, list, now);
             var y = list.Bottom + Gap;
@@ -99,14 +99,20 @@ internal sealed class PanelPage(PanelModel m)
 
     // ---- which effects ----
 
-    private void Filters(ICanvas c, PanelText t)
+    private void Filters(ICanvas c, PanelText t, double now)
     {
-        var half = (c.Width - Gap) / 2;
+        // a third one when a mod has brought motions
+        var columns = m.Motions.Count > 0 ? 3 : 2;
+        var half = (c.Width - (columns - 1) * Gap) / columns;
         string[] places = ["", .. m.Places], elements = ["", .. m.Elements];
         var at = Array.IndexOf(places, m.Place);
         if (c.Choice("place", new(0, 0, half, 40 * c.Grow), ref at, [t["panel/all-places"], .. places.Skip(1).Select(p => t.Name("place", p))])) m.Filter(place: places[at]);
         at = Array.IndexOf(elements, m.Element);
         if (c.Choice("element", new(half + Gap, 0, half, 40 * c.Grow), ref at, [t["panel/all-elements"], .. elements.Skip(1).Select(e => t.Name("colour", e))])) m.Filter(element: elements[at]);
+        if (columns < 3) return;
+        string[] motions = ["", .. m.Motions];
+        at = Math.Max(Array.IndexOf(motions, m.Motion), 0);
+        if (c.Choice("motion", new(2 * (half + Gap), 0, half, 40 * c.Grow), ref at, [t["panel/no-motion"], .. m.Motions])) m.Move(motions[at], now);
     }
 
     private void List(ICanvas c, PanelText t, Box at)

@@ -20,7 +20,8 @@ internal static class PanelTake
             return null;
         }
         float size = m[PanelModel.Knobs[0]], speed = m[PanelModel.Knobs[1]], brightness = m[PanelModel.Knobs[2]], count = m[PanelModel.Knobs[3]], up = m[PanelModel.Knobs[4]];
-        var parts = new List<string> { $"\"name\": \"{Fx.ModId}:{info.Name}\"" };
+        // a mod's own effect is a block of that mod
+        var parts = new List<string> { $"\"name\": \"{(info.Name.Contains(':') ? "" : Fx.ModId + ":")}{info.Name}\"" };
         // nobody but the library knows that a fire has the colours of fire, so its line says it
         if ((FxTint.Read(m.Tint) ?? (info.Fire ? FxTint.Fire : null)) is { } tint) parts.Add($"\"tint\": \"{PanelModel.Hex(tint)}\"");
         if (size != 1) parts.Add($"\"size\": {Text(size)}");
@@ -31,6 +32,7 @@ internal static class PanelTake
         if (more.Length > 0) parts.Add($"\"parameters\": {{ {string.Join(", ", more)} }}");
         var notes = new List<string>();
         if (m.More.Length > 0) notes.Add($"it has no words for {m.More}");
+        if (m.Motion.Length > 0) notes.Add($"it cannot follow a motion such as {m.Motion}");
         if (info.Line) notes.Add("there a line keeps its 10 metres and points where the block points");
         if (info.Pitch != 0) notes.Add("it cannot turn an effect, so this one stands upright there");
         if (Text(most) != Text(count)) notes.Add("count follows the speed, so that the loop keeps its density");

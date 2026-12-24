@@ -44,6 +44,8 @@ internal sealed class PanelModel
     internal string Effect { get; private set; } = "";
     /// <summary>A name or <c>#rrggbb</c>; empty: the effect's own colours.</summary>
     internal string Tint { get; private set; } = "";
+    /// <summary>A mod's motion the effect follows; empty: none.</summary>
+    internal string Motion { get; private set; } = "";
     internal FxTry.Way Where { get; private set; }
     internal bool Repeats { get; private set; }
     internal bool Playing { get; private set; }
@@ -71,7 +73,7 @@ internal sealed class PanelModel
     private const string Flight = "fly=20";
     /// <summary>Words from chat that the panel has no knob for.</summary>
     internal string More => _more;
-    internal bool AllAtStart => Tint.Length == 0 && _more.Length == 0 && Knobs.Select((k, i) => _values[i] == k.Start).All(b => b);
+    internal bool AllAtStart => Tint.Length == 0 && Motion.Length == 0 && _more.Length == 0 && Knobs.Select((k, i) => _values[i] == k.Start).All(b => b);
 
     // ---- the list ----
 
@@ -80,17 +82,21 @@ internal sealed class PanelModel
     /// <summary>The places and the elements that have an effect.</summary>
     internal IReadOnlyList<string> Places { get; private set; } = [];
     internal IReadOnlyList<string> Elements { get; private set; } = [];
+    /// <summary>The motions that mods have added.</summary>
+    internal IReadOnlyList<string> Motions { get; private set; } = [];
 
     /// <summary>Reads the list. Once each time the panel opens: another mod may have brought effects since.</summary>
     internal void Refresh()
     {
-        (_all, _shown) = (Fx.All, null);
+        (_all, _shown, Motions) = (Fx.All, null, Catalog.MotionNames);
         Places = [.. _all.Select(PlaceOf).Distinct().OrderBy(Order)];
         Elements = [.. FxTint.All.Keys.Where(t => _all.Any(i => i.Tags.Contains(t)))];
     }
 
-    internal static string PlaceOf(FxInfo i) => i.Where.Length > 0 ? i.Where : Sequences;
-    private static int Order(string place) => Array.IndexOf(Catalog.Wheres, place) is >= 0 and var at ? at : Catalog.Wheres.Length;
+    /// <summary>The row for a mod's effects that do not say what they are for.</summary>
+    internal const string Own = "own";
+    internal static string PlaceOf(FxInfo i) => i.Where.Length > 0 ? i.Where : i.Owner is not null && i.Steps.Count == 0 ? Own : Sequences;
+    private static int Order(string place) => Array.IndexOf(Catalog.Wheres, place) is >= 0 and var at ? at : Catalog.Wheres.Length + (place == Own ? 0 : 1);
 
     /// <summary>The effects that fit both filters, by place and then by name.</summary>
     internal IReadOnlyList<FxInfo> Shown => _shown ??= [.. _all.Where(i => (Place.Length == 0 || PlaceOf(i) == Place) && (Element.Length == 0 || i.Tags.Contains(Element)))
@@ -161,8 +167,15 @@ internal sealed class PanelModel
     {
         Settled();
         for (var i = 0; i < Knobs.Length; i++) _values[i] = Knobs[i].Start;
-        (Tint, _more, Mixing) = ("", "", null);
+        (Tint, Motion, _more, Mixing) = ("", "", "", null);
         if (Effect.Length == 0 || Many) Say("reset"); else Play();
+    }
+
+    /// <summary>Another motion, or none: the effect starts anew with it.</summary>
+    internal void Move(string motion, double now)
+    {
+        if (Motion == motion) return;
+        (Motion, _anew, _changed) = (motion, true, now);
     }
 
     internal float this[Knob knob] => _values[Array.IndexOf(Knobs, knob)];
@@ -259,7 +272,7 @@ internal sealed class PanelModel
     private static string Text(float v) => v.ToString("0.##", CultureInfo.InvariantCulture);
 
     /// <summary>The adjustments that differ from how the effect was made.</summary>
-    internal string Words => string.Join(' ', new[] { Tint.Length > 0 ? "tint=" + Tint : "" }.Concat(Knobs.Select((k, i) => _values[i] == k.Start ? "" : $"{k.Word}={Text(_values[i])}")).Append(_more).Where(w => w.Length > 0));
+    internal string Words => string.Join(' ', new[] { Tint.Length > 0 ? "tint=" + Tint : "", Motion.Length > 0 ? "motion=" + Motion : "" }.Concat(Knobs.Select((k, i) => _values[i] == k.Start ? "" : $"{k.Word}={Text(_values[i])}")).Append(_more).Where(w => w.Length > 0));
 
     /// <summary>What <c>Fx.Play</c> takes: the effect with its adjustments.</summary>
     internal string Written => Words.Length == 0 ? Effect : $"{Effect} {Words}";
@@ -309,7 +322,7 @@ internal sealed class PanelModel
 
     private void Read(string words)
     {
-        var (tint, more) = ("", new List<string>());
+        var (tint, motion, more) = ("", "", new List<string>());
         for (var i = 0; i < Knobs.Length; i++) _values[i] = Knobs[i].Start;
         foreach (var word in words.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
@@ -317,10 +330,11 @@ internal sealed class PanelModel
             var (name, value) = (word[..Math.Max(cut, 0)], word[(cut + 1)..]);
             var at = Array.FindIndex(Knobs, k => k.Word == name);
             if (name == "tint") tint = value;
+            else if (name == "motion") motion = value;
             else if (at >= 0 && float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) _values[at] = v;
             else if (word != Flight || Info is not { Where: "bolt" }) more.Add(word);
         }
-        Tint = tint;
+        (Tint, Motion) = (tint, motion);
         _more = string.Join(' ', more);
         _values.CopyTo(_told, 0);
     }

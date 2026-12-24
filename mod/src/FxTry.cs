@@ -40,6 +40,7 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
         switch (words[0].ToLowerInvariant())
         {
             case "help" or "?": Help(say); return null;
+            case "list" when words.Count == 2 && words[1].Equals("motions", StringComparison.OrdinalIgnoreCase): return Motions(say);
             case "list": return List(string.Join(' ', words.Skip(1)), say);
             case "stop": _repeat = false; End(); return null;
             case "next": return Step(1, say);
@@ -102,11 +103,12 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
         var wrong = new List<string>();
         var change = Words.Step("", string.Join(' ', words), WordUse.Look | WordUse.Start | WordUse.Step | WordUse.Change, wrong);
         if (wrong.Count > 0) return string.Join("\n", wrong);
+        if (change.MotionName is { } named && Catalog.FindMotion(named, null).Data is null) return Catalog.NoSuchMotion(named);
         if (change.Pulse > 0) { _play?.Pulse(change.Look, TimeSpan.FromSeconds(change.Pulse), change.Times); return null; }
         foreach (var w in words)
             if (w.Split('=')[0].ToLowerInvariant() is not ("over" or "ease" or "pulse" or "times")) Put(w);
-        // A place, a flight or a time is settled when it starts. Everything else changes what is there.
-        var anew = way != null || change.Slot != null || change.Fly != null || change.Arc != null || change.Along != null || change.Look.Delay != null || change.Look.FadeIn != null || change.Look.Radius != null;
+        // A place, a flight, a motion or a time is settled when it starts. Everything else changes what is there.
+        var anew = way != null || change.MotionName != null || change.Slot != null || change.Fly != null || change.Arc != null || change.Along != null || change.Look.Delay != null || change.Look.FadeIn != null || change.Look.Radius != null;
         _way = way ?? _way;
         if (anew || _play is not { IsPlaying: true }) return Play(say);
         _play.To(change.Look, TimeSpan.FromSeconds(change.Over), change.Ease);
@@ -121,7 +123,8 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
         _again = double.NaN;
         var many = _effect.Contains(';') || _effect.Contains('>');
         var text = many ? _effect : $"{_effect} {Adjustments}";
-        var look = many ? FxLook.From(Adjustments) : new();
+        // several effects take no words of a step; a motion is given to the whole of them once they play
+        var look = many ? FxLook.From(string.Join(' ', _words.Where(w => w.Word != "motion").Select(w => $"{w.Word}={w.Value}"))) : new();
         var loops = Catalog.Plan(text, []).Groups.Any(g => g.Any(Catalog.Endless));
         var own = _words.Any(w => w.Word == "for");
         look = look with
@@ -139,6 +142,7 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
             Way.There when there is { } point => Fx.Play(text, point, look with { Turn = Fx.Towards(ahead) }),
             _ => Fx.Play(text, At(3, 0), look with { Turn = Fx.Towards(ahead) }),
         };
+        if (many && _words.Find(w => w.Word == "motion").Value is { } motion && Catalog.FindMotion(motion, null).Data is { } moves) _play.Give(moves);
         if (say is null) return null;
         var info = many ? null : Fx.Info(_effect);
         say(info is null ? text : $"{text.Trim()}: {info.About}");
@@ -151,7 +155,18 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
     private static bool Fits(FxRange range, string value) => range.Why is null
         && (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) || (range.Only.Count > 0 ? range.Only.Contains(n) : n >= range.From && n <= range.To));
 
-    private IReadOnlyList<FxInfo> Fit(string word) => [.. Fx.All.Where(i => word.Length == 0 || i.Name.Contains(word, StringComparison.OrdinalIgnoreCase)
+    private static string? Motions(Action<string> say)
+    {
+        var names = Catalog.MotionNames;
+        if (names.Count == 0) return "no mod here has added a motion";
+        foreach (var name in names.Take(ListMost)) say(name);
+        if (names.Count > ListMost) say($"and {names.Count - ListMost} more");
+        say("play one with an effect: /fx hit-star motion=" + names[0]);
+        return null;
+    }
+
+    // "mods": what other mods have added
+    private IReadOnlyList<FxInfo> Fit(string word) => [.. Fx.All.Where(i => word.Length == 0 || word == "mods" && i.Owner is not null || i.Name.Contains(word, StringComparison.OrdinalIgnoreCase)
         || i.Class.Equals(word, StringComparison.OrdinalIgnoreCase) || i.Where.Equals(word, StringComparison.OrdinalIgnoreCase) || i.Tags.Contains(word, StringComparer.OrdinalIgnoreCase))];
 
     private string? List(string word, Action<string> say)
@@ -192,6 +207,7 @@ internal sealed class FxTry(EntityId who, Func<EntityId, (WorldPosition At, Quat
         say("/fx hit-star tint=frost size=2 plays it in front of you, for you alone. After it \"on me\", \"there\" (where you look), \"line\" or \"line there\".");
         say("/fx alone opens the panel, where the player's game can show it.");
         say("/fx tint=blood over=1000 changes the one that plays. /fx next, /fx previous, /fx list frost, /fx repeat, /fx reset, /fx info, /fx stop.");
+        say("What other mods brought: /fx list mods and /fx list motions.");
         say($"Words: {string.Join(", ", Words.Known(WordUse.Look | WordUse.Start | WordUse.Step | WordUse.Change))}. Colours: #ffd080 or {string.Join(", ", FxTint.All.Keys)}.");
     }
 }

@@ -226,6 +226,28 @@ public sealed class OwnTests : WithNotebook
         Assert.Null(Fx.Info("user:slash"));
     }
 
+    [Fact]
+    public void The_chat_command_lists_and_plays_what_mods_brought()
+    {
+        Own(seconds: 5);
+        Assert.True(Fx.AddMotion("user:swoop", new() { Place = [At(0, up: 2)] }));
+        var said = new List<string>();
+        var one = new FxTry(Ann, _ => (Here, Quaternion.Identity));
+        Assert.Null(one.Do("list motions", said.Add));
+        Assert.Contains("user:swoop", said);
+        said.Clear();
+        Assert.Null(one.Do("list mods", said.Add));
+        Assert.Contains(said, s => s.StartsWith("user:slash:"));
+        Game.Server = true;
+        Assert.Null(one.Do("user:slash motion=user:swoop", said.Add));
+        Fx.Tick(server: true);
+        Assert.Equal("user:slash motion=user:swoop", one.Now!.Effect);
+        Assert.Null(one.Do("user:slash; hit-star", said.Add));
+        Assert.Null(one.Do("motion=user:swoop", said.Add));
+        Assert.Contains("there is no motion \"nope\"", one.Do("motion=nope", said.Add) ?? string.Join('\n', Said));
+        one.End();
+    }
+
     // ---- the server and the players ----
 
     private static readonly EntityId Zed = new(9);
