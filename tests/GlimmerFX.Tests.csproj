@@ -26,6 +26,7 @@
     <ProjectReference Include="../examples/moonblade/Moonblade.csproj" />
     <None Include="../examples/no-code/**" LinkBase="data-only" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/names.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="page-plays.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/blocks/*.json" LinkBase="library/blocks" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/catalog/*.json" LinkBase="library/catalog" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../mod/sequences/*.json" LinkBase="library/sequences" CopyToOutputDirectory="PreserveNewest" />
