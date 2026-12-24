@@ -85,6 +85,9 @@ internal static class Catalog
 
     // ---- what a text means ----
 
+    /// <summary>Reads a text and finds everything it names.</summary>
+    /// <param name="text">One play.</param>
+    /// <param name="wrong">What is wrong with it goes in here.</param>
     /// <param name="owner">The mod that asks: <c>motion=swoop</c> without an id is one of its own.</param>
     internal static FxPlan Plan(string text, List<string> wrong, string? owner = null)
     {

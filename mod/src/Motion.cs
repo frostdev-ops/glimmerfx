@@ -14,7 +14,7 @@ internal sealed class Motion
     private static readonly int[] Wide = [3, 2, 1, 1, 1, 3];
     internal const int Place = 0, Turn = 1, Size = 2, Brightness = 3, Count = 4, Tint = 5;
 
-    /// <summary>One track: a time, <paramref name="Wide"/> numbers and an ease for each key.</summary>
+    /// <summary>One track: a time, <see cref="Wide"/> numbers and an ease for each key.</summary>
     internal sealed record Track(float[] At, float[] To, FxEase[] Ease);
 
     internal readonly Track?[] Tracks;
