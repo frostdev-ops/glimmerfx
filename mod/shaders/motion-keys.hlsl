@@ -7,7 +7,8 @@
 //   vary (0 to 1: how much one differs from the next). Then 16 keys of each track: place (time, x, y, z, ease), roll (time, radians, ease), size
 //   and alpha (time, factor, ease), colour (time, r, g, b in linear light, ease). Times are shares of a sprite's life, eases 0 straight, 1 soft,
 //   2 in, 3 out, 4 hold. Slots past a track's last key hold its value at a time nobody reaches.
-// The block's "shader".constants[0] is the burst's count, which "around" shares the circle by (0: the golden angle spreads them).
+// The block's "shader".constants[0] is the burst's count, which "around" shares the circle by (0: the golden angle spreads them). constants[1]
+// above 0.5: a sprite's velocity is that of its way, for a layer with "align": "velocity" and without speed and gravity of its own.
 // Needs Kiln 0.2.0-dev.33.28: it reads the particle's index.
 #include "kiln_hooks.hlsl"
 
@@ -377,7 +378,16 @@ void travel(inout KilnSprite s, KilnContext c)
     s.roll += s.spin * more;
     float life = max(s.life, 0.001f), size = c.scale * c.play.size;
     float3 moved = offset(saturate(s.age / life), s.aux, c) - offset(saturate(before / life), s.aux, c);
-    s.position += kiln_rotate(c.rotation, moved) * size;
+    moved = kiln_rotate(c.rotation, moved) * size;
+    if (c.user0.y > 0.5f && c.dt > 0.0f) {
+        // The velocity set here only says which way it lies, so what Kiln moved it by is taken back. A jump, after a key that holds, is no streak
+        // across the world, and what stands still goes on looking where it went
+        s.position -= s.velocity * c.dt;
+        float3 way = moved / c.dt;
+        float fast = length(way), was = length(s.velocity);
+        s.velocity = fast > 0.001f ? way * (min(fast, 100.0f) / fast) : s.velocity * (0.001f / max(was, 0.001f));
+    }
+    s.position += moved;
 }
 
 void draw(inout KilnLook l, KilnSprite s, KilnContext c)
