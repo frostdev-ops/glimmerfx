@@ -8,6 +8,7 @@
 //   csharp from=<path>       lines that stand in that file, one after the other
 //   jsonc / jsonc file=      a block file: Kiln reads it, with the library loaded
 //   json file=<path>         the whole of that file
+//   json glimmer             a file for Fx.AddFile: the library reads it
 //   xml                      lines of a project file
 //   fx                       one effect text a line
 //   chat                     one command a line, as typed in the game
@@ -128,7 +129,7 @@ public sealed partial class DocsTests : WithNotebook
     public void Every_block_says_what_it_is()
     {
         Assert.NotEmpty(Guide.Samples);
-        foreach (var s in Guide.Samples.Where(s => !Languages.Contains(s.Language) || s.Language == "text" && !s.Is("files") || s.Language == "json" && s.After("file") is null && s.After("from") is null))
+        foreach (var s in Guide.Samples.Where(s => !Languages.Contains(s.Language) || s.Language == "text" && !s.Is("files") || s.Language == "json" && !s.Is("glimmer") && s.After("file") is null && s.After("from") is null))
             _wrong.Add($"{s}: a block of \"{s.Language}\" is not tested");
         Tell();
     }
@@ -331,6 +332,20 @@ public sealed partial class DocsTests : WithNotebook
         Tell();
 
         static string Anchor(string heading) => new(heading.TrimStart('#').Trim().ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) || c is ' ' or '-').Select(c => c == ' ' ? '-' : c).ToArray());
+    }
+
+    [Fact]
+    public void Glimmer_files_are_read_by_the_library()
+    {
+        var samples = Guide.Samples.Where(s => s.Language == "json" && s.Is("glimmer")).ToArray();
+        Assert.NotEmpty(samples);
+        (Game.Caller, _) = ("my-mod", Game.Mods.Add("my-mod"));
+        foreach (var s in samples)
+        {
+            Game.Files["my-mod/glimmer/sample.json"] = s.Code;
+            if (!Fx.AddFile("glimmer/sample.json")) _wrong.Add($"{s}: {string.Join('\n', Said)}");
+        }
+        Tell();
     }
 
     // ---- block files, with Kiln's own reader ----

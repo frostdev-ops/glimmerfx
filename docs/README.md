@@ -9,7 +9,7 @@ New here? Start with [your first effect](start.md). It takes about five minutes.
 | [The C# interface](csharp.md) | beams, bolts that fly, what happens after a hit |
 | [The contract](contract.md) | the same without `GlimmerFX.dll`, through Kiln's library contract |
 | [Sequences](sequences.md) | several effects as one, and names of your own for them |
-| [Make an effect your own](your-own.md) | copy one into your mod and change it there |
+| [Your own pictures and motion](your-own.md) | your own effects and keyframed motions, and copies of ours to change |
 | [For players and server owners](players.md) | installing, and what to do when something is missing |
 
 All 135 effects with their looks and limits are in [PIECES.md](../PIECES.md), whole mods to start from in [examples](../examples).

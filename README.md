@@ -228,7 +228,7 @@ The same works by typing:
 - [Every adjustment](docs/adjust.md): colour, size, speed, place, time, and how to change it while it runs
 - [The C# interface](docs/csharp.md) and [the contract](docs/contract.md)
 - [Sequences](docs/sequences.md): several effects as one
-- [Make an effect your own](docs/your-own.md)
+- [Your own pictures and motion](docs/your-own.md)
 - [For players and server owners](docs/players.md)
 - [The page with all effects](gallery/README.md): build it to look through them outside the game. The films are not in the repository; without them it shows the words about each effect
 - [Changes](CHANGELOG.md)
