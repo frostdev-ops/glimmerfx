@@ -8,7 +8,7 @@
   "clients": "mod",
   "gate": 1,
   "entryAssembly": "GlimmerFXContractUser.dll",
-  "dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.2"},
+  "dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1"},
   "libraries": {
     "format": 1,
     "binding": 1,

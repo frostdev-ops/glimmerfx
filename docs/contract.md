@@ -6,7 +6,7 @@ Take the contract when your mod should build without the library's DLL. Take the
 
 ## Set up
 
-1. Take the contract out of the library's package with Kiln's tool: `kiln library add glimmerfx-0.2.0.kiln --out glimmerfx.contract.json`.
+1. Take the contract out of the library's package with Kiln's tool: `kiln library add glimmerfx-0.1.1.kiln --out glimmerfx.contract.json`.
 2. Add it to the project file, and say that you need the library:
 
 ```xml
@@ -20,7 +20,7 @@ Take the contract when your mod should build without the library's DLL. Take the
 ```json from=examples/contract/kiln.mod.json
 "gate": 1,
 "entryAssembly": "GlimmerFXContractUser.dll",
-"dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.2"},
+"dependencies": {"kiln": ">=0.2.0-dev.33.28", "glimmerfx": "^0.1"},
 "libraries": {
 "format": 1,
 "binding": 1,
@@ -110,7 +110,7 @@ public sealed class SparkMod : Mod
 
 A play gives 0 when there is no such effect. A number belongs to the mod that got it. There are no callbacks.
 
-`addFile` adds the effects, motions and sequences of a [file](your-own.md#the-file) of your mod. Call it once, from your tick, before the first play. After it, `effect` and `change` can name them, with your mod's id in front: `my-mod:slash motion=my-mod:swoop`. `info` and `find` know your effects too.
+`addFile` adds the effects, motions and sequences of a [file](your-own.md#the-file) of your mod. Call it once, from your tick, before the first play. After it, `effect` and `change` can name them, with your mod's id in front: `my-mod:slash motion=my-mod:swoop`. `info` and `find` know your effects too. `addFile` came with 0.1.1: a mod that calls it asks for `"glimmerfx": "^0.1.1"`.
 
 `see` chooses who sees a play: `true` shows it only to the players you name, `false` shows it to everybody but them. Call it in the same tick as the play.
 

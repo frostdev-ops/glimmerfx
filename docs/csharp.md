@@ -163,7 +163,7 @@ Fx.AddMotion("my-mod:swoop", new() { Place = [new(0, -1, 0, 0), new(500, 1, 0.5,
 Fx.Play("my-mod:slash motion=my-mod:swoop", player);
 ```
 
-`Fx.AddFile("glimmer/my-effect.json")` does the same from a file, as the Effect Builder writes it. [Your own pictures and motion](your-own.md) has all of it.
+`Fx.AddFile("glimmer/my-effect.json")` does the same from a file, as the Effect Builder writes it. This came with 0.1.1, so ask for `"glimmerfx": "^0.1.1"`. [Your own pictures and motion](your-own.md) has all of it.
 
 ## Ask the library what it has
 

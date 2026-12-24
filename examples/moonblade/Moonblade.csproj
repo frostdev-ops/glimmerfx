@@ -12,7 +12,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <KilnDependency Include="glimmerfx" Version="^0.2" />
+    <KilnDependency Include="glimmerfx" Version="^0.1.1" />
     <!-- Kiln takes blocks/, vfx/ and shaders/ into your mod by itself, glimmer/ only when you say so -->
     <None Update="glimmer/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

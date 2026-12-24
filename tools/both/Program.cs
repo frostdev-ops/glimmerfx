@@ -9,7 +9,7 @@ static string Unpack(string kiln) { var to = Directory.CreateTempSubdirectory("g
 foreach (var side in new[] { HarnessSide.DedicatedServer, HarnessSide.HostingClient })
 {
     using var kit = new KilnHarness(new() { CommunityLibraries = true, Side = side });
-    var library = kit.LoadLibraryPackage(Path.Combine(packs, "glimmerfx-0.2.0.kiln"));
+    var library = kit.LoadLibraryPackage(Path.Combine(packs, "glimmerfx-0.1.1.kiln"));
     var dll = kit.LoadFolder(Unpack(Path.Combine(packs, "glimmerfx-user-0.1.0.kiln")));
     var contract = kit.LoadLibraryPackage(Path.Combine(packs, "glimmerfx-contract-user-0.1.0.kiln"));
     kit.Step(3);

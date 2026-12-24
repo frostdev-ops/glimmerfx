@@ -369,7 +369,7 @@ public sealed partial class DocsTests : WithNotebook
             var id = $"guide-sample-{Interlocked.Increment(ref _mods)}";
             var folder = Directory.CreateTempSubdirectory(id).FullName;
             Directory.CreateDirectory(Path.Combine(folder, "blocks"));
-            File.WriteAllText(Path.Combine(folder, "kiln.mod.json"), $$"""{ "id": "{{id}}", "name": "{{id}}", "version": "0.1.0", "apiVersion": "0.2", "side": "both", "clients": "mod", "dependencies": { "glimmerfx": "^0.2" } }""");
+            File.WriteAllText(Path.Combine(folder, "kiln.mod.json"), $$"""{ "id": "{{id}}", "name": "{{id}}", "version": "0.1.0", "apiVersion": "0.2", "side": "both", "clients": "mod", "dependencies": { "glimmerfx": "^0.1" } }""");
             File.WriteAllText(Path.Combine(folder, "blocks", "sample.json"), text);
             if (text.Contains("\"texture\"", StringComparison.Ordinal))     // a sample that makes its own effect takes pictures and shaders along
                 foreach (var part in (string[])["vfx", "shaders/build"])

@@ -20,7 +20,7 @@ body:
     attributes:
       label: Versions
       description: GlimmerFX and Kiln (both are in kiln/logs/kiln.log).
-      placeholder: GlimmerFX 0.1.0, Kiln 0.2.0-dev.33.28
+      placeholder: GlimmerFX 0.1.1, Kiln 0.2.0-dev.33.28
     validations:
       required: true
   - type: dropdown

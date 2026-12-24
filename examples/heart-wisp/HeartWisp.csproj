@@ -12,7 +12,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <KilnDependency Include="glimmerfx" Version="^0.2" />
+    <KilnDependency Include="glimmerfx" Version="^0.1" />
   </ItemGroup>
   <!-- In this repository the library is built from its sources. In your own mod: GlimmerFX.dll out of the library's package, in lib/. -->
   <ItemGroup Condition="Exists('../../mod/GlimmerFX.csproj')">

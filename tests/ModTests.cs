@@ -41,12 +41,31 @@ public sealed class ModTests : IDisposable
         Assert.True(user.IsLoaded && library.IsLoaded, kiln.DumpLogs());
     }
 
+    // "^0.1" is what mods for 0.1.0 say, and they have to go on loading
+    [Theory]
+    [InlineData("^0.1", true)]
+    [InlineData("^0.1.0", true)]
+    [InlineData("^0.1.1", true)]
+    [InlineData("^0.2", false)]
+    public void Kiln_loads_a_mod_beside_this_version_when_it_asks_for_it(string range, bool loads)
+    {
+        using var kiln = new KilnHarness();
+        var library = kiln.Load<GlimmerFXMod>();
+        var folder = Directory.CreateTempSubdirectory("glimmerfx-range-").FullName;
+        File.WriteAllText(Path.Combine(folder, "kiln.mod.json"), $$"""{ "id": "asks", "name": "Asks", "version": "0.1.0", "apiVersion": "0.2", "side": "both", "clients": "mod", "dependencies": { "glimmerfx": "{{range}}" } }""");
+        var asks = kiln.LoadFolder(folder);
+        if (loads) kiln.Step();
+        else Assert.Contains($"glimmerfx {range}", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
+        Assert.Equal(loads, asks.IsLoaded && library.IsLoaded);
+        Directory.Delete(folder, recursive: true);
+    }
+
     [Fact]
     public void Without_the_library_the_mod_is_refused_by_name()
     {
         using var kiln = new KilnHarness();
         kiln.Load<GlimmerFXUser.UserMod>();
-        Assert.Contains("missing dependency glimmerfx ^0.2", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
+        Assert.Contains("missing dependency glimmerfx ^0.1", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
     }
 
     // One test, because Kiln compiles block files once in a process: a mod that writes the names right, and one that does not.
@@ -80,6 +99,6 @@ public sealed class ModTests : IDisposable
     {
         using var kiln = new KilnHarness();
         kiln.LoadFolder(DataOnly);
-        Assert.Contains("missing dependency glimmerfx ^0.2", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
+        Assert.Contains("missing dependency glimmerfx ^0.1", Assert.Throws<ModLoadException>(() => kiln.Step()).Message);
     }
 }
