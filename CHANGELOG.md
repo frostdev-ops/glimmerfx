@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.1
+## 0.1.1 (24 December 2026)
 
 Your own pictures, effects and motions. See [the guide page](docs/your-own.md). Mods made for 0.1.0 go on working as they are; a mod that uses something new asks for `"glimmerfx": "^0.1.1"`.
 
@@ -10,6 +10,7 @@ Your own pictures, effects and motions. See [the guide page](docs/your-own.md). 
 - A keyframe module for single sprites, `shaders/motion-keys.hlsl`, that the Effect Builder writes your keys into.
 - `/fx` and its panel show the effects and motions of other mods: `/fx list mods`, `/fx list motions`.
 - A new example mod, [Moonblade](examples/moonblade).
+- Fixed: one effect of several with a `spin` of its own stood still when it played on somebody. At a place it always turned.
 
 ## 0.1.0 (23 December 2026)
 

@@ -455,6 +455,24 @@ public sealed class PlayTests : WithNotebook
         Assert.Equal("at", Game.Lines[0].What);
     }
 
+    [Theory]
+    [InlineData("hit-star; orb-lamp ahead=2 spin=90")]
+    [InlineData("user:halo")]
+    public void One_of_several_that_spins_turns_on_somebody_too(string text)
+    {
+        Fx.Add("user:halo", "orb-lamp ahead=2 spin=90");
+        Fx.Play(text, Ann);
+        Game.Until(1);
+        Assert.Equal("at", Game.Of("orb-lamp").First().What);                   // Kiln cannot turn what it has attached, so we carry it
+        var lamp = Game.Last("move");
+        var way = Vector3.Transform(Vector3.UnitZ, lamp.Turn!.Value);
+        Assert.Equal((1, 0), (Math.Round(way.X, 1), Math.Round(way.Z, 1)));     // a quarter round, on its spot: its place is the sequence's
+        Assert.Equal(202, lamp.At.Z, 1);
+        Game.People[Ann] = Here with { X = 200 };
+        Game.Until(1.02);
+        Assert.InRange(Game.Last("move").At.X, 199, 201);                       // and it goes with them
+    }
+
     [Fact]
     public void What_plays_on_somebody_can_still_be_shifted()
     {

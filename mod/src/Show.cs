@@ -215,7 +215,8 @@ internal sealed class Show
     private Motion? Moves(FxStep step) => Override ?? step.Moves;
 
     /// <summary>It is carried from place to place or turned, so it cannot be attached to somebody.</summary>
-    internal bool Carries(Part part) => Shifted || Angle != 0 || Tracks[(int)Dial.Spin].To != 0 || Moves(part.Step) is { Moving: true };
+    internal bool Carries(Part part) => Shifted || Angle != 0 || Tracks[(int)Dial.Spin].To != 0 || part.Step.Look.Spin is { } own && own != 0
+        || Moves(part.Step) is { Moving: true };
 
     /// <summary>What a part's motion holds now. Its keys count milliseconds from the start of the step, or from when the play was given it, at the
     /// speed of the step and of the play.</summary>
