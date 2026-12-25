@@ -19,11 +19,11 @@ It needs Kiln 0.2.0-dev.33.28 or newer.
 
 ## What it costs
 
-- About 45 MB to download and about 125 MB unpacked. Most of it is pictures.
+- About 45 MB to download and about 48 MB unpacked. Most of it is pictures, and they take about 125 MB of graphics memory.
 - While nothing plays, it does next to nothing.
 - While effects play, the cost is in your graphics card and grows with what is on the screen.
 - The server sends one short message for each effect to the players near it.
-- The game has a fixed number of places for effects, and only a few hundred are free for all mods together. The library takes 135 of them.
+- The game has a fixed number of places for effects. Up to 2,485 are free for all mods together with Kiln 0.2.0-dev.33.29 or newer, and 437 with 33.28. The library takes 135 of them.
 
 ## When something is missing
 

@@ -403,7 +403,8 @@ def check(only):
         used = set().union(*(set().union(*files_of(e)) for e in effects.values())) if effects else set()
         there = {f"vfx/{p.name}" for p in (MOD / "vfx").glob("*.png")} | {f"shaders/build/{p.name}" for p in (MOD / "shaders/build").glob("*.spv")}
         if len(effects) == len(block_names):
-            problems += [f"mod/{f}: no effect uses it" for f in sorted(there - used)]
+            for_authors = {"shaders/build/motion-keys.spv"}  # the keyframe module: the Effect Builder writes an author's own keys into a copy of it
+            problems += [f"mod/{f}: no effect uses it" for f in sorted(there - used - for_authors)]
         problems += [f"mod/shaders/build/{p.name}: no source mod/shaders/{p.stem}.hlsl" for p in (MOD / "shaders/build").glob("*.spv") if not (MOD / f"shaders/{p.stem}.hlsl").is_file()]
         if len(block_names) > 256:
             problems.append(f"{len(block_names)} block files: Kiln reads at most 256 of them")

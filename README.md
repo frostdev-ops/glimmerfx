@@ -269,8 +269,8 @@ A player who joins without it is turned away, and the message names the missing 
 
 ## Good to know
 
-- **Size:** about 45 MB to download, about 125 MB unpacked. While no effect plays, GlimmerFX does next to nothing.
-- **Room for effects:** the game has room for 437 new effects for all mods together. GlimmerFX takes 135 of them. Mods that share them through GlimmerFX need fewer of their own.
+- **Size:** about 45 MB to download, about 48 MB unpacked. Its pictures take about 125 MB of graphics memory. While no effect plays, GlimmerFX does next to nothing.
+- **Room for effects:** the game has a fixed number of places for new effects, for all mods together: up to 2,485 with Kiln 0.2.0-dev.33.29 or newer, 437 with 33.28. GlimmerFX takes 135 of them. Mods that share them through GlimmerFX need fewer of their own.
 - **Pictures only:** no sound, no camera shake, nothing on the screen itself. Play a sound with Kiln's audio at the same moment.
 - **Flashes:** some effects flash more than three times a second when they are played again and again. [Calmer](docs/adjust.md#calmer) names them.
 
