@@ -54,7 +54,6 @@ const by = { on: usable.filter((e) => kindOf(e) === 'on'), line: usable.filter((
 
 const cases = [], round = (n) => Number(n.toPrecision(9));
 const shown = (c) => Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
-const seenOf = (p, t) => Math.min(1, Math.max(0, Math.min(p.step.in > 0 ? t / (p.step.in / 1000) : 1, p.step.out > 0 ? (p.ends - t) / (p.step.out / 1000) : 1)));
 while (cases.length < Number(plays)) {
   const kind = pick(['on', 'on', 'on', 'on', 'line', 'fly']), many = kind === 'on' && chance(0.3) ? 2 + Math.floor(random() * 3) : 1;
   let project = newProject('Proof');
@@ -97,9 +96,7 @@ while (cases.length < Number(plays)) {
       const own = t - p.step.at / 1000;
       if (own < 1e-6 || own > endOf(p) - 1e-4) return null;
       const { position, rotation, scale } = rules.placeAt(p, own), w = rules.wordsAt(p, own);
-      // size 0 as the library takes it: a sprite keeps a hundredth of its size and fades instead
-      const alpha = Math.round(Math.sqrt(seenOf(p, own)) * Math.min(1, w.size / 0.01) * 255), size = Math.max(w.size, 0.01);
-      return [...position, ...rotation, scale, ...w.tint.map(shown), alpha, size, w.speed, w.brightness, w.count].map(round);
+      return [...position, ...rotation, scale, ...w.tint.map(shown), Math.round(w.alpha * 255), w.size, w.speed, w.brightness, w.count].map(round);
     }),
   }));
   cases.push({ kind, play: made.text, ...(made.files ? { file: made.files.text } : {}), at: list });
